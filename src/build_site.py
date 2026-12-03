@@ -1,0 +1,305 @@
+# sandbank.co.jp を患者さん向けセルフケアサイト「デンタルケア図鑑」に作り替える静的サイト生成
+import os, json, shutil
+import article01 as A1
+OUT = os.path.join(os.path.dirname(__file__), 'dist')
+SITE = 'デンタルケア図鑑'
+URL = 'https://sandbank.co.jp'
+UPDATED = '2026年12月2日'
+
+CSS = """
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F7F3EA;color:#13262E;font-family:'Noto Sans JP',sans-serif;font-size:16px;line-height:1.9}
+img{max-width:100%;height:auto;display:block}
+a{color:#1C7F78}a:hover{color:#0A4659}
+h1,h2,h3{word-break:auto-phrase;text-wrap:balance;line-break:strict;margin:0}
+p,li,td,th{word-break:auto-phrase;line-break:strict;text-wrap:pretty}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid #E4DBC8;background:#F7F3EA}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:18px;padding-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#13262E}
+.logo b{white-space:nowrap;font-family:'Shippori Mincho',serif;font-size:24px;font-weight:700;letter-spacing:.04em}
+.logo small{white-space:nowrap;font-size:13px;color:#55666C;letter-spacing:.06em}
+nav.main{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
+nav.main a{color:#13262E;text-decoration:none;padding:8px 0}
+.hero{padding:48px 0 56px}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px}
+.hero .txt{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.hero h1{font-family:'Shippori Mincho',serif;font-size:38px;line-height:1.55;font-weight:700}
+.hero .lead{font-size:17px;color:#34474E}
+.hero figure{flex:0 1 380px;margin:0}
+.hero figure img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.box{background:#FFFFFF;border:2px solid #0E5E78;border-radius:8px;padding:20px 22px}
+.box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.box li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.box li svg{flex:0 0 22px;margin-top:4px}
+section.block{padding:56px 0}
+section.alt{background:#EFE8D8}
+.eyebrow{font-size:13px;letter-spacing:.14em;color:#55666C;margin-bottom:6px}
+h2.sec{font-family:'Shippori Mincho',serif;font-size:28px;line-height:1.5;margin-bottom:12px}
+.sec-lead{color:#34474E;margin-bottom:28px;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#FFFFFF;border-radius:8px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;border:1px solid #E4DBC8}
+.card h3{font-size:18px;line-height:1.5}
+.card p{font-size:15px;color:#34474E}
+.list{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.list li{background:#FFFFFF;border:1px solid #E4DBC8;border-radius:8px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.list .t{font-size:16px;font-weight:500}
+a.t{color:#0E5E78}
+.badge.new{background:#0E5E78;color:#fff}
+.badge{font-size:13px;color:#0E5E78;border:1px solid #0E5E78;border-radius:999px;padding:2px 12px;white-space:nowrap}
+.writer{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;background:#FFFFFF;border-radius:8px;padding:24px 22px;border:1px solid #E4DBC8}
+.writer svg{flex:0 0 72px}
+.writer .w{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.writer h3{font-size:18px}
+.note{font-size:14px;color:#55666C}
+.page h1{font-family:'Shippori Mincho',serif;font-size:30px;line-height:1.5;margin:40px 0 20px}
+.page h2{font-size:20px;line-height:1.5;margin:36px 0 12px;padding-left:12px;border-left:4px solid #0E5E78}
+.page p{margin:0 0 14px}.page .box p:last-child{margin-bottom:0}
+.page ul,.page ol{margin:0 0 14px;padding-left:1.4em}
+.page li{margin-bottom:6px}
+table.info{width:100%;border-collapse:collapse;background:#FFFFFF;margin:8px 0 20px;table-layout:fixed}
+table.info th{width:8em;text-align:center;font-weight:500;color:#34474E;background:#F2ECDF;padding:14px 10px;border:1px solid #E4DBC8;font-size:16px;white-space:nowrap;vertical-align:middle}
+table.info td{padding:14px 14px;border:1px solid #E4DBC8;font-size:16px}
+footer.site{background:#13262E;color:#D9E2E4;padding:36px 0 40px;margin-top:64px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;margin-bottom:16px}
+footer.site a{color:#D9E2E4;text-decoration:none}
+footer.site p{font-size:13px;color:#A9B8BC}
+@media (max-width:600px){.logo{flex-direction:column;align-items:flex-start;gap:0}.logo b{font-size:22px}nav.main{gap:2px 18px}.hero h1{font-size:28px}h2.sec{font-size:24px}.page h1{font-size:25px}.hero{padding:32px 0 40px}section.block{padding:44px 0}}
+"""
+
+CSS += A1.CSS
+CHECK = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+# カテゴリのアイコン（文字ラベルなし）
+ICON = {
+ 'interdental': '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#E3EEF0"/><rect x="10" y="26" width="26" height="4" rx="2" fill="#0E5E78"/><g stroke="#1C7F78" stroke-width="2" stroke-linecap="round"><path d="M36 22v12M39 21v14M42 22v12M45 23v10"/></g></svg>',
+ 'brush': '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#F3E6D3"/><rect x="8" y="30" width="32" height="6" rx="3" fill="#C9894B"/><rect x="34" y="20" width="14" height="10" rx="2" fill="#FFFFFF" stroke="#C9894B" stroke-width="2"/><g stroke="#C9894B" stroke-width="1.6"><path d="M37 22v6M41 22v6M45 22v6"/></g></svg>',
+ 'paste': '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#E6EEE2"/><path d="M14 22h22l6 6-6 6H14z" fill="#FFFFFF" stroke="#4F7F4A" stroke-width="2"/><rect x="42" y="25" width="5" height="6" rx="1" fill="#4F7F4A"/><path d="M20 28h10" stroke="#4F7F4A" stroke-width="2" stroke-linecap="round"/></svg>',
+ 'tongue': '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#F2E3E3"/><path d="M14 22c4 10 24 10 28 0" stroke="#A65A5A" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="31" rx="9" ry="7" fill="#E7A7A7"/><path d="M28 26v8" stroke="#C98585" stroke-width="1.6" stroke-linecap="round"/></svg>',
+}
+WRITER = '<svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#E3EEF0"/><circle cx="36" cy="29" r="12" fill="#FFFFFF"/><path d="M14 62c3-12 12-18 22-18s19 6 22 18" fill="#FFFFFF"/><path d="M30 46l6 7 6-7" stroke="#0E5E78" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>'
+
+def head(title, desc, path, extra_ld=None, og=None):
+    full = title if title == SITE + '｜歯周病専門医が選ぶセルフケア用品と使い方' else f'{title}｜{SITE}'
+    ld = extra_ld or {"@context":"https://schema.org","@type":"WebSite","name":SITE,"url":URL+'/',
+          "publisher":{"@type":"Organization","name":"株式会社Sand Bank","alternateName":"Sand Bank Inc.","url":URL+'/'}}
+    return f'''<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{URL}{path}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE}">
+<meta property="og:title" content="{full}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{URL}{path}">
+<meta property="og:image" content="{og or URL+'/ogp.jpg'}">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E5E78">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>{CSS}</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><b>{SITE}</b><small>by 歯周病専門医</small></a>
+<nav class="main" aria-label="メインメニュー">
+<a href="/#topics">テーマ</a><a href="/#articles">記事</a><a href="/#writer">書いている人</a><a href="/about/">運営者情報</a>
+</nav>
+</div></header>
+'''
+
+FOOT = f'''<footer class="site"><div class="wrap">
+<nav aria-label="フッターメニュー">
+<a href="/about/">運営者情報</a><a href="/ad-policy/">広告について</a><a href="/privacy/">プライバシーポリシー</a><a href="/disclaimer/">免責事項</a>
+</nav>
+<p>当サイトの記事には、商品を紹介する広告（アフィリエイト）が含まれることがあります。</p>
+<p>© 2026 {SITE}（運営：株式会社Sand Bank）</p>
+</div></footer>
+</body>
+</html>
+'''
+
+def write(path, html):
+    d = os.path.join(OUT, path.strip('/'))
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'index.html'), 'w') as f:
+        f.write(html)
+
+def page(path, title, desc, body):
+    write(path, head(title, desc, path) + f'<main class="narrow page">\n<h1>{title}</h1>\n{body}\n<p class="note">最終更新：{UPDATED}</p>\n</main>\n' + FOOT)
+
+# ---------------- トップ ----------------
+topics = [
+ ('interdental','歯間ブラシ・フロス','歯と歯のすき間は、歯ブラシだけでは届きにくい場所です。サイズの選び方から始めます。'),
+ ('brush','歯ブラシ・電動歯ブラシ','毛のかたさ、ヘッドの大きさ、電動にするかどうか。迷いやすい点を整理します。'),
+ ('paste','歯みがき粉・洗口液','成分表示のどこを見ればいいか。目的に合わせた選び方を紹介します。'),
+ ('tongue','舌・入れ歯・マウスピース','歯以外のお手入れも、毎日の気持ちよさにつながります。道具と順番をまとめます。'),
+]
+articles = [
+ ('歯間ブラシの選び方（サイズ・形・素材）', A1.SLUG),
+ 'フロスと歯間ブラシ、どっちを使う？',
+ '電動歯ブラシは必要？ 選ぶときの3つのポイント',
+ '歯ぐきが気になる人の歯みがき粉の選び方',
+ '舌ブラシは使うべき？ 口臭とのつきあい方',
+]
+top = head(SITE + '｜歯周病専門医が選ぶセルフケア用品と使い方',
+  '歯ブラシ・歯間ブラシ・フロス・歯みがき粉。毎日のセルフケアの道具の選び方と使い方を、歯周病専門医がやさしく解説します。', '/')
+top += f'''<main>
+<section class="hero"><div class="wrap">
+<div class="txt">
+<p class="eyebrow">DENTAL CARE GUIDE</p>
+<h1><span style="display:inline-block">毎日の歯みがきを、</span><span style="display:inline-block">歯周病専門医の目線で</span><span style="display:inline-block">選びなおす。</span></h1>
+<p class="lead">歯ブラシ、歯間ブラシ、フロス、歯みがき粉。お店にたくさん並ぶ道具の選び方と使い方を、歯周病専門医がやさしく解説します。</p>
+<div class="box"><ul>
+<li>{CHECK}<span>自分に合う道具の選び方がわかります</span></li>
+<li>{CHECK}<span>正しい使い方と、続けるコツがわかります</span></li>
+<li>{CHECK}<span>歯医者さんに相談したほうがいいサインがわかります</span></li>
+</ul></div>
+</div>
+<figure><img src="/sandbank-hero.jpg" width="900" height="1117" fetchpriority="high" alt="青い海の中にのびる白い砂の中洲を上から見た風景"></figure>
+</div></section>
+
+<section class="block alt" id="topics"><div class="wrap">
+<p class="eyebrow">TOPICS</p>
+<h2 class="sec">どんなことが書いてありますか？</h2>
+<p class="sec-lead">お口のセルフケアを、4つのテーマに分けて紹介します。まずは気になるところから読んでみてください。</p>
+<div class="cards">
+''' + ''.join(f'<article class="card">{ICON[k]}<h3>{t}</h3><p>{d}</p></article>\n' for k,t,d in topics) + '''</div>
+</div></section>
+
+<section class="block" id="articles"><div class="wrap">
+<p class="eyebrow">ARTICLES</p>
+<h2 class="sec">記事</h2>
+<p class="sec-lead">いま、順番に準備しています。公開したものから、このページにリンクを並べていきます。</p>
+<ul class="list">
+''' + ''.join((f'<li><a class="t" href="{a[1]}">{a[0]}</a><span class="badge new">公開中</span></li>\n' if isinstance(a,tuple) else f'<li><span class="t">{a}</span><span class="badge">準備中</span></li>\n') for a in articles) + f'''</ul>
+</div></section>
+
+<section class="block alt" id="writer"><div class="wrap">
+<p class="eyebrow">WRITER</p>
+<h2 class="sec">だれが書いていますか？</h2>
+<div class="writer">{WRITER}
+<div class="w">
+<h3>歯周病専門医</h3>
+<p>日本歯周病学会の歯周病専門医です。毎日、診療室で患者さんの歯ぐきを見ています。</p>
+<p>「どの歯ブラシがいいですか？」とよく聞かれます。診療室でお話ししている選び方を、ここにまとめていきます。</p>
+<p class="note">記事は一般的な情報です。歯ぐきの出血や痛みがあるときは、かかりつけの歯科医院に相談してください。</p>
+</div></div>
+</div></section>
+
+<section class="block"><div class="narrow">
+<div class="box" style="border-color:#C9894B">
+<h3 style="font-size:18px;margin-bottom:8px">広告についてのお知らせ</h3>
+<p style="font-size:15px">記事の中で、商品を紹介するリンク（広告）を使うことがあります。紹介する商品は、歯科医の目で選んでいます。広告を出す会社から、紹介の内容を指示されることはありません。</p>
+<p style="font-size:15px;margin-top:8px"><a href="/ad-policy/">広告についてくわしく見る</a></p>
+</div>
+</div></section>
+</main>
+''' + FOOT
+write('/', top)
+
+# ---------------- 運営者情報 ----------------
+page('/about/', '運営者情報', 'デンタルケア図鑑の運営者情報です。運営は株式会社Sand Bankです。', f'''
+<div class="box" style="margin-bottom:24px"><p>「デンタルケア図鑑」は、株式会社Sand Bankが運営しています。記事は、歯周病専門医が書いています。</p></div>
+<table class="info"><tbody>
+<tr><th scope="row">サイト名</th><td>{SITE}</td></tr>
+<tr><th scope="row">URL</th><td>{URL}/</td></tr>
+<tr><th scope="row">運営会社</th><td>株式会社Sand Bank（サンドバンク）</td></tr>
+<tr><th scope="row">設立</th><td>2021年</td></tr>
+<tr><th scope="row">所在地</th><td>〒206-0013<br>東京都多摩市<span style="white-space:nowrap">桜ヶ丘1-60-33</span></td></tr>
+<tr><th scope="row">事業内容</th><td>Webメディアの運営</td></tr>
+<tr><th scope="row">記事の執筆</th><td>歯周病専門医</td></tr>
+<tr><th scope="row">お問い合わせ</th><td><a href="mailto:info@sandbank.co.jp">info@sandbank.co.jp</a></td></tr>
+</tbody></table>
+<h2>お問い合わせについて</h2>
+<p>記事の内容へのご意見や、誤りのご指摘は、上のメールアドレスにお送りください。</p>
+<p>個別のお口の状態についてのご相談には、お答えできません。お口の中を見ないと、正しい判断ができないためです。気になることがあれば、お近くの歯科医院に相談してください。</p>
+''')
+
+# ---------------- 広告について ----------------
+page('/ad-policy/', '広告について', 'デンタルケア図鑑の広告（アフィリエイト）についての方針です。', '''
+<div class="box" style="margin-bottom:24px"><ul>
+<li>''' + CHECK + '''<span>記事には、商品を紹介する広告リンクが含まれることがあります</span></li>
+<li>''' + CHECK + '''<span>広告を含む記事には、冒頭に「PR」とはっきり書きます</span></li>
+<li>''' + CHECK + '''<span>紹介する商品は、歯科医の目で選んでいます</span></li>
+</ul></div>
+<h2>広告のしくみ</h2>
+<p>当サイトは、アフィリエイトプログラムに参加しています。記事のリンクから商品が購入されると、運営会社に紹介料が支払われます。</p>
+<p>購入する方の支払い金額が、このしくみで高くなることはありません。</p>
+<p>参加しているプログラムの例：A8.net、もしもアフィリエイト、Amazonアソシエイト、楽天アフィリエイト など</p>
+<h2>商品を選ぶときの基準</h2>
+<ol>
+<li>歯科医院で患者さんに説明するときと、同じ考え方で選びます</li>
+<li>紹介料の高さでは選びません</li>
+<li>効果を言い切る書き方はしません。「〜が期待できる」までにとどめます</li>
+<li>価格や仕様は、メーカーや販売店の公式情報で確認した日を書きます</li>
+</ol>
+<h2>法律やルールについて</h2>
+<p>景品表示法（ステルスマーケティングの規制）にしたがって、広告であることがわかるように表示しています。お口の健康についての記事では、医療広告ガイドラインの考え方も守ります。</p>
+''')
+
+# ---------------- プライバシーポリシー ----------------
+page('/privacy/', 'プライバシーポリシー', 'デンタルケア図鑑（運営：株式会社Sand Bank）のプライバシーポリシーです。', '''
+<p>株式会社Sand Bank（以下「当社」）は、当社が運営する「デンタルケア図鑑」（以下「当サイト」）で取り扱う個人情報を、次のとおり大切に扱います。</p>
+<h2>1. 集める情報</h2>
+<p>お問い合わせのメールをいただいたときに、お名前・メールアドレス・お問い合わせ内容をお預かりします。</p>
+<h2>2. 使う目的</h2>
+<ul><li>お問い合わせへの返信のため</li><li>記事の誤りを直すなど、当サイトをよりよくするため</li></ul>
+<h2>3. 第三者への提供</h2>
+<p>法令にもとづく場合をのぞき、ご本人の同意なく第三者に提供しません。</p>
+<h2>4. Cookie（クッキー）と広告</h2>
+<p>当サイトは、アフィリエイトプログラムを利用しています。広告のリンクを通じて商品が購入されたことを確かめるため、広告を配信する会社がCookieを使うことがあります。</p>
+<p>Cookieには、お名前やメールアドレスなど、個人を特定する情報は含まれません。ブラウザの設定で、Cookieを無効にすることもできます。</p>
+<h2>5. アクセス解析</h2>
+<p>当サイトでは、アクセス解析ツールを使う場合があります。使う場合は、ツールの名前とデータの扱いをこのページに書きます。</p>
+<h2>6. 開示・訂正・削除</h2>
+<p>ご本人から、お預かりした個人情報の開示・訂正・削除のご依頼があったときは、ご本人であることを確認したうえで対応します。</p>
+<h2>7. このページの変更</h2>
+<p>内容は、必要に応じて変更することがあります。変更後の内容は、このページに載せた時点から有効になります。</p>
+<h2>8. お問い合わせ先</h2>
+<p>株式会社Sand Bank<br>メール：<a href="mailto:info@sandbank.co.jp">info@sandbank.co.jp</a></p>
+''')
+
+# ---------------- 免責事項 ----------------
+page('/disclaimer/', '免責事項', 'デンタルケア図鑑の免責事項です。', '''
+<div class="box" style="margin-bottom:24px"><p>当サイトの記事は、セルフケアについての一般的な情報です。診断や治療のかわりにはなりません。</p></div>
+<h2>お口の状態についての判断</h2>
+<p>歯ぐきの出血・腫れ・痛み・しみるなどの症状があるときは、自己判断をせずに歯科医院を受診してください。</p>
+<h2>情報の正確さ</h2>
+<p>できるかぎり正確な情報を載せるよう努めています。ただし、商品の価格や仕様は変わることがあります。購入の前に、メーカーや販売店の最新情報を確認してください。</p>
+<h2>損害について</h2>
+<p>当サイトの情報を利用したことで生じた損害について、当社は責任を負いかねます。</p>
+<h2>リンク先について</h2>
+<p>当サイトからリンクしている外部のサイトの内容について、当社は責任を負いかねます。</p>
+''')
+
+# 記事
+ld = {"@context":"https://schema.org","@type":"Article","headline":A1.TITLE,"datePublished":"2026-12-03","author":{"@type":"Person","name":"歯周病専門医"},"publisher":{"@type":"Organization","name":"株式会社Sand Bank"},"mainEntityOfPage":URL+A1.SLUG,"image":URL+"/interdental-brush/interdental-hero.webp"}
+write(A1.SLUG, head(A1.TITLE, A1.DESC, A1.SLUG, ld, URL+'/interdental-brush/interdental-hero.webp') + f'<main class="narrow page">\n<p class="note" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ 歯間ブラシ・フロス</p>\n<h1>{A1.TITLE}</h1>\n{A1.body()}\n</main>\n' + FOOT)
+
+for f in os.listdir(os.path.join(os.path.dirname(__file__),'img')):
+    if f.startswith('interdental-'): shutil.copy(os.path.join(os.path.dirname(__file__),'img',f), os.path.join(OUT,'interdental-brush',f))
+
+# 404 と robots / sitemap
+write('/404', head('ページが見つかりません', 'お探しのページは見つかりませんでした。', '/404/') +
+      '<main class="narrow page"><h1>ページが見つかりません</h1><p>お探しのページは、移動したか、なくなった可能性があります。</p><p><a href="/">トップページへ戻る</a></p></main>\n' + FOOT)
+shutil.move(os.path.join(OUT,'404','index.html'), os.path.join(OUT,'404.html')); os.rmdir(os.path.join(OUT,'404'))
+with open(os.path.join(OUT,'robots.txt'),'w') as f:
+    f.write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')
+paths = ['/', A1.SLUG,'/about/','/ad-policy/','/privacy/','/disclaimer/']
+with open(os.path.join(OUT,'sitemap.xml'),'w') as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+            ''.join(f'<url><loc>{URL}{p}</loc><lastmod>2026-12-02</lastmod></url>\n' for p in paths) + '</urlset>\n')
+for fn in ['favicon.svg','sandbank-hero.jpg','ogp.jpg']:
+    shutil.copy(os.path.join(os.path.dirname(__file__),fn), OUT)
+print('ok')
