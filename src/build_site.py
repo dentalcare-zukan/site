@@ -1,6 +1,7 @@
 # sandbank.co.jp を患者さん向けセルフケアサイト「デンタルケア図鑑」に作り替える静的サイト生成
 import os, json, shutil
-import article01 as A1
+import article01 as A1, article02 as A2, article03 as A3, article04 as A4, article05 as A5
+MORE = [A2, A3, A4, A5]
 OUT = os.path.join(os.path.dirname(__file__), 'dist')
 SITE = 'デンタルケア図鑑'
 URL = 'https://sandbank.co.jp'
@@ -70,7 +71,7 @@ footer.site p{font-size:13px;color:#A9B8BC}
 @media (max-width:600px){.logo{flex-direction:column;align-items:flex-start;gap:0}.logo b{font-size:22px}nav.main{gap:2px 18px}.hero h1{font-size:28px}h2.sec{font-size:24px}.page h1{font-size:25px}.hero{padding:32px 0 40px}section.block{padding:44px 0}}
 """
 
-CSS += A1.CSS
+CSS += A1.CSS + '\n.page .box.tip a,.page ol.steps a,.page .card a{color:#0E5E78;text-decoration:underline}\n'
 CHECK = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 # カテゴリのアイコン（文字ラベルなし）
@@ -147,10 +148,10 @@ topics = [
 ]
 articles = [
  ('歯間ブラシの選び方（サイズ・形・素材）', A1.SLUG),
- 'フロスと歯間ブラシ、どっちを使う？',
- '電動歯ブラシは必要？ 選ぶときの3つのポイント',
- '歯ぐきが気になる人の歯みがき粉の選び方',
- '舌ブラシは使うべき？ 口臭とのつきあい方',
+ ('フロスと歯間ブラシ、どっちを使う？', A2.SLUG),
+ ('電動歯ブラシは必要？ 選ぶなら音波式', A3.SLUG),
+ ('歯ぐきが気になる人の歯みがき粉の選び方', A4.SLUG),
+ ('舌ブラシは使うべき？ 毎日の使い方', A5.SLUG),
 ]
 top = head(SITE + '｜歯周病専門医が選ぶセルフケア用品と使い方',
   '歯ブラシ・歯間ブラシ・フロス・歯みがき粉。毎日のセルフケアの道具の選び方と使い方を、歯周病専門医がやさしく解説します。', '/')
@@ -287,6 +288,14 @@ page('/disclaimer/', '免責事項', 'デンタルケア図鑑の免責事項で
 ld = {"@context":"https://schema.org","@type":"Article","headline":A1.TITLE,"datePublished":"2026-12-03","author":{"@type":"Person","name":"歯周病専門医"},"publisher":{"@type":"Organization","name":"株式会社Sand Bank"},"mainEntityOfPage":URL+A1.SLUG,"image":URL+"/interdental-brush/interdental-hero.webp"}
 write(A1.SLUG, head(A1.TITLE, A1.DESC, A1.SLUG, ld, URL+'/interdental-brush/interdental-hero.webp') + f'<main class="narrow page">\n<p class="note" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ 歯間ブラシ・フロス</p>\n<h1>{A1.TITLE}</h1>\n{A1.body()}\n</main>\n' + FOOT)
 
+for M in MORE:
+    hero = URL+M.SLUG+M.PFX+'-hero.webp' if os.path.exists(os.path.join(os.path.dirname(__file__),'img',M.PFX+'-hero.webp')) else None
+    ldm = {"@context":"https://schema.org","@type":"Article","headline":M.TITLE,"datePublished":M.ISO,"author":{"@type":"Person","name":"歯周病専門医"},"publisher":{"@type":"Organization","name":"株式会社Sand Bank"},"mainEntityOfPage":URL+M.SLUG}
+    if hero: ldm["image"] = hero
+    write(M.SLUG, head(M.TITLE, M.DESC, M.SLUG, ldm, hero) + f'<main class="narrow page">\n<p class="note" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ {M.CAT}</p>\n<h1>{M.TITLE}</h1>\n{M.body()}\n</main>\n' + FOOT)
+    for f in os.listdir(os.path.join(os.path.dirname(__file__),'img')):
+        if f.startswith(M.PFX+'-'): shutil.copy(os.path.join(os.path.dirname(__file__),'img',f), os.path.join(OUT,M.SLUG.strip('/'),f))
+
 for f in os.listdir(os.path.join(os.path.dirname(__file__),'img')):
     if f.startswith('interdental-'): shutil.copy(os.path.join(os.path.dirname(__file__),'img',f), os.path.join(OUT,'interdental-brush',f))
 
@@ -296,10 +305,10 @@ write('/404', head('ページが見つかりません', 'お探しのページ�
 shutil.move(os.path.join(OUT,'404','index.html'), os.path.join(OUT,'404.html')); os.rmdir(os.path.join(OUT,'404'))
 with open(os.path.join(OUT,'robots.txt'),'w') as f:
     f.write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')
-paths = ['/', A1.SLUG,'/about/','/ad-policy/','/privacy/','/disclaimer/']
+paths = ['/', A1.SLUG] + [M.SLUG for M in MORE] + ['/about/','/ad-policy/','/privacy/','/disclaimer/']
 with open(os.path.join(OUT,'sitemap.xml'),'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-            ''.join(f'<url><loc>{URL}{p}</loc><lastmod>2026-12-02</lastmod></url>\n' for p in paths) + '</urlset>\n')
+            ''.join(f'<url><loc>{URL}{p}</loc><lastmod>2026-12-09</lastmod></url>\n' for p in paths) + '</urlset>\n')
 for fn in ['favicon.svg','sandbank-hero.jpg','ogp.jpg']:
     shutil.copy(os.path.join(os.path.dirname(__file__),fn), OUT)
 print('ok')
