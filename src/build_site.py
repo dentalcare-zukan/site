@@ -181,7 +181,7 @@ top += f'''<main>
 <section class="block" id="articles"><div class="wrap">
 <p class="eyebrow">ARTICLES</p>
 <h2 class="sec">記事</h2>
-<p class="sec-lead">いま、順番に準備しています。公開したものから、このページにリンクを並べていきます。</p>
+<p class="sec-lead">歯周病専門医が、診療室でお話ししている選び方をまとめています。気になる記事から読んでみてください。</p>
 <ul class="list">
 ''' + ''.join((f'<li><a class="t" href="{a[1]}">{a[0]}</a><span class="badge new">公開中</span></li>\n' if isinstance(a,tuple) else f'<li><span class="t">{a}</span><span class="badge">準備中</span></li>\n') for a in articles) + f'''</ul>
 </div></section>
