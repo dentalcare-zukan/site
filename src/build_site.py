@@ -327,6 +327,6 @@ paths = ['/', A1.SLUG] + [M.SLUG for M in MORE] + ['/about/','/ad-policy/','/pri
 with open(os.path.join(OUT,'sitemap.xml'),'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             ''.join(f'<url><loc>{URL}{p}</loc><lastmod>2026-12-09</lastmod></url>\n' for p in paths) + '</urlset>\n')
-for fn in ['favicon.svg','sandbank-hero.jpg','ogp.jpg']:
+for fn in ['favicon.svg','sandbank-hero.jpg','ogp.jpg','google427d9ee414d29752.html']:
     shutil.copy(os.path.join(os.path.dirname(__file__),fn), OUT)
 print('ok')
