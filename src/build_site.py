@@ -3,8 +3,9 @@ import os, json, shutil
 import article01 as A1, article02 as A2, article03 as A3, article04 as A4, article05 as A5
 import article06 as A6, article07 as A7, article08 as A8, article09 as A9, article10 as A10
 import article11 as A11, article12 as A12, article13 as A13, article14 as A14, article15 as A15
+import article16 as A16, article17 as A17, article18 as A18, article19 as A19, article20 as A20
 A1.CAT = '歯間ブラシ・フロス'
-MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15]
+MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20]
 OUT = os.path.join(os.path.dirname(__file__), 'dist')
 SITE = 'デンタルケア図鑑'
 URL = 'https://sandbank.co.jp'
@@ -165,6 +166,11 @@ articles = [
  ('歯ブラシの選び方（かたさ・毛の長さ）', A13.SLUG),
  ('子どもの仕上げみがきは何歳まで？', A14.SLUG),
  ('寝る前のセルフケアの順番', A15.SLUG),
+ ('歯ぎしり用マウスピースは市販でいい？', A16.SLUG),
+ ('口臭の原因とセルフチェック', A17.SLUG),
+ ('歯ぐきから血が出るときは？', A18.SLUG),
+ ('矯正中のお手入れ道具', A19.SLUG),
+ ('妊娠中の歯ぐきケア', A20.SLUG),
 ]
 top = head(SITE + '｜歯周病専門医が選ぶセルフケア用品と使い方',
   '歯ブラシ・歯間ブラシ・フロス・歯みがき粉。毎日のセルフケアの道具の選び方と使い方を、歯周病専門医がやさしく解説します。', '/')

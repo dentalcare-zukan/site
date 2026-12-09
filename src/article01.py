@@ -148,7 +148,7 @@ ol.steps b{display:block;font-size:18px;line-height:1.5}
 ol.steps span{display:block;font-size:16px;color:#34474E}
 .voice{display:flex;gap:12px;align-items:flex-start;margin:6px 0 22px}
 .voice svg{flex:0 0 56px}
-.voice .bubble{flex:1;background:#FFFFFF;border:2px solid #9DB7BE;border-radius:12px;padding:12px 16px}
+.voice .bubble{flex:1;min-width:0;background:#FFFFFF;border:2px solid #9DB7BE;border-radius:12px;padding:12px 16px}
 .voice .bubble p.who{font-size:13px;color:#0E5E78;font-weight:700;margin:0 0 4px}
 .voice .bubble p{margin:0;font-size:16px}
 .page table.info thead th{background:#0E5E78;color:#FFFFFF;font-weight:500;white-space:nowrap}
