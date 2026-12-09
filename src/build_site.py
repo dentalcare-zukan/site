@@ -1,7 +1,9 @@
 # sandbank.co.jp を患者さん向けセルフケアサイト「デンタルケア図鑑」に作り替える静的サイト生成
 import os, json, shutil
 import article01 as A1, article02 as A2, article03 as A3, article04 as A4, article05 as A5
-MORE = [A2, A3, A4, A5]
+import article06 as A6, article07 as A7, article08 as A8, article09 as A9, article10 as A10
+A1.CAT = '歯間ブラシ・フロス'
+MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10]
 OUT = os.path.join(os.path.dirname(__file__), 'dist')
 SITE = 'デンタルケア図鑑'
 URL = 'https://sandbank.co.jp'
@@ -152,6 +154,11 @@ articles = [
  ('電動歯ブラシは必要？ 選ぶなら音波式', A3.SLUG),
  ('歯ぐきが気になる人の歯みがき粉の選び方', A4.SLUG),
  ('舌ブラシは使うべき？ 毎日の使い方', A5.SLUG),
+ ('ウォーターフロス（口腔洗浄器）は必要？', A6.SLUG),
+ ('知覚過敏の歯みがき粉の選び方', A7.SLUG),
+ ('マウスウォッシュ（洗口液）の選び方', A8.SLUG),
+ ('ホワイトニング歯みがき粉は効く？', A9.SLUG),
+ ('インプラントのお手入れ道具', A10.SLUG),
 ]
 top = head(SITE + '｜歯周病専門医が選ぶセルフケア用品と使い方',
   '歯ブラシ・歯間ブラシ・フロス・歯みがき粉。毎日のセルフケアの道具の選び方と使い方を、歯周病専門医がやさしく解説します。', '/')
@@ -287,7 +294,9 @@ page('/disclaimer/', '免責事項', 'デンタルケア図鑑の免責事項で
 
 ALL_ART = [A1] + MORE
 def related(cur):
-    items = [a for a in ALL_ART if a.SLUG != cur][:4]
+    me = [a for a in ALL_ART if a.SLUG == cur][0]
+    others = [a for a in ALL_ART if a.SLUG != cur]
+    items = ([a for a in others if a.CAT == me.CAT] + [a for a in others if a.CAT != me.CAT])[:4]
     cards = ''.join(f'<a class="rel" href="{a.SLUG}"><span>{a.TITLE.split("｜")[0]}</span></a>' for a in items)
     return f'<h2>あわせて読みたい</h2>\n<div class="rels">{cards}</div>\n'
 def with_related(html, cur):
