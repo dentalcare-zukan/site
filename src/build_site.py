@@ -71,7 +71,7 @@ footer.site p{font-size:13px;color:#A9B8BC}
 @media (max-width:600px){.logo{flex-direction:column;align-items:flex-start;gap:0}.logo b{font-size:22px}nav.main{gap:2px 18px}.hero h1{font-size:28px}h2.sec{font-size:24px}.page h1{font-size:25px}.hero{padding:32px 0 40px}section.block{padding:44px 0}}
 """
 
-CSS += A1.CSS + '\n.page .box.tip a,.page ol.steps a,.page .card a{color:#0E5E78;text-decoration:underline}\n'
+CSS += A1.CSS + '\n.rels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 28px}.rel{display:flex;align-items:center;min-height:64px;background:#fff;border:1px solid #E4DBC8;border-left:4px solid #0E5E78;border-radius:8px;padding:10px 14px;color:#13262E!important;text-decoration:none!important;font-size:16px!important;line-height:1.6}.rel:hover{background:#E3EEF0}@media(max-width:600px){.rels{grid-template-columns:1fr}}\n.page .box.tip a,.page ol.steps a,.page .card a{color:#0E5E78;text-decoration:underline}\n'
 CHECK = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 # カテゴリのアイコン（文字ラベルなし）
@@ -284,15 +284,24 @@ page('/disclaimer/', '免責事項', 'デンタルケア図鑑の免責事項で
 <p>当サイトからリンクしている外部のサイトの内容について、当社は責任を負いかねます。</p>
 ''')
 
+
+ALL_ART = [A1] + MORE
+def related(cur):
+    items = [a for a in ALL_ART if a.SLUG != cur][:4]
+    cards = ''.join(f'<a class="rel" href="{a.SLUG}"><span>{a.TITLE.split("｜")[0]}</span></a>' for a in items)
+    return f'<h2>あわせて読みたい</h2>\n<div class="rels">{cards}</div>\n'
+def with_related(html, cur):
+    return html.replace('<h2 class="refs-h">', related(cur) + '<h2 class="refs-h">', 1)
+
 # 記事
 ld = {"@context":"https://schema.org","@type":"Article","headline":A1.TITLE,"datePublished":"2026-12-03","author":{"@type":"Person","name":"歯周病専門医"},"publisher":{"@type":"Organization","name":"株式会社Sand Bank"},"mainEntityOfPage":URL+A1.SLUG,"image":URL+"/interdental-brush/interdental-hero.webp"}
-write(A1.SLUG, head(A1.TITLE, A1.DESC, A1.SLUG, ld, URL+'/interdental-brush/interdental-hero.webp') + f'<main class="narrow page">\n<p class="note" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ 歯間ブラシ・フロス</p>\n<h1>{A1.TITLE}</h1>\n{A1.body()}\n</main>\n' + FOOT)
+write(A1.SLUG, head(A1.TITLE, A1.DESC, A1.SLUG, ld, URL+'/interdental-brush/interdental-hero.webp') + f'<main class="narrow page">\n<p class="note" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ 歯間ブラシ・フロス</p>\n<h1>{A1.TITLE}</h1>\n{with_related(A1.body(), A1.SLUG)}\n</main>\n' + FOOT)
 
 for M in MORE:
     hero = URL+M.SLUG+M.PFX+'-hero.webp' if os.path.exists(os.path.join(os.path.dirname(__file__),'img',M.PFX+'-hero.webp')) else None
     ldm = {"@context":"https://schema.org","@type":"Article","headline":M.TITLE,"datePublished":M.ISO,"author":{"@type":"Person","name":"歯周病専門医"},"publisher":{"@type":"Organization","name":"株式会社Sand Bank"},"mainEntityOfPage":URL+M.SLUG}
     if hero: ldm["image"] = hero
-    write(M.SLUG, head(M.TITLE, M.DESC, M.SLUG, ldm, hero) + f'<main class="narrow page">\n<p class="note" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ {M.CAT}</p>\n<h1>{M.TITLE}</h1>\n{M.body()}\n</main>\n' + FOOT)
+    write(M.SLUG, head(M.TITLE, M.DESC, M.SLUG, ldm, hero) + f'<main class="narrow page">\n<p class="note" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ {M.CAT}</p>\n<h1>{M.TITLE}</h1>\n{with_related(M.body(), M.SLUG)}\n</main>\n' + FOOT)
     for f in os.listdir(os.path.join(os.path.dirname(__file__),'img')):
         if f.startswith(M.PFX+'-'): shutil.copy(os.path.join(os.path.dirname(__file__),'img',f), os.path.join(OUT,M.SLUG.strip('/'),f))
 
