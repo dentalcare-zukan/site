@@ -13,7 +13,7 @@ def fig(slug, prefix, name, alt, cap=None, hero=False):
     attr = 'fetchpriority="high"' if hero else 'loading="lazy"'
     c = f'<figcaption>{cap}</figcaption>' if cap else ''
     cls = 'fig hero' if hero else 'fig'
-    return (f'<figure class="{cls}"><img src="{slug}{prefix}-{name}.webp" width="1600" height="893" alt="{alt}" {attr} '
+    return (f'<figure class="{cls}"><img src="{slug}{prefix}-{name}.webp" width="1600" height="900" alt="{alt}" {attr} '
             f'style="width:100%;height:auto;border-radius:12px;display:block">{c}</figure>')
 
 def meta(date):
