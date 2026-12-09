@@ -4,8 +4,9 @@ import article01 as A1, article02 as A2, article03 as A3, article04 as A4, artic
 import article06 as A6, article07 as A7, article08 as A8, article09 as A9, article10 as A10
 import article11 as A11, article12 as A12, article13 as A13, article14 as A14, article15 as A15
 import article16 as A16, article17 as A17, article18 as A18, article19 as A19, article20 as A20
+import article21 as A21, article22 as A22, article23 as A23, article24 as A24, article25 as A25
 A1.CAT = '歯間ブラシ・フロス'
-MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20]
+MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25]
 OUT = os.path.join(os.path.dirname(__file__), 'dist')
 SITE = 'デンタルケア図鑑'
 URL = 'https://sandbank.co.jp'
@@ -171,6 +172,11 @@ articles = [
  ('歯ぐきから血が出るときは？', A18.SLUG),
  ('矯正中のお手入れ道具', A19.SLUG),
  ('妊娠中の歯ぐきケア', A20.SLUG),
+ ('糖尿病と歯周病の関係', A21.SLUG),
+ ('高齢の親の口のケア', A22.SLUG),
+ ('大人にもフッ素は必要？', A23.SLUG),
+ ('食後すぐの歯みがきはダメ？', A24.SLUG),
+ ('歯ブラシの交換時期', A25.SLUG),
 ]
 top = head(SITE + '｜歯周病専門医が選ぶセルフケア用品と使い方',
   '歯ブラシ・歯間ブラシ・フロス・歯みがき粉。毎日のセルフケアの道具の選び方と使い方を、歯周病専門医がやさしく解説します。', '/')
