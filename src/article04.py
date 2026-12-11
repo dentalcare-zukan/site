@@ -58,7 +58,7 @@ def body():
 {tip('歯みがき粉を変えても、出血が続くことがあります。それは、みがき方やすき間の掃除が足りていないサインかもしれません。','気をつけたいこと')}
 
 {today(['いま使っている歯みがき粉の、箱の裏の「有効成分」を見る','殺菌成分とフッ素1450ppmが入っているか確認する','ゆすぎを少なめの1回にしてみる'])}
-{consult('歯ぐきからの出血が2週間以上続く、歯ぐきが腫れて痛む、歯がぐらぐらする。こんなときは、歯みがき粉では対応できない歯ぐきの病気のことがあります。早めに歯科医院で見てもらいましょう。')}
+{consult('歯ぐきからの出血が3日以上続く、歯ぐきが腫れて痛む、歯がぐらぐらする。こんなときは、歯みがき粉では対応できない歯ぐきの病気のことがあります。早めに歯科医院で見てもらいましょう。')}
 
 {refs(['Riley P, Lamont T. Triclosan/copolymer containing toothpastes for oral health. Cochrane Database Syst Rev. 2013;(12):CD010514.','日本口腔衛生学会, 日本小児歯科学会, 日本歯科保存学会, 日本老年歯科医学会. 4学会合同のフッ化物配合歯磨剤の推奨される利用方法. 2023.','Walsh T, Worthington HV, Glenny AM, Marinho VCC, Jeroncic A. Fluoride toothpastes of different concentrations for preventing dental caries. Cochrane Database Syst Rev. 2019;3:CD007868.'])}
 '''

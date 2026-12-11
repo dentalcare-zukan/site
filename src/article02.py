@@ -63,12 +63,12 @@ def body():
 <thead><tr><th>こんなとき</th><th>どうする？</th></tr></thead><tbody>
 <tr><th scope="row">フロスが<br>切れる</th><td>詰め物のふちが欠けていることがあります。歯科医院で見てもらいましょう</td></tr>
 <tr><th scope="row">食べ物が<br>はさまる</th><td>すき間が広くなっている合図かもしれません。歯間ブラシを試します</td></tr>
-<tr><th scope="row">血が出る</th><td>やさしく続けてOK。2週間たっても続くなら歯科医院へ</td></tr>
+<tr><th scope="row">血が出る</th><td>やさしく続けてOK。3日たっても続くなら歯科医院へ</td></tr>
 </tbody></table>
 <p>使いはじめの出血は、歯ぐきに炎症があるサインのことが多いです。毎日やさしく掃除すると、少しずつ減っていくことが期待できます。</p>
 
 {today(['いちばん細い歯間ブラシと、Y字型のフロスを1つずつ用意する','今夜、歯間ブラシが入るか1か所ずつ試す','入らなかったすき間だけ、フロスを使う'])}
-{consult('出血が2週間以上続く、いつも同じ場所に食べ物がはさまる、フロスが同じところで切れる。こんなときは、歯ぐきの病気やむし歯が隠れていることがあります。かかりつけの歯科医院で確認してもらいましょう。')}
+{consult('出血が3日以上続く、いつも同じ場所に食べ物がはさまる、フロスが同じところで切れる。こんなときは、歯ぐきの病気やむし歯が隠れていることがあります。かかりつけの歯科医院で確認してもらいましょう。')}
 
 {refs(['Worthington HV, MacDonald L, Poklepovic Pericic T, et al. Home use of interdental cleaning devices, in addition to toothbrushing, for preventing and controlling periodontal diseases and dental caries. Cochrane Database Syst Rev. 2019;4:CD012018.','Kotsakis GA, Lian Q, Ioannou AL, Michalowicz BS, John MT, Chu H. A network meta-analysis of interproximal oral hygiene methods in the reduction of clinical indices of inflammation. J Periodontol. 2018;89(5):558-570.','Sälzer S, Slot DE, Van der Weijden FA, Dörfer CE. Efficacy of inter-dental mechanical plaque control in managing gingivitis – a meta-review. J Clin Periodontol. 2015;42 Suppl 16:S92-S105.'])}
 '''
