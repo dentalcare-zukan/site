@@ -47,9 +47,11 @@ def voice(text):
     return f'<div class="voice">{DOC}<div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>{text}</p></div></div>'
 
 def body():
+    from parts import pr, shop
     return f'''
 <figure class="fig hero"><img src="/interdental-brush/interdental-hero.webp" width="1600" height="893" alt="洗面台に、細いものから太いものまで色ちがいのL字型歯間ブラシが5本並んでいる写真" fetchpriority="high" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
 <p class="meta">{DATE}　｜　書いた人：歯周病専門医</p>
+{pr()}
 <div class="box concl"><ul>
 <li>{CHK}<span>サイズは、<b>いちばん細いもの</b>から試します</span></li>
 <li>{CHK}<span>当たりが弱いすき間<b>だけ</b>、1つ太いサイズにします</span></li>
@@ -108,6 +110,7 @@ def body():
 <article class="card"><h3>ドラッグストアのもの</h3><p>ガムなど。近所で手に入るので、切らしたときに困りません。</p></article>
 </div>
 <p class="note">どの商品も、初めはいちばん細いサイズから試してください。</p>
+{shop([('TePe オリジナル歯間ブラシ','サイズを選べるタイプです。持ち手の色でサイズを見分けられます。','https://item.rakuten.co.jp/iiha/24000182/'),('ルシェロ 歯間ブラシ（ハンドル付）','歯科医院でも使われる定番です。サイズの種類が多くそろっています。','https://item.rakuten.co.jp/m4-magic/gcshikanset-1/')])}
 
 <h2>正しい使い方は？</h2>
 <ol class="steps">

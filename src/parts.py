@@ -36,3 +36,20 @@ def steps(items):
 
 def refs(items):
     return '<h2 class="refs-h">参考文献</h2>\n<ol class="refs">' + ''.join(f'<li>{r}</li>' for r in items) + '</ol>'
+
+# ---- 楽天アフィリエイト ----
+from urllib.parse import quote
+RAKUTEN_ID = '5ac5df7e.155284b7.5ac5df7f.0c375ff6'
+def rk(url):
+    return f'https://hb.afl.rakuten.co.jp/hgc/{RAKUTEN_ID}/?pc={quote(url, safe="")}&m={quote(url, safe="")}'
+
+def pr():
+    return '<p class="pr">この記事には広告（楽天アフィリエイト）が含まれています。紹介する商品は、歯周病専門医の考えで選んでいます。</p>'
+
+def shop(items):
+    """items: [(商品名, ひとこと, 楽天の商品URL)]"""
+    cards = ''.join(
+        f'<article class="card shop"><h3>{n}</h3><p>{d}</p>'
+        f'<a class="btn-rk" href="{rk(u)}" target="_blank" rel="sponsored nofollow noopener">楽天市場で見る</a></article>'
+        for n, d, u in items)
+    return f'<div class="cards shops">{cards}</div>'
