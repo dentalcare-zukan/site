@@ -80,7 +80,7 @@ footer.site p{font-size:13px;color:#A9B8BC}
 @media (max-width:600px){.logo{flex-direction:column;align-items:flex-start;gap:0}.logo b{font-size:22px}nav.main{gap:2px 18px}.hero h1{font-size:28px}h2.sec{font-size:24px}.page h1{font-size:25px}.hero{padding:32px 0 40px}section.block{padding:44px 0}}
 """
 
-CSS += A1.CSS + '\n.rels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 28px}.rel{display:flex;align-items:center;min-height:64px;background:#fff;border:1px solid #E4DBC8;border-left:4px solid #0E5E78;border-radius:8px;padding:10px 14px;color:#13262E!important;text-decoration:none!important;font-size:16px!important;line-height:1.6}.rel:hover{background:#E3EEF0}@media(max-width:600px){.rels{grid-template-columns:1fr}}\n.page .box.tip a,.page ol.steps a,.page .card a{color:#0E5E78;text-decoration:underline}\n' + '.page p.pr{font-size:13px!important;color:#55666C;background:#F2ECDF;border-radius:6px;padding:8px 12px;margin:0 0 18px}.shops .card.shop{justify-content:space-between}.page .card a.btn-rk{display:block;margin-top:auto;text-align:center;background:#BF0000;color:#fff!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px}.page .card a.btn-rk:hover{background:#8C0000}\n'
+CSS += A1.CSS + '\n.rels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 28px}.rel{display:flex;align-items:center;min-height:64px;background:#fff;border:1px solid #E4DBC8;border-left:4px solid #0E5E78;border-radius:8px;padding:10px 14px;color:#13262E!important;text-decoration:none!important;font-size:16px!important;line-height:1.6}.rel:hover{background:#E3EEF0}@media(max-width:600px){.rels{grid-template-columns:1fr}}\n.page .box.tip a,.page ol.steps a,.page .card a{color:#0E5E78;text-decoration:underline}\n' + '.page p.pr{font-size:13px!important;color:#55666C;background:#F2ECDF;border-radius:6px;padding:8px 12px;margin:0 0 18px}.shops .card.shop{justify-content:space-between}.page .card a.btn-rk{display:block;margin-top:auto;text-align:center;background:#BF0000;color:#fff!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px}.page .card a.btn-rk:hover{background:#8C0000}.page .card a.btn-amz{display:block;margin-top:8px;text-align:center;background:#FFD814;color:#13262E!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px;border:1px solid #F2C200}.page .card a.btn-amz:hover{background:#F7CA00}\n'
 CHECK = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 # カテゴリのアイコン（文字ラベルなし）
@@ -273,6 +273,7 @@ page('/ad-policy/', '広告について', 'デンタルケア図鑑の広告（�
 <p>当サイトは、アフィリエイトプログラムに参加しています。記事のリンクから商品が購入されると、運営会社に紹介料が支払われます。</p>
 <p>購入する方の支払い金額が、このしくみで高くなることはありません。</p>
 <p>参加しているプログラムの例：A8.net、もしもアフィリエイト、Amazonアソシエイト、楽天アフィリエイト など</p>
+<p>Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。</p>
 <h2>商品を選ぶときの基準</h2>
 <ol>
 <li>歯科医院で患者さんに説明するときと、同じ考え方で選びます</li>
