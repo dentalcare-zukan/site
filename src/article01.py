@@ -50,7 +50,7 @@ def body():
     from parts import pr, shop
     return f'''
 <figure class="fig hero"><img src="/interdental-brush/interdental-hero.webp" width="1600" height="893" alt="洗面台に、細いものから太いものまで色ちがいのL字型歯間ブラシが5本並んでいる写真" fetchpriority="high" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
-<p class="meta">{DATE}　｜　書いた人：歯周病専門医</p>
+<p class="meta">{DATE}　｜　書いた人：<a href="/writer/">歯周病専門医</a></p>
 {pr()}
 <div class="box concl"><ul>
 <li>{CHK}<span>サイズは、<b>いちばん細いもの</b>から試します</span></li>

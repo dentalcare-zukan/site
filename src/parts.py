@@ -17,7 +17,7 @@ def fig(slug, prefix, name, alt, cap=None, hero=False):
             f'style="width:100%;height:auto;border-radius:12px;display:block">{c}</figure>')
 
 def meta(date):
-    return f'<p class="meta">{date}　｜　書いた人：歯周病専門医</p>'
+    return f'<p class="meta">{date}　｜　書いた人：<a href="/writer/">歯周病専門医</a></p>'
 
 def concl(items):
     return '<div class="box concl"><ul>' + ''.join(f'<li>{CHK}<span>{t}</span></li>' for t in items) + '</ul></div>'

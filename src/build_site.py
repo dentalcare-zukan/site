@@ -6,8 +6,9 @@ import article11 as A11, article12 as A12, article13 as A13, article14 as A14, a
 import article16 as A16, article17 as A17, article18 as A18, article19 as A19, article20 as A20
 import article21 as A21, article22 as A22, article23 as A23, article24 as A24, article25 as A25
 import article26 as A26, article27 as A27, article28 as A28, article29 as A29, article30 as A30, article31 as A31
+import article32 as A32, article33 as A33, article34 as A34, article35 as A35
 A1.CAT = '歯間ブラシ・フロス'
-MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A26, A27, A28, A29, A30, A31]
+MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A26, A27, A28, A29, A30, A31, A32, A33, A34, A35]
 # アイキャッチ画像がそろっていない記事はまだ公開しない
 MORE = [M for M in MORE if os.path.exists(os.path.join(os.path.dirname(__file__),'img',M.PFX+'-hero.webp')) and not getattr(M,'WAIT',False)]
 PUB = {A1.SLUG} | {M.SLUG for M in MORE}
@@ -187,6 +188,10 @@ articles = [
  ('歯周病の初期症状セルフチェック', A29.SLUG),
  ('たばこと歯周病', A30.SLUG),
  ('歯周病は治る？ 治療の流れ', A31.SLUG),
+ ('口が乾く（ドライマウス）', A32.SLUG),
+ ('子どものフッ素の使い方', A33.SLUG),
+ ('日中の食いしばり', A34.SLUG),
+ ('旅行・出張のオーラルケア', A35.SLUG),
 ]
 articles = [a for a in articles if not isinstance(a,tuple) or a[1] in PUB]
 top = head(SITE + '｜歯周病専門医が選ぶセルフケア用品と使い方',
@@ -230,6 +235,8 @@ top += f'''<main>
 <h3>歯周病専門医</h3>
 <p>日本歯周病学会の歯周病専門医です。毎日、診療室で患者さんの歯ぐきを見ています。</p>
 <p>「どの歯ブラシがいいですか？」とよく聞かれます。診療室でお話ししている選び方を、ここにまとめていきます。</p>
+<p>自身も咽頭がんの治療で、食べられないつらさを経験しました。口の病気で食事に困る人を減らしたいと思い、書いています。</p>
+<p><a href="/writer/">プロフィールをくわしく見る</a></p>
 <p class="note">記事は一般的な情報です。歯ぐきの出血や痛みがあるときは、かかりつけの歯科医院に相談してください。</p>
 </div></div>
 </div></section>
@@ -244,6 +251,34 @@ top += f'''<main>
 </main>
 ''' + FOOT
 write('/', top)
+
+# ---------------- 書いている人 ----------------
+page('/writer/', '書いている人', 'デンタルケア図鑑を書いている歯周病専門医のプロフィールです。咽頭がんの治療で食べられない時期を経験し、口の病気で食事に困る人のために情報を発信しています。', '''
+<div class="box" style="margin-bottom:24px"><p>日本歯周病学会の歯周病専門医です。咽頭がんの治療で、食事がとれないつらさを経験しました。口の病気で食べられない人を減らしたいと思い、この図鑑を書いています。</p></div>
+<h2>どんな歯科医師ですか？</h2>
+<p>毎日、診療室で歯周病やインプラントの治療をしています。</p>
+<table class="info"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><tbody>
+<tr><th scope="row">専門</th><td>日本歯周病学会 歯周病専門医</td></tr>
+<tr><th scope="row">所属</th><td>米国歯周病学会（AAP）会員</td></tr>
+<tr><th scope="row">学んだ場所</th><td>アメリカ（歯周病）、スペイン（インプラント）</td></tr>
+</tbody></table>
+<p>アメリカとヨーロッパ、両方の考え方を学んだことが、今の治療の土台になっています。</p>
+<h2>なぜ、この図鑑を書いているのですか？</h2>
+<p>きっかけは、自分自身のがんの治療でした。</p>
+<table class="info"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><tbody>
+<tr><th scope="row">診断</th><td>咽頭がん（ステージ4）と診断されました</td></tr>
+<tr><th scope="row">治療</th><td>パクリタキセルなどの抗がん剤治療、頸部郭清術、35回の放射線治療を受けました</td></tr>
+<tr><th scope="row">治療中</th><td>食事がまともにとれず、体重が20kg落ちました</td></tr>
+<tr><th scope="row">回復後</th><td>口の病気で食べられない人のために、活動を始めました</td></tr>
+</tbody></table>
+<p>食べられない毎日は、体だけでなく、気持ちも弱らせます。回復したとき、同じように困る人の力になりたいと考えました。</p>
+<h2>どんな活動をしていますか？</h2>
+<div class="cards">
+<article class="card"><h3>情報発信</h3><p>この図鑑で、毎日のセルフケアと、受診の目安をわかりやすく伝えています。</p></article>
+<article class="card"><h3>食べられない時期を減らす</h3><p>自分の医院では、治療中に食べられない時期をなるべく減らすしくみをつくっています。</p></article>
+</div>
+<p>記事は一般的な情報です。気になる症状があるときは、かかりつけの歯科医院に相談してください。</p>
+''')
 
 # ---------------- 運営者情報 ----------------
 page('/about/', '運営者情報', 'デンタルケア図鑑の運営者情報です。運営は株式会社Sand Bankです。', f'''
@@ -353,7 +388,7 @@ write('/404', head('ページが見つかりません', 'お探しのページ�
 shutil.move(os.path.join(OUT,'404','index.html'), os.path.join(OUT,'404.html')); os.rmdir(os.path.join(OUT,'404'))
 with open(os.path.join(OUT,'robots.txt'),'w') as f:
     f.write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')
-paths = ['/', A1.SLUG] + [M.SLUG for M in MORE] + ['/about/','/ad-policy/','/privacy/','/disclaimer/']
+paths = ['/', A1.SLUG] + [M.SLUG for M in MORE] + ['/writer/','/about/','/ad-policy/','/privacy/','/disclaimer/']
 with open(os.path.join(OUT,'sitemap.xml'),'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             ''.join(f'<url><loc>{URL}{p}</loc><lastmod>2026-12-09</lastmod></url>\n' for p in paths) + '</urlset>\n')
