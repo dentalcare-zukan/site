@@ -5,11 +5,11 @@ import article06 as A6, article07 as A7, article08 as A8, article09 as A9, artic
 import article11 as A11, article12 as A12, article13 as A13, article14 as A14, article15 as A15
 import article16 as A16, article17 as A17, article18 as A18, article19 as A19, article20 as A20
 import article21 as A21, article22 as A22, article23 as A23, article24 as A24, article25 as A25
-import article26 as A26, article27 as A27, article28 as A28, article29 as A29, article30 as A30
+import article26 as A26, article27 as A27, article28 as A28, article29 as A29, article30 as A30, article31 as A31
 A1.CAT = '歯間ブラシ・フロス'
-MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A26, A27, A28, A29, A30]
+MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A26, A27, A28, A29, A30, A31]
 # アイキャッチ画像がそろっていない記事はまだ公開しない
-MORE = [M for M in MORE if os.path.exists(os.path.join(os.path.dirname(__file__),'img',M.PFX+'-hero.webp'))]
+MORE = [M for M in MORE if os.path.exists(os.path.join(os.path.dirname(__file__),'img',M.PFX+'-hero.webp')) and not getattr(M,'WAIT',False)]
 PUB = {A1.SLUG} | {M.SLUG for M in MORE}
 OUT = os.path.join(os.path.dirname(__file__), 'dist')
 SITE = 'デンタルケア図鑑'
@@ -186,6 +186,7 @@ articles = [
  ('歯石は自分で取れる？', A28.SLUG),
  ('歯周病の初期症状セルフチェック', A29.SLUG),
  ('たばこと歯周病', A30.SLUG),
+ ('歯周病は治る？ 治療の流れ', A31.SLUG),
 ]
 articles = [a for a in articles if not isinstance(a,tuple) or a[1] in PUB]
 top = head(SITE + '｜歯周病専門医が選ぶセルフケア用品と使い方',
