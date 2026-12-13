@@ -6,9 +6,9 @@ import article11 as A11, article12 as A12, article13 as A13, article14 as A14, a
 import article16 as A16, article17 as A17, article18 as A18, article19 as A19, article20 as A20
 import article21 as A21, article22 as A22, article23 as A23, article24 as A24, article25 as A25
 import article26 as A26, article27 as A27, article28 as A28, article29 as A29, article30 as A30, article31 as A31
-import article32 as A32, article33 as A33, article34 as A34, article35 as A35
+import article32 as A32, article33 as A33, article34 as A34, article35 as A35, article36 as A36
 A1.CAT = '歯間ブラシ・フロス'
-MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A26, A27, A28, A29, A30, A31, A32, A33, A34, A35]
+MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A26, A27, A28, A29, A30, A31, A32, A33, A34, A35, A36]
 # アイキャッチ画像がそろっていない記事はまだ公開しない
 MORE = [M for M in MORE if os.path.exists(os.path.join(os.path.dirname(__file__),'img',M.PFX+'-hero.webp')) and not getattr(M,'WAIT',False)]
 PUB = {A1.SLUG} | {M.SLUG for M in MORE}
@@ -192,6 +192,7 @@ articles = [
  ('子どものフッ素の使い方', A33.SLUG),
  ('日中の食いしばり', A34.SLUG),
  ('旅行・出張のオーラルケア', A35.SLUG),
+ ('インプラントは何年もつ？', A36.SLUG),
 ]
 articles = [a for a in articles if not isinstance(a,tuple) or a[1] in PUB]
 top = head(SITE + '｜歯周病専門医が選ぶセルフケア用品と使い方',
