@@ -5,7 +5,7 @@ DESC = '歯間ブラシのサイズ・形・素材の選び方を歯周病専門
 DATE = '2026年12月3日'
 
 CHK = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-DOC = '<svg width="56" height="56" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#E3EEF0"/><circle cx="36" cy="29" r="12" fill="#FFFFFF"/><path d="M14 62c3-12 12-18 22-18s19 6 22 18" fill="#FFFFFF"/><path d="M30 46l6 7 6-7" stroke="#0E5E78" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>'
+DOC = '<img class="av" src="/avatar.webp" width="64" height="64" alt="歯周病専門医のイラスト">'
 
 # 図1：歯と歯のあいだ。歯ブラシの毛先は届かず、歯間ブラシは通る（文字なし）
 FIG1 = '''<svg viewBox="0 0 640 300" role="img" aria-label="歯ブラシの毛先は歯と歯のすき間に届かず、歯間ブラシはすき間を通り抜けるようす" style="width:100%;height:auto;display:block">
@@ -150,7 +150,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;widt
 ol.steps b{display:block;font-size:18px;line-height:1.5}
 ol.steps span{display:block;font-size:16px;color:#34474E}
 .voice{display:flex;gap:12px;align-items:flex-start;margin:6px 0 22px}
-.voice svg{flex:0 0 56px}
+.voice img.av{flex:0 0 64px;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;background:#E3EEF0}
 .voice .bubble{flex:1;min-width:0;background:#FFFFFF;border:2px solid #9DB7BE;border-radius:12px;padding:12px 16px}
 .voice .bubble p.who{font-size:13px;color:#0E5E78;font-weight:700;margin:0 0 4px}
 .voice .bubble p{margin:0;font-size:16px}

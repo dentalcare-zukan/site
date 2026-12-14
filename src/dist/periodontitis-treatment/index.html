@@ -64,7 +64,7 @@ a.t{color:#0E5E78}
 .badge.new{background:#0E5E78;color:#fff}
 .badge{font-size:13px;color:#0E5E78;border:1px solid #0E5E78;border-radius:999px;padding:2px 12px;white-space:nowrap}
 .writer{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;background:#FFFFFF;border-radius:8px;padding:24px 22px;border:1px solid #E4DBC8}
-.writer svg{flex:0 0 72px}
+.writer img{flex:0 0 96px}
 .writer .w{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px}
 .writer h3{font-size:18px}
 .note{font-size:14px;color:#55666C}
@@ -95,7 +95,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;widt
 ol.steps b{display:block;font-size:18px;line-height:1.5}
 ol.steps span{display:block;font-size:16px;color:#34474E}
 .voice{display:flex;gap:12px;align-items:flex-start;margin:6px 0 22px}
-.voice svg{flex:0 0 56px}
+.voice img.av{flex:0 0 64px;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;background:#E3EEF0}
 .voice .bubble{flex:1;min-width:0;background:#FFFFFF;border:2px solid #9DB7BE;border-radius:12px;padding:12px 16px}
 .voice .bubble p.who{font-size:13px;color:#0E5E78;font-weight:700;margin:0 0 4px}
 .voice .bubble p{margin:0;font-size:16px}
@@ -116,7 +116,7 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 .rels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 28px}.rel{display:flex;align-items:center;min-height:64px;background:#fff;border:1px solid #E4DBC8;border-left:4px solid #0E5E78;border-radius:8px;padding:10px 14px;color:#13262E!important;text-decoration:none!important;font-size:16px!important;line-height:1.6}.rel:hover{background:#E3EEF0}@media(max-width:600px){.rels{grid-template-columns:1fr}}
 .page .box.tip a,.page ol.steps a,.page .card a{color:#0E5E78;text-decoration:underline}
 .page p.pr{font-size:13px!important;color:#55666C;background:#F2ECDF;border-radius:6px;padding:8px 12px;margin:0 0 18px}.shops .card.shop{justify-content:space-between}.page .card a.btn-rk{display:block;margin-top:auto;text-align:center;background:#BF0000;color:#fff!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px}.page .card a.btn-rk:hover{background:#8C0000}.page .card a.btn-amz{display:block;margin-top:8px;text-align:center;background:#FFD814;color:#13262E!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px;border:1px solid #F2C200}.page .card a.btn-amz:hover{background:#F7CA00}
-.shops{grid-template-columns:1fr!important}.shops .card.shop{flex-direction:row;align-items:center;gap:16px;padding:16px}.shop-pic{flex:0 0 120px;display:block;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #EFE8D8}.shop-pic img{width:120px;height:120px;object-fit:contain;display:block}.shop-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.page .shop-body h3 a{color:#13262E!important;text-decoration:none!important}.page .shop-body p{font-size:15px!important;margin:0}.shop-btns{display:flex;gap:8px;margin-top:4px}.page .shop-btns a.btn-rk,.page .shop-btns a.btn-amz{flex:1;margin:0;padding:9px 8px;font-size:15px!important}.page a.plink{color:#BF0000;font-weight:700;text-decoration:underline}@media(max-width:600px){.shop-pic{flex-basis:96px}.shop-pic img{width:96px;height:96px}.shop-btns{flex-direction:column}}
+.shops{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important}.shops .card.shop{flex-direction:column;gap:10px;padding:16px}.shop-pic{display:block;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #EFE8D8}.shop-pic img{width:100%;height:240px;object-fit:contain;display:block}.shop-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.page .shop-body h3 a{color:#13262E!important;text-decoration:none!important}.page .shop-body p{font-size:15px!important;margin:0}.shop-btns{display:flex;gap:8px;margin-top:auto;padding-top:6px}.page .shop-btns a.btn-rk,.page .shop-btns a.btn-amz{flex:1;margin:0;padding:10px 8px;font-size:15px!important}.page a.plink{color:#BF0000;font-weight:700;text-decoration:underline}@media(max-width:600px){.shop-pic img{height:260px}}
 </style>
 </head>
 <body>
@@ -145,7 +145,7 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 <article class="card"><h3>病状安定</h3><p>大部分は良くなったものの、一部に深いポケットが残る状態です。定期的な管理で、悪くならないように保ちます。</p></article>
 </div>
 <p>ただし、歯周病でなくなった骨は、<b>基本的には元に戻りません</b>。骨の形によっては、再生療法で一部を取り戻せることがあります<sup>[2]</sup>。</p>
-<div class="voice"><svg width="56" height="56" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#E3EEF0"/><circle cx="36" cy="29" r="12" fill="#FFFFFF"/><path d="M14 62c3-12 12-18 22-18s19 6 22 18" fill="#FFFFFF"/><path d="M30 46l6 7 6-7" stroke="#0E5E78" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>歯周病は、完治は難しい病気です。長い目で、3か月に1回、歯科医院で定期的にメインテナンスを受けていくことが大事です。また、メインテナンスしやすい治療法を選んでいくことも、とても大切です。その一つが、インプラント治療です。</p></div></div>
+<div class="voice"><img class="av" src="/avatar.webp" width="64" height="64" alt="歯周病専門医のイラスト"><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>歯周病は、完治は難しい病気です。長い目で、3か月に1回、歯科医院で定期的にメインテナンスを受けていくことが大事です。また、メインテナンスしやすい治療法を選んでいくことも、とても大切です。その一つが、インプラント治療です。</p></div></div>
 <p>歯を失ったあとの治療は、その後のお手入れのしやすさにも関わります。どの方法が合うかは、口の中の状態で変わります。かかりつけの歯科医院で、お手入れのしやすさも含めて相談しましょう。</p>
 
 <h2>治療は、どんな順番で進みますか？</h2>
@@ -167,7 +167,7 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 <p>とくに、歯と歯のあいだは歯ブラシだけでは届きません。歯間ブラシやフロスを使いましょう。選び方は<a href="/interdental-brush/">歯間ブラシの選び方</a>で紹介しています。</p>
 <h2>治りやすい人と、治りにくい人の違いは？</h2>
 <p>歯周病専門医は、<b>重症度・骨の形・治療を受ける場所・本人の覚悟</b>の4つが大きいと考えています。</p>
-<div class="voice"><svg width="56" height="56" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#E3EEF0"/><circle cx="36" cy="29" r="12" fill="#FFFFFF"/><path d="M14 62c3-12 12-18 22-18s19 6 22 18" fill="#FFFFFF"/><path d="M30 46l6 7 6-7" stroke="#0E5E78" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>歯周病は、ステージ1〜4まであります。重症度によって必要な治療も違い、軽いほうが治りやすいです。また、専門的には「垂直性骨欠損」という骨の減り方だと、再生療法がうまくいきやすく、歯周病としては治りやすいです。</p></div></div>
+<div class="voice"><img class="av" src="/avatar.webp" width="64" height="64" alt="歯周病専門医のイラスト"><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>歯周病は、ステージ1〜4まであります。重症度によって必要な治療も違い、軽いほうが治りやすいです。また、専門的には「垂直性骨欠損」という骨の減り方だと、再生療法がうまくいきやすく、歯周病としては治りやすいです。</p></div></div>
 <table class="info"><colgroup><col style="width:34%"><col style="width:66%"></colgroup>
 <thead><tr><th>違いが出るところ</th><th>くわしく</th></tr></thead><tbody>
 <tr><th scope="row">重症度</th><td>ステージ1〜4のうち、軽いほど治りやすいです</td></tr>
@@ -177,7 +177,7 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 </tbody></table>
 <p>骨が横に平らに減っている場合は、再生療法が向きにくいです。このときは「切除療法」という方法で、歯ぐきや骨の形を整えて治します<sup>[2]</sup>。</p>
 <p>切除療法では、再生療法にくらべて歯のゆれが残りやすいです。そのときは、歯どうしをつないで支える「歯周補綴治療」を選びます。</p>
-<div class="voice"><svg width="56" height="56" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#E3EEF0"/><circle cx="36" cy="29" r="12" fill="#FFFFFF"/><path d="M14 62c3-12 12-18 22-18s19 6 22 18" fill="#FFFFFF"/><path d="M30 46l6 7 6-7" stroke="#0E5E78" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>歯周病の治療は、高度な技術が必要です。私のような歯周病専門医のもとで治療を受けるなど、専門的な治療ができる歯科医院を見つけることも重要です。根本から治すには時間も費用もかかるので、患者さんの「きちんと治すぞ」という覚悟があるかどうかも、結果に影響します。</p></div></div>
+<div class="voice"><img class="av" src="/avatar.webp" width="64" height="64" alt="歯周病専門医のイラスト"><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>歯周病の治療は、高度な技術が必要です。私のような歯周病専門医のもとで治療を受けるなど、専門的な治療ができる歯科医院を見つけることも重要です。根本から治すには時間も費用もかかるので、患者さんの「きちんと治すぞ」という覚悟があるかどうかも、結果に影響します。</p></div></div>
 
 <h2>治ったあとは、何を続ければいいですか？</h2>
 <p><b>定期的なメインテナンス</b>です。歯周病は、再発しやすい病気だからです。</p>

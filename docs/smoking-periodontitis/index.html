@@ -64,7 +64,7 @@ a.t{color:#0E5E78}
 .badge.new{background:#0E5E78;color:#fff}
 .badge{font-size:13px;color:#0E5E78;border:1px solid #0E5E78;border-radius:999px;padding:2px 12px;white-space:nowrap}
 .writer{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;background:#FFFFFF;border-radius:8px;padding:24px 22px;border:1px solid #E4DBC8}
-.writer svg{flex:0 0 72px}
+.writer img{flex:0 0 96px}
 .writer .w{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px}
 .writer h3{font-size:18px}
 .note{font-size:14px;color:#55666C}
@@ -95,7 +95,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;widt
 ol.steps b{display:block;font-size:18px;line-height:1.5}
 ol.steps span{display:block;font-size:16px;color:#34474E}
 .voice{display:flex;gap:12px;align-items:flex-start;margin:6px 0 22px}
-.voice svg{flex:0 0 56px}
+.voice img.av{flex:0 0 64px;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;background:#E3EEF0}
 .voice .bubble{flex:1;min-width:0;background:#FFFFFF;border:2px solid #9DB7BE;border-radius:12px;padding:12px 16px}
 .voice .bubble p.who{font-size:13px;color:#0E5E78;font-weight:700;margin:0 0 4px}
 .voice .bubble p{margin:0;font-size:16px}
@@ -116,7 +116,7 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 .rels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 28px}.rel{display:flex;align-items:center;min-height:64px;background:#fff;border:1px solid #E4DBC8;border-left:4px solid #0E5E78;border-radius:8px;padding:10px 14px;color:#13262E!important;text-decoration:none!important;font-size:16px!important;line-height:1.6}.rel:hover{background:#E3EEF0}@media(max-width:600px){.rels{grid-template-columns:1fr}}
 .page .box.tip a,.page ol.steps a,.page .card a{color:#0E5E78;text-decoration:underline}
 .page p.pr{font-size:13px!important;color:#55666C;background:#F2ECDF;border-radius:6px;padding:8px 12px;margin:0 0 18px}.shops .card.shop{justify-content:space-between}.page .card a.btn-rk{display:block;margin-top:auto;text-align:center;background:#BF0000;color:#fff!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px}.page .card a.btn-rk:hover{background:#8C0000}.page .card a.btn-amz{display:block;margin-top:8px;text-align:center;background:#FFD814;color:#13262E!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px;border:1px solid #F2C200}.page .card a.btn-amz:hover{background:#F7CA00}
-.shops{grid-template-columns:1fr!important}.shops .card.shop{flex-direction:row;align-items:center;gap:16px;padding:16px}.shop-pic{flex:0 0 120px;display:block;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #EFE8D8}.shop-pic img{width:120px;height:120px;object-fit:contain;display:block}.shop-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.page .shop-body h3 a{color:#13262E!important;text-decoration:none!important}.page .shop-body p{font-size:15px!important;margin:0}.shop-btns{display:flex;gap:8px;margin-top:4px}.page .shop-btns a.btn-rk,.page .shop-btns a.btn-amz{flex:1;margin:0;padding:9px 8px;font-size:15px!important}.page a.plink{color:#BF0000;font-weight:700;text-decoration:underline}@media(max-width:600px){.shop-pic{flex-basis:96px}.shop-pic img{width:96px;height:96px}.shop-btns{flex-direction:column}}
+.shops{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important}.shops .card.shop{flex-direction:column;gap:10px;padding:16px}.shop-pic{display:block;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #EFE8D8}.shop-pic img{width:100%;height:240px;object-fit:contain;display:block}.shop-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.page .shop-body h3 a{color:#13262E!important;text-decoration:none!important}.page .shop-body p{font-size:15px!important;margin:0}.shop-btns{display:flex;gap:8px;margin-top:auto;padding-top:6px}.page .shop-btns a.btn-rk,.page .shop-btns a.btn-amz{flex:1;margin:0;padding:10px 8px;font-size:15px!important}.page a.plink{color:#BF0000;font-weight:700;text-decoration:underline}@media(max-width:600px){.shop-pic img{height:260px}}
 </style>
 </head>
 <body>
@@ -148,14 +148,14 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 
 <h2>なぜ、気づいたときには重症なのですか？</h2>
 <p>たばこを吸っていると、<b>歯ぐきから血が出にくくなる</b>からです<sup>[2]</sup>。</p>
-<div class="voice"><svg width="56" height="56" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#E3EEF0"/><circle cx="36" cy="29" r="12" fill="#FFFFFF"/><path d="M14 62c3-12 12-18 22-18s19 6 22 18" fill="#FFFFFF"/><path d="M30 46l6 7 6-7" stroke="#0E5E78" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>喫煙をしていると、歯周病の症状が進んでいても出血などの症状が出にくく、わかりにくくなります。気がつくと重症化している危険性があります。</p></div></div>
+<div class="voice"><img class="av" src="/avatar.webp" width="64" height="64" alt="歯周病専門医のイラスト"><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>喫煙をしていると、歯周病の症状が進んでいても出血などの症状が出にくく、わかりにくくなります。気がつくと重症化している危険性があります。</p></div></div>
 <figure class="fig"><img src="/smoking-periodontitis/smoke-fig1.webp" width="1600" height="900" alt="白い洗面ボウルの縁に、歯ブラシと伏せた手鏡が置かれた静かな写真" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption>血が出ないことが、安心のサインとはかぎりません。</figcaption></figure>
 <p>ふつうは、歯みがきのときの出血が歯周病のサインになります。たばこを吸う人は、このサインが出にくくなります。</p>
 <p>「血が出ないから大丈夫」とは考えず、定期的に歯科医院で検査を受けましょう。セルフチェックは<a href="/periodontitis-self-check/">歯周病の初期症状セルフチェック</a>で紹介しています。</p>
 
 <h2>禁煙は、どうやって始めればいいですか？</h2>
 <p>歯周病専門医は、<b>ひとりで、一度にやめようとしなくていい</b>と考えています。</p>
-<div class="voice"><svg width="56" height="56" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#E3EEF0"/><circle cx="36" cy="29" r="12" fill="#FFFFFF"/><path d="M14 62c3-12 12-18 22-18s19 6 22 18" fill="#FFFFFF"/><path d="M30 46l6 7 6-7" stroke="#0E5E78" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>たばこは歯周病のリスク因子なので、禁煙が好ましいです。ただ、ひとりでやめるのも、一度にやめるのも難しいと思います。たばこをやめられない状況は、たばこへの依存症とも言えます。禁煙外来のある医療機関で相談して、チャンピックスなどの薬を処方してもらうのも、禁煙のひとつの道です。</p></div></div>
+<div class="voice"><img class="av" src="/avatar.webp" width="64" height="64" alt="歯周病専門医のイラスト"><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>たばこは歯周病のリスク因子なので、禁煙が好ましいです。ただ、ひとりでやめるのも、一度にやめるのも難しいと思います。たばこをやめられない状況は、たばこへの依存症とも言えます。禁煙外来のある医療機関で相談して、チャンピックスなどの薬を処方してもらうのも、禁煙のひとつの道です。</p></div></div>
 <table class="info"><colgroup><col style="width:34%"><col style="width:66%"></colgroup>
 <thead><tr><th>方法</th><th>内容</th></tr></thead><tbody>
 <tr><th scope="row">禁煙外来</th><td>医師と相談しながら、禁煙補助薬を使って進めます。条件を満たせば健康保険が使えます</td></tr>
@@ -167,7 +167,7 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 <h2>場所や習慣を変えるのも効果的ですか？</h2>
 <p>効果が期待できます。吸いたくなる<b>きっかけ</b>を減らすことが大切です。</p>
 <figure class="fig"><img src="/smoking-periodontitis/smoke-fig2.webp" width="1600" height="900" alt="窓を開けた明るい部屋で、カーテンが風にゆれ、白いソファと観葉植物が置かれた写真" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption>吸っていた場所を、別の使い方に変えるのもひとつの方法です。</figcaption></figure>
-<div class="voice"><svg width="56" height="56" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#E3EEF0"/><circle cx="36" cy="29" r="12" fill="#FFFFFF"/><path d="M14 62c3-12 12-18 22-18s19 6 22 18" fill="#FFFFFF"/><path d="M30 46l6 7 6-7" stroke="#0E5E78" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>私の患者さんは、たばこを吸っていた部屋があったそうです。その部屋を「開かずの間」にすることで禁煙でき、それが10年近く続いています。そういうきっかけとなる場所や習慣を変えていくことも、有効な方法かもしれません。</p></div></div>
+<div class="voice"><img class="av" src="/avatar.webp" width="64" height="64" alt="歯周病専門医のイラスト"><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>私の患者さんは、たばこを吸っていた部屋があったそうです。その部屋を「開かずの間」にすることで禁煙でき、それが10年近く続いています。そういうきっかけとなる場所や習慣を変えていくことも、有効な方法かもしれません。</p></div></div>
 <p>禁煙すると、歯周病が進むリスクは下がっていくことがわかっています<sup>[3]</sup>。何歳からでも、やめる意味はあります。</p>
 
 <div class="box today"><p class="tip-h">今日からできること</p><ul><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>吸いたくなる場所と時間を、ひとつ書き出してみる</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>近くの禁煙外来を調べてみる</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>歯科医院で、出血がなくても歯ぐきの検査を受ける</span></li></ul></div>

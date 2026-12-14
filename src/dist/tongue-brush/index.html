@@ -64,7 +64,7 @@ a.t{color:#0E5E78}
 .badge.new{background:#0E5E78;color:#fff}
 .badge{font-size:13px;color:#0E5E78;border:1px solid #0E5E78;border-radius:999px;padding:2px 12px;white-space:nowrap}
 .writer{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;background:#FFFFFF;border-radius:8px;padding:24px 22px;border:1px solid #E4DBC8}
-.writer svg{flex:0 0 72px}
+.writer img{flex:0 0 96px}
 .writer .w{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px}
 .writer h3{font-size:18px}
 .note{font-size:14px;color:#55666C}
@@ -95,7 +95,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;widt
 ol.steps b{display:block;font-size:18px;line-height:1.5}
 ol.steps span{display:block;font-size:16px;color:#34474E}
 .voice{display:flex;gap:12px;align-items:flex-start;margin:6px 0 22px}
-.voice svg{flex:0 0 56px}
+.voice img.av{flex:0 0 64px;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;background:#E3EEF0}
 .voice .bubble{flex:1;min-width:0;background:#FFFFFF;border:2px solid #9DB7BE;border-radius:12px;padding:12px 16px}
 .voice .bubble p.who{font-size:13px;color:#0E5E78;font-weight:700;margin:0 0 4px}
 .voice .bubble p{margin:0;font-size:16px}
@@ -116,7 +116,7 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 .rels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 28px}.rel{display:flex;align-items:center;min-height:64px;background:#fff;border:1px solid #E4DBC8;border-left:4px solid #0E5E78;border-radius:8px;padding:10px 14px;color:#13262E!important;text-decoration:none!important;font-size:16px!important;line-height:1.6}.rel:hover{background:#E3EEF0}@media(max-width:600px){.rels{grid-template-columns:1fr}}
 .page .box.tip a,.page ol.steps a,.page .card a{color:#0E5E78;text-decoration:underline}
 .page p.pr{font-size:13px!important;color:#55666C;background:#F2ECDF;border-radius:6px;padding:8px 12px;margin:0 0 18px}.shops .card.shop{justify-content:space-between}.page .card a.btn-rk{display:block;margin-top:auto;text-align:center;background:#BF0000;color:#fff!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px}.page .card a.btn-rk:hover{background:#8C0000}.page .card a.btn-amz{display:block;margin-top:8px;text-align:center;background:#FFD814;color:#13262E!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px;border:1px solid #F2C200}.page .card a.btn-amz:hover{background:#F7CA00}
-.shops{grid-template-columns:1fr!important}.shops .card.shop{flex-direction:row;align-items:center;gap:16px;padding:16px}.shop-pic{flex:0 0 120px;display:block;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #EFE8D8}.shop-pic img{width:120px;height:120px;object-fit:contain;display:block}.shop-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.page .shop-body h3 a{color:#13262E!important;text-decoration:none!important}.page .shop-body p{font-size:15px!important;margin:0}.shop-btns{display:flex;gap:8px;margin-top:4px}.page .shop-btns a.btn-rk,.page .shop-btns a.btn-amz{flex:1;margin:0;padding:9px 8px;font-size:15px!important}.page a.plink{color:#BF0000;font-weight:700;text-decoration:underline}@media(max-width:600px){.shop-pic{flex-basis:96px}.shop-pic img{width:96px;height:96px}.shop-btns{flex-direction:column}}
+.shops{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important}.shops .card.shop{flex-direction:column;gap:10px;padding:16px}.shop-pic{display:block;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #EFE8D8}.shop-pic img{width:100%;height:240px;object-fit:contain;display:block}.shop-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.page .shop-body h3 a{color:#13262E!important;text-decoration:none!important}.page .shop-body p{font-size:15px!important;margin:0}.shop-btns{display:flex;gap:8px;margin-top:auto;padding-top:6px}.page .shop-btns a.btn-rk,.page .shop-btns a.btn-amz{flex:1;margin:0;padding:10px 8px;font-size:15px!important}.page a.plink{color:#BF0000;font-weight:700;text-decoration:underline}@media(max-width:600px){.shop-pic img{height:260px}}
 </style>
 </head>
 <body>
@@ -147,7 +147,7 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 <h2>舌ブラシで、口のにおいは減りますか？</h2>
 <p>舌をそうじすると、舌の汚れと口のにおいが減ると報告されています<sup>[1]</sup>。ただし、研究の数はまだ少なく、効果が続く期間もはっきりしていません<sup>[2]</sup>。</p>
 <p>だからこそ、<b>毎日続ける</b>ことが大切です。1回やって終わりではなく、歯みがきと同じ習慣にします。</p>
-<div class="voice"><svg width="56" height="56" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#E3EEF0"/><circle cx="36" cy="29" r="12" fill="#FFFFFF"/><path d="M14 62c3-12 12-18 22-18s19 6 22 18" fill="#FFFFFF"/><path d="M30 46l6 7 6-7" stroke="#0E5E78" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>舌ブラシは毎日やったほうがいいです。数日でまた汚れはたまります。歯みがきのついでに、軽く2〜3回で十分ですよ。</p></div></div>
+<div class="voice"><img class="av" src="/avatar.webp" width="64" height="64" alt="歯周病専門医のイラスト"><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>舌ブラシは毎日やったほうがいいです。数日でまた汚れはたまります。歯みがきのついでに、軽く2〜3回で十分ですよ。</p></div></div>
 
 <h2>正しい使い方は？</h2>
 <p>ポイントは、<b>力を入れない</b>ことです。強くこすると、味を感じる部分を傷めてしまいます。</p>
@@ -169,14 +169,14 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 <tr><th scope="row">向く人</th><td>はじめての人</td><td>慣れた人</td></tr>
 </tbody></table>
 <p>はじめてなら、<b>ブラシタイプ</b>から選んでください。力が入っても、舌を傷めにくいからです。</p>
-<div class="voice"><svg width="56" height="56" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#E3EEF0"/><circle cx="36" cy="29" r="12" fill="#FFFFFF"/><path d="M14 62c3-12 12-18 22-18s19 6 22 18" fill="#FFFFFF"/><path d="M30 46l6 7 6-7" stroke="#0E5E78" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>これまで10種類以上を試しました。いちばんのおすすめは「W-1」シリーズのプレミアムです。</p></div></div>
+<div class="voice"><img class="av" src="/avatar.webp" width="64" height="64" alt="歯周病専門医のイラスト"><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>これまで10種類以上を試しました。いちばんのおすすめは「W-1」シリーズのプレミアムです。</p></div></div>
 <div class="cards">
 <article class="card"><h3>W-1 PREMIUM（ダブルワン プレミアム）</h3><p>SHIKIEN（シキエン）の日本製の舌ブラシです。とても細い繊維が、舌の汚れをやさしくからめ取ります。両面使いで、ふくらんだ面は舌の真ん中、へこんだ面は舌の横に当てます。</p></article>
 </div>
 <p class="note">ドラッグストアや通販で買えます。2〜3か月を目安に、毛先が乱れたら交換してください。</p>
 
 <h2>この記事で紹介した商品</h2>
-<div class="cards shops"><article class="card shop"><div class="shop-body"><h3><a href="https://hb.afl.rakuten.co.jp/hgc/5ac5df7e.155284b7.5ac5df7f.0c375ff6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsg-line%2Fshikien-sita-w1-premium-3%2F&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fsg-line%2Fshikien-sita-w1-premium-3%2F" target="_blank" rel="sponsored nofollow noopener">W-1 PREMIUM 舌ブラシ</a></h3><p>日本製の舌ブラシです。細い繊維が舌の汚れをやさしくからめ取ります。</p><div class="shop-btns"><a class="btn-rk" href="https://hb.afl.rakuten.co.jp/hgc/5ac5df7e.155284b7.5ac5df7f.0c375ff6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsg-line%2Fshikien-sita-w1-premium-3%2F&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fsg-line%2Fshikien-sita-w1-premium-3%2F" target="_blank" rel="sponsored nofollow noopener">楽天で見る</a><a class="btn-amz" href="https://www.amazon.co.jp/s?k=W-1%20PREMIUM%20%E8%88%8C%E3%83%96%E3%83%A9%E3%82%B7&tag=reworldpeace-22" target="_blank" rel="sponsored nofollow noopener">Amazonで見る</a></div></div></article></div>
+<div class="cards shops"><article class="card shop"><a class="shop-pic" href="https://hb.afl.rakuten.co.jp/hgc/5ac5df7e.155284b7.5ac5df7f.0c375ff6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsg-line%2Fshikien-sita-w1-premium-3%2F&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fsg-line%2Fshikien-sita-w1-premium-3%2F" target="_blank" rel="sponsored nofollow noopener"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/sg-line/cabinet/12089474/12280989/imgrc0138372633.jpg?_ex=300x300" width="300" height="300" alt="W-1 PREMIUM 舌ブラシの商品写真" loading="lazy"></a><div class="shop-body"><h3><a href="https://hb.afl.rakuten.co.jp/hgc/5ac5df7e.155284b7.5ac5df7f.0c375ff6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsg-line%2Fshikien-sita-w1-premium-3%2F&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fsg-line%2Fshikien-sita-w1-premium-3%2F" target="_blank" rel="sponsored nofollow noopener">W-1 PREMIUM 舌ブラシ</a></h3><p>日本製の舌ブラシです。細い繊維が舌の汚れをやさしくからめ取ります。</p><div class="shop-btns"><a class="btn-rk" href="https://hb.afl.rakuten.co.jp/hgc/5ac5df7e.155284b7.5ac5df7f.0c375ff6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsg-line%2Fshikien-sita-w1-premium-3%2F&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fsg-line%2Fshikien-sita-w1-premium-3%2F" target="_blank" rel="sponsored nofollow noopener">楽天で見る</a><a class="btn-amz" href="https://www.amazon.co.jp/s?k=W-1%20PREMIUM%20%E8%88%8C%E3%83%96%E3%83%A9%E3%82%B7&tag=reworldpeace-22" target="_blank" rel="sponsored nofollow noopener">Amazonで見る</a></div></div></article></div>
 
 <div class="box today"><p class="tip-h">今日からできること</p><ul><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>鏡で、自分の舌の色を見てみる</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>舌専用のブラシを1本用意する</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>明日の朝、奥から手前へ軽く2〜3回なでる</span></li></ul></div>
 <div class="box consult"><p class="tip-h">歯科医院に相談したほうがいいとき</p><p>舌のお手入れを続けても口のにおいが気になる、舌に痛みや白い斑点がある、口がいつも乾く。こんなときは、歯ぐきの病気やむし歯、ほかの原因が隠れていることがあります。歯科医院で相談してください。</p></div>

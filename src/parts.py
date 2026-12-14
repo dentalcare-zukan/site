@@ -52,6 +52,20 @@ def pr():
 
 # 楽天の商品画像（楽天アフィリエイトの商品リンクと同じ thumbnail.image.rakuten.co.jp を使う）
 PIMG = {
+ 'https://item.rakuten.co.jp/casora/oneshotpro/': '@0_mall/casora/cabinet/oneshotlp2_01.jpg',
+ 'https://item.rakuten.co.jp/creidea-coms/10002767/': '@0_mall/creidea-coms/cabinet/dailyuse/4901080589217-m.jpg',
+ 'https://item.rakuten.co.jp/d-fit/1680/': '@0_mall/d-fit/cabinet/wb_logo_4/00052.jpg',
+ 'https://item.rakuten.co.jp/d-fit/hhhh57/': '@0_mall/d-fit/cabinet/itemimg01/hhhh57_sam.jpg',
+ 'https://item.rakuten.co.jp/d-fit/pppp25/': '@0_mall/d-fit/cabinet/13453622/pppp25_sam.jpg',
+ 'https://item.rakuten.co.jp/iiha/20000030/': '@0_mall/iiha/cabinet/toothbrush/oralcare/plautset.jpg',
+ 'https://item.rakuten.co.jp/iiha/22000361/': '@0_mall/iiha/cabinet/toothpaste/lion/checkupstd2.jpg',
+ 'https://item.rakuten.co.jp/kkpli/oralb-superfloss1/': '@0_mall/kkpli/cabinet/shohin04/compass1750387319.jpg',
+ 'https://item.rakuten.co.jp/officekanna/10005439/': '@0_mall/officekanna/cabinet/12162853/compass1749433867.jpg',
+ 'https://item.rakuten.co.jp/officekanna/kodomo3set-eraberu/': '@0_mall/officekanna/cabinet/12162853/compass1782544684.jpg',
+ 'https://item.rakuten.co.jp/philips-japan/hx4031-24/': '@0_mall/philips-japan/cabinet/item3/hx4031-24.jpg',
+ 'https://item.rakuten.co.jp/philips-japan/hx6063/': '@0_mall/philips-japan/cabinet/item3/hx60631.jpg',
+ 'https://item.rakuten.co.jp/rakuten24/593486/': '@0_mall/rakuten24/cabinet/486/593486.jpg',
+ 'https://item.rakuten.co.jp/sg-line/shikien-sita-w1-premium-3/': '@0_mall/sg-line/cabinet/12089474/12280989/imgrc0138372633.jpg',
  'https://item.rakuten.co.jp/iiha/24000182/': '@0_mall/iiha/cabinet/dentalfloss/tepe/idborg01-min.jpg',
  'https://item.rakuten.co.jp/m4-magic/gcshikanset-1/': '@0_mall/m4-magic/cabinet/gc/toothbrush/interdentalbrush/interdentalbrush1set.jpg',
 }

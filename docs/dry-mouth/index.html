@@ -64,7 +64,7 @@ a.t{color:#0E5E78}
 .badge.new{background:#0E5E78;color:#fff}
 .badge{font-size:13px;color:#0E5E78;border:1px solid #0E5E78;border-radius:999px;padding:2px 12px;white-space:nowrap}
 .writer{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;background:#FFFFFF;border-radius:8px;padding:24px 22px;border:1px solid #E4DBC8}
-.writer svg{flex:0 0 72px}
+.writer img{flex:0 0 96px}
 .writer .w{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px}
 .writer h3{font-size:18px}
 .note{font-size:14px;color:#55666C}
@@ -95,7 +95,7 @@ ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;widt
 ol.steps b{display:block;font-size:18px;line-height:1.5}
 ol.steps span{display:block;font-size:16px;color:#34474E}
 .voice{display:flex;gap:12px;align-items:flex-start;margin:6px 0 22px}
-.voice svg{flex:0 0 56px}
+.voice img.av{flex:0 0 64px;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;background:#E3EEF0}
 .voice .bubble{flex:1;min-width:0;background:#FFFFFF;border:2px solid #9DB7BE;border-radius:12px;padding:12px 16px}
 .voice .bubble p.who{font-size:13px;color:#0E5E78;font-weight:700;margin:0 0 4px}
 .voice .bubble p{margin:0;font-size:16px}
@@ -116,7 +116,7 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 .rels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 28px}.rel{display:flex;align-items:center;min-height:64px;background:#fff;border:1px solid #E4DBC8;border-left:4px solid #0E5E78;border-radius:8px;padding:10px 14px;color:#13262E!important;text-decoration:none!important;font-size:16px!important;line-height:1.6}.rel:hover{background:#E3EEF0}@media(max-width:600px){.rels{grid-template-columns:1fr}}
 .page .box.tip a,.page ol.steps a,.page .card a{color:#0E5E78;text-decoration:underline}
 .page p.pr{font-size:13px!important;color:#55666C;background:#F2ECDF;border-radius:6px;padding:8px 12px;margin:0 0 18px}.shops .card.shop{justify-content:space-between}.page .card a.btn-rk{display:block;margin-top:auto;text-align:center;background:#BF0000;color:#fff!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px}.page .card a.btn-rk:hover{background:#8C0000}.page .card a.btn-amz{display:block;margin-top:8px;text-align:center;background:#FFD814;color:#13262E!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px;border:1px solid #F2C200}.page .card a.btn-amz:hover{background:#F7CA00}
-.shops{grid-template-columns:1fr!important}.shops .card.shop{flex-direction:row;align-items:center;gap:16px;padding:16px}.shop-pic{flex:0 0 120px;display:block;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #EFE8D8}.shop-pic img{width:120px;height:120px;object-fit:contain;display:block}.shop-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.page .shop-body h3 a{color:#13262E!important;text-decoration:none!important}.page .shop-body p{font-size:15px!important;margin:0}.shop-btns{display:flex;gap:8px;margin-top:4px}.page .shop-btns a.btn-rk,.page .shop-btns a.btn-amz{flex:1;margin:0;padding:9px 8px;font-size:15px!important}.page a.plink{color:#BF0000;font-weight:700;text-decoration:underline}@media(max-width:600px){.shop-pic{flex-basis:96px}.shop-pic img{width:96px;height:96px}.shop-btns{flex-direction:column}}
+.shops{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important}.shops .card.shop{flex-direction:column;gap:10px;padding:16px}.shop-pic{display:block;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #EFE8D8}.shop-pic img{width:100%;height:240px;object-fit:contain;display:block}.shop-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.page .shop-body h3 a{color:#13262E!important;text-decoration:none!important}.page .shop-body p{font-size:15px!important;margin:0}.shop-btns{display:flex;gap:8px;margin-top:auto;padding-top:6px}.page .shop-btns a.btn-rk,.page .shop-btns a.btn-amz{flex:1;margin:0;padding:10px 8px;font-size:15px!important}.page a.plink{color:#BF0000;font-weight:700;text-decoration:underline}@media(max-width:600px){.shop-pic img{height:260px}}
 </style>
 </head>
 <body>
@@ -150,7 +150,7 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 
 <h2>まず、何を確かめればいいですか？</h2>
 <p>歯周病専門医は、<b>口呼吸をしていないか</b>から確かめます。</p>
-<div class="voice"><svg width="56" height="56" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#E3EEF0"/><circle cx="36" cy="29" r="12" fill="#FFFFFF"/><path d="M14 62c3-12 12-18 22-18s19 6 22 18" fill="#FFFFFF"/><path d="M30 46l6 7 6-7" stroke="#0E5E78" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>口が乾く人は、まず口呼吸をしていないかを探るところから始めるといいと思います。口呼吸が原因なら、改善しやすい可能性があります。</p></div></div>
+<div class="voice"><img class="av" src="/avatar.webp" width="64" height="64" alt="歯周病専門医のイラスト"><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>口が乾く人は、まず口呼吸をしていないかを探るところから始めるといいと思います。口呼吸が原因なら、改善しやすい可能性があります。</p></div></div>
 <table class="info"><colgroup><col style="width:40%"><col style="width:60%"></colgroup>
 <thead><tr><th>口呼吸のサイン</th><th>確かめ方</th></tr></thead><tbody>
 <tr><th scope="row">朝、のどが痛い</th><td>起きたときに、のどや口がカラカラになっていないか</td></tr>
@@ -164,7 +164,7 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 <h2>病気や治療で、乾くこともありますか？</h2>
 <p>あります。<b>シェーグレン症候群</b>は、目や口が乾く病気です<sup>[2]</sup>。</p>
 <p>頭や首のがんで<b>放射線治療</b>を受けると、唾液をつくる場所が影響を受けます<sup>[3]</sup>。</p>
-<div class="voice"><svg width="56" height="56" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#E3EEF0"/><circle cx="36" cy="29" r="12" fill="#FFFFFF"/><path d="M14 62c3-12 12-18 22-18s19 6 22 18" fill="#FFFFFF"/><path d="M30 46l6 7 6-7" stroke="#0E5E78" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>私も、咽頭がんの治療で放射線治療を受けました。放射線治療では、唾液腺の中でも、さらさらした唾液をつくる部分が影響を受けやすいです。ねばねばした唾液が多くなるので、粘ついて、口が乾いているように感じるかもしれません。</p></div></div>
+<div class="voice"><img class="av" src="/avatar.webp" width="64" height="64" alt="歯周病専門医のイラスト"><div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>私も、咽頭がんの治療で放射線治療を受けました。放射線治療では、唾液腺の中でも、さらさらした唾液をつくる部分が影響を受けやすいです。ねばねばした唾液が多くなるので、粘ついて、口が乾いているように感じるかもしれません。</p></div></div>
 <div class="cards">
 <article class="card"><h3>さらさらの唾液</h3><p>水分が多く、汚れを洗い流します。放射線の影響を受けやすいです。</p></article>
 <article class="card"><h3>ねばねばの唾液</h3><p>粘りがあり、口の中を守ります。治療後は、こちらが多く感じられます。</p></article>
@@ -185,7 +185,7 @@ ol.refs li{font-size:13px;line-height:1.7;color:#34474E;word-break:break-word}
 <p>口の乾きは、口臭の原因にもなります。くわしくは<a href="/bad-breath/">口臭の原因とセルフチェック</a>で紹介しています。</p>
 
 <h2>この記事で紹介した商品</h2>
-<div class="cards shops"><article class="card shop"><div class="shop-body"><h3><a href="https://hb.afl.rakuten.co.jp/hgc/5ac5df7e.155284b7.5ac5df7f.0c375ff6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-fit%2Fhhhh57%2F&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-fit%2Fhhhh57%2F" target="_blank" rel="sponsored nofollow noopener">キシリトールガム 歯科専用 ボトル</a></h3><p>歯科専用のキシリトール100%ガムです。かむことで唾液が出やすくなります。</p><div class="shop-btns"><a class="btn-rk" href="https://hb.afl.rakuten.co.jp/hgc/5ac5df7e.155284b7.5ac5df7f.0c375ff6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-fit%2Fhhhh57%2F&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-fit%2Fhhhh57%2F" target="_blank" rel="sponsored nofollow noopener">楽天で見る</a><a class="btn-amz" href="https://www.amazon.co.jp/s?k=%E3%82%AD%E3%82%B7%E3%83%AA%E3%83%88%E3%83%BC%E3%83%AB%E3%82%AC%E3%83%A0%20%E6%AD%AF%E7%A7%91%E5%B0%82%E7%94%A8%20%E3%83%9C%E3%83%88%E3%83%AB&tag=reworldpeace-22" target="_blank" rel="sponsored nofollow noopener">Amazonで見る</a></div></div></article></div>
+<div class="cards shops"><article class="card shop"><a class="shop-pic" href="https://hb.afl.rakuten.co.jp/hgc/5ac5df7e.155284b7.5ac5df7f.0c375ff6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-fit%2Fhhhh57%2F&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-fit%2Fhhhh57%2F" target="_blank" rel="sponsored nofollow noopener"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/d-fit/cabinet/itemimg01/hhhh57_sam.jpg?_ex=300x300" width="300" height="300" alt="キシリトールガム 歯科専用 ボトルの商品写真" loading="lazy"></a><div class="shop-body"><h3><a href="https://hb.afl.rakuten.co.jp/hgc/5ac5df7e.155284b7.5ac5df7f.0c375ff6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-fit%2Fhhhh57%2F&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-fit%2Fhhhh57%2F" target="_blank" rel="sponsored nofollow noopener">キシリトールガム 歯科専用 ボトル</a></h3><p>歯科専用のキシリトール100%ガムです。かむことで唾液が出やすくなります。</p><div class="shop-btns"><a class="btn-rk" href="https://hb.afl.rakuten.co.jp/hgc/5ac5df7e.155284b7.5ac5df7f.0c375ff6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-fit%2Fhhhh57%2F&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-fit%2Fhhhh57%2F" target="_blank" rel="sponsored nofollow noopener">楽天で見る</a><a class="btn-amz" href="https://www.amazon.co.jp/s?k=%E3%82%AD%E3%82%B7%E3%83%AA%E3%83%88%E3%83%BC%E3%83%AB%E3%82%AC%E3%83%A0%20%E6%AD%AF%E7%A7%91%E5%B0%82%E7%94%A8%20%E3%83%9C%E3%83%88%E3%83%AB&tag=reworldpeace-22" target="_blank" rel="sponsored nofollow noopener">Amazonで見る</a></div></div></article></div>
 
 <div class="box today"><p class="tip-h">今日からできること</p><ul><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>朝起きたとき、口やのどが乾いていないか確かめる</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>気づいたら口を閉じて、鼻で息をする</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>寝室に加湿器を置く</span></li></ul></div>
 <div class="box consult"><p class="tip-h">歯科医院に相談したほうがいいとき</p><p>口の乾きが続く、食べ物が飲みこみにくい、舌がひりひりする、目も乾く。こんなときは歯科医院に相談してください。飲んでいる薬があるときは、お薬手帳を持っていきましょう。</p></div>
