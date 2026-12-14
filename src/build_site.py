@@ -214,7 +214,7 @@ top += f'''<main>
 <li>{CHECK}<span>歯医者さんに相談したほうがいいサインがわかります</span></li>
 </ul></div>
 </div>
-<figure><img src="/sandbank-hero.jpg" width="900" height="1117" fetchpriority="high" alt="青い海の中にのびる白い砂の中洲を上から見た風景"></figure>
+<figure><img src="/dental-hero.jpg" width="900" height="1125" fetchpriority="high" alt="明るい洗面所の白い棚に、歯ブラシや歯間ブラシ、フロスなどが並んだ写真"></figure>
 </div></section>
 
 <section class="block alt" id="topics"><div class="wrap">
@@ -398,6 +398,6 @@ paths = ['/', A1.SLUG] + [M.SLUG for M in MORE] + ['/writer/','/about/','/ad-pol
 with open(os.path.join(OUT,'sitemap.xml'),'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             ''.join(f'<url><loc>{URL}{p}</loc><lastmod>2026-12-09</lastmod></url>\n' for p in paths) + '</urlset>\n')
-for fn in ['favicon.svg','sandbank-hero.jpg','ogp.jpg','google427d9ee414d29752.html']:
+for fn in ['favicon.svg','dental-hero.jpg','ogp.jpg','google427d9ee414d29752.html']:
     shutil.copy(os.path.join(os.path.dirname(__file__),fn), OUT)
 print('ok')
