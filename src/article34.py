@@ -45,7 +45,7 @@ def body():
 <table class="info"><colgroup><col style="width:34%"><col style="width:66%"></colgroup>
 <thead><tr><th>場面</th><th>工夫</th></tr></thead><tbody>
 <tr><th scope="row">事務作業</th><td>打ちこむ数字や文字を、小さな声で口ずさみます</td></tr>
-<tr><th scope="row">職場でOKなら</th><td>ガムをかんで、ずっとかみしめる時間を減らします</td></tr>
+<tr><th scope="row">職場でOKなら</th><td>{plink('キシリトールガム','https://item.rakuten.co.jp/d-fit/hhhh57/')}などのガムをかんで、ずっとかみしめる時間を減らします</td></tr>
 <tr><th scope="row">家事のとき</th><td>料理や片づけをしながら、歌ったり話したりします</td></tr>
 <tr><th scope="row">気づいたとき</th><td>唇は閉じたまま、上下の歯を離して力をぬきます</td></tr>
 </tbody></table>

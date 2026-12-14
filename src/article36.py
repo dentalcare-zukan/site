@@ -51,7 +51,7 @@ def body():
 <p><b>毎日のお手入れ</b>と、<b>定期的なメインテナンス</b>の2つです。</p>
 <table class="info"><colgroup><col style="width:34%"><col style="width:66%"></colgroup>
 <thead><tr><th>やること</th><th>くわしく</th></tr></thead><tbody>
-<tr><th scope="row">毎日のお手入れ</th><td>歯ブラシに加えて、ワンタフトブラシやフロスでインプラントのまわりをみがきます</td></tr>
+<tr><th scope="row">毎日のお手入れ</th><td>歯ブラシに加えて、{plink('ワンタフトブラシ','https://item.rakuten.co.jp/iiha/20000030/')}やフロスでインプラントのまわりをみがきます</td></tr>
 <tr><th scope="row">メインテナンス</th><td>歯科医院で、検査とクリーニングを定期的に受けます</td></tr>
 <tr><th scope="row">全身の管理</th><td>糖尿病がある人は血糖値を整え、たばこを吸う人は禁煙を考えます</td></tr>
 </tbody></table>

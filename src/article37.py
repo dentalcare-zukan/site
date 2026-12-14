@@ -51,7 +51,7 @@ def body():
 <table class="info"><colgroup><col style="width:34%"><col style="width:66%"></colgroup>
 <thead><tr><th>やること</th><th>くわしく</th></tr></thead><tbody>
 <tr><th scope="row">よくみがく</th><td>出血しても、やさしくみがき続けます。インプラントと歯ぐきの境目をていねいに</td></tr>
-<tr><th scope="row">細い道具を使う</th><td>ワンタフトブラシやフロスで、歯ブラシが届きにくいところをみがきます</td></tr>
+<tr><th scope="row">細い道具を使う</th><td>{plink('ワンタフトブラシ','https://item.rakuten.co.jp/iiha/20000030/')}やフロスで、歯ブラシが届きにくいところをみがきます</td></tr>
 <tr><th scope="row">早めに受診</th><td>インプラントを入れた歯科医院か、かかりつけに相談します</td></tr>
 </tbody></table>
 <p>血が出ると、みがくのが怖くなります。でも、みがかないと汚れが残り、炎症が続きます。</p>

@@ -27,7 +27,7 @@ def body():
 <p>電動歯ブラシの選び方は、<a href="/electric-toothbrush/">電動歯ブラシは必要？</a>の記事で紹介しています。</p>
 
 <h2>電動歯ブラシだけでは足りませんか？</h2>
-<p>装置の<b>歯ぐき側</b>は、電動でも届きにくい場所です。ここは<a href="/one-tuft-brush/">ワンタフトブラシ</a>で仕上げます。</p>
+<p>装置の<b>歯ぐき側</b>は、電動でも届きにくい場所です。ここは<a href="/one-tuft-brush/">ワンタフトブラシ</a>で仕上げます。おすすめは{plink('プラウト','https://item.rakuten.co.jp/iiha/20000030/')}です。</p>
 <table class="info"><colgroup><col style="width:36%"><col style="width:64%"></colgroup>
 <thead><tr><th>道具</th><th>使う場所</th></tr></thead><tbody>
 <tr><th scope="row">電動歯ブラシ</th><td>歯の表面と装置のまわり全体</td></tr>

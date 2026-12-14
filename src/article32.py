@@ -58,7 +58,7 @@ def body():
 <thead><tr><th>ケア</th><th>やり方</th></tr></thead><tbody>
 <tr><th scope="row">鼻で息をする</th><td>気づいたときに口を閉じ、鼻で息をするようにします</td></tr>
 <tr><th scope="row">水分をとる</th><td>少しずつ、こまめに水を飲みます。甘い飲み物はさけます</td></tr>
-<tr><th scope="row">よくかむ</th><td>食事をよくかむ、キシリトールガムをかむと、唾液が出やすくなります</td></tr>
+<tr><th scope="row">よくかむ</th><td>食事をよくかむ、{plink('キシリトールガム','https://item.rakuten.co.jp/d-fit/hhhh57/')}をかむと、唾液が出やすくなります</td></tr>
 <tr><th scope="row">部屋を加湿する</th><td>とくに寝るときは、加湿器で部屋の乾燥を防ぎます</td></tr>
 </tbody></table>
 <p>レモンや梅干しなど、すっぱいものを思い浮かべるだけでも、唾液は出やすくなります。</p>

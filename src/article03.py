@@ -45,7 +45,7 @@ def body():
 <thead><tr><th>　</th><th>音波式</th><th>回転式</th></tr></thead><tbody>
 <tr><th scope="row">動き</th><td>細かくふるえる</td><td>丸いブラシが回る</td></tr>
 <tr><th scope="row">みがける<br>ところ</th><td>毛先＋泡の<br>流れ</td><td>毛先が<br>当たったところ</td></tr>
-<tr><th scope="row">代表例</th><td>ソニッケアー<br>ドルツ</td><td>オーラルB</td></tr>
+<tr><th scope="row">代表例</th><td>{plink('ソニッケアー','https://item.rakuten.co.jp/philips-japan/hx4031-24/')}<br>ドルツ</td><td>オーラルB</td></tr>
 </tbody></table>
 <p>研究では、種類によるちがいは小さく、結果も分かれています<sup>[2]</sup>。どちらを選んでも、手みがきより落ちることは共通です。</p>
 {voice('わたしは<b>音波式</b>をおすすめしています。回転式はブラシが当たったところしかみがけません。音波式は、ふるえで生まれる泡の流れにも汚れを落とす力があると考えています。')}

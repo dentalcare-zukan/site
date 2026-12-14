@@ -35,7 +35,7 @@ def body():
 <div class="cards">
 <article class="card"><h3>義歯ブラシ</h3><p>入れ歯を洗う専用のブラシです。介護では、入れ歯を洗う機会がとても多くなります。</p></article>
 <article class="card"><h3>毛束の大きい歯ブラシ</h3><p>ふつうより大きい歯ブラシを使うと、短い時間でも歯に毛が当たりやすくなります。</p></article>
-<article class="card"><h3>フッ素入り歯みがき粉</h3><p>飲み込んでも心配の少ないタイプを選びます。子ども用のチェックアップなどでもかまいません。</p></article>
+<article class="card"><h3>フッ素入り歯みがき粉</h3><p>飲み込んでも心配の少ないタイプを選びます。子ども用の{plink('チェックアップ','https://item.rakuten.co.jp/officekanna/kodomo3set-eraberu/')}などでもかまいません。</p></article>
 </div>
 {voice('まずは義歯ブラシ、そして毛束の大きい歯ブラシを用意してください。介護では入れ歯を洗う機会が多いからです。人の口をみがくときも、大きい歯ブラシのほうが歯にしっかり当たります。')}
 <p>入れ歯の洗い方は<a href="/denture-cleaning/">入れ歯・マウスピースのお手入れ</a>でくわしく紹介しています。</p>
