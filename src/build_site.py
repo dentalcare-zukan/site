@@ -104,6 +104,8 @@ def head(title, desc, path, extra_ld=None, og=None):
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MRCGDT6B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full}</title>
 <meta name="description" content="{desc}">
@@ -352,7 +354,7 @@ page('/privacy/', 'プライバシーポリシー', 'デンタルケア図鑑（
 <p>当サイトは、アフィリエイトプログラムを利用しています。広告のリンクを通じて商品が購入されたことを確かめるため、広告を配信する会社がCookieを使うことがあります。</p>
 <p>Cookieには、お名前やメールアドレスなど、個人を特定する情報は含まれません。ブラウザの設定で、Cookieを無効にすることもできます。</p>
 <h2>5. アクセス解析</h2>
-<p>当サイトでは、アクセス解析ツールを使う場合があります。使う場合は、ツールの名前とデータの扱いをこのページに書きます。</p>
+<p>当サイトでは、Googleが提供するアクセス解析ツール「Googleアナリティクス」を使っています。どのページがどれだけ読まれているかを知り、記事をよりよくするためです。</p>\n<p>Googleアナリティクスは、Cookieを使ってアクセスの情報を集めます。この情報に、お名前など個人を特定する情報は含まれません。データの扱いは、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleのポリシーと規約</a>をごらんください。</p>\n<p>ブラウザの設定でCookieを無効にすると、情報の収集を止められます。</p>
 <h2>6. 開示・訂正・削除</h2>
 <p>ご本人から、お預かりした個人情報の開示・訂正・削除のご依頼があったときは、ご本人であることを確認したうえで対応します。</p>
 <h2>7. このページの変更</h2>
