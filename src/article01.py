@@ -47,7 +47,7 @@ def voice(text):
     return f'<div class="voice">{DOC}<div class="bubble"><p class="who">歯周病専門医のひとこと</p><p>{text}</p></div></div>'
 
 def body():
-    from parts import pr, shop
+    from parts import pr, shop, plink
     return f'''
 <figure class="fig hero"><img src="/interdental-brush/interdental-hero.webp" width="1600" height="893" alt="洗面台に、細いものから太いものまで色ちがいのL字型歯間ブラシが5本並んでいる写真" fetchpriority="high" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
 <p class="meta">{DATE}　｜　書いた人：<a href="/writer/">歯周病専門医</a></p>
@@ -105,8 +105,8 @@ def body():
 <h2>どの商品を選べばいいですか？</h2>
 <p>歯科医として「これでないとダメ」という商品はありません。サイズと形が合っていて、毎日使いたくなるものがいちばんです。</p>
 <div class="cards">
-<article class="card"><h3>TePe（テペ）</h3><p>スウェーデン生まれ。サイズごとに持ち手の色が分かれていて、見分けやすいです。見た目がかわいく、洗面所に置きたくなります。</p></article>
-<article class="card"><h3>歯科医院で売っているもの</h3><p>ルシェロやDENT.EXなど。サイズの種類が多く、医院で合わせてもらえるのが長所です。</p></article>
+<article class="card"><h3>TePe（テペ）</h3><p>スウェーデン生まれ。{plink('TePe オリジナル歯間ブラシ','https://item.rakuten.co.jp/iiha/24000182/')}は、サイズごとに持ち手の色が分かれていて、見分けやすいです。見た目がかわいく、洗面所に置きたくなります。</p></article>
+<article class="card"><h3>歯科医院で売っているもの</h3><p>{plink('ルシェロ','https://item.rakuten.co.jp/m4-magic/gcshikanset-1/')}やDENT.EXなど。サイズの種類が多く、医院で合わせてもらえるのが長所です。</p></article>
 <article class="card"><h3>ドラッグストアのもの</h3><p>ガムなど。近所で手に入るので、切らしたときに困りません。</p></article>
 </div>
 <p class="note">どの商品も、初めはいちばん細いサイズから試してください。</p>

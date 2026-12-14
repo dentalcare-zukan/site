@@ -50,11 +50,27 @@ def amz(keyword):
 def pr():
     return '<p class="pr">この記事には広告（楽天アフィリエイト・Amazonアソシエイト）が含まれています。紹介する商品は、歯周病専門医の考えで選んでいます。</p>'
 
+# 楽天の商品画像（楽天アフィリエイトの商品リンクと同じ thumbnail.image.rakuten.co.jp を使う）
+PIMG = {
+ 'https://item.rakuten.co.jp/iiha/24000182/': '@0_mall/iiha/cabinet/dentalfloss/tepe/idborg01-min.jpg',
+ 'https://item.rakuten.co.jp/m4-magic/gcshikanset-1/': '@0_mall/m4-magic/cabinet/gc/toothbrush/interdentalbrush/interdentalbrush1set.jpg',
+}
+def pimg(u):
+    k = PIMG.get(u)
+    return f'https://thumbnail.image.rakuten.co.jp/{k}?_ex=300x300' if k else ''
+
+def plink(text, url):
+    """本文中の商品名を、楽天の商品ページへのリンクにする"""
+    return f'<a class="plink" href="{rk(url)}" target="_blank" rel="sponsored nofollow noopener">{text}</a>'
+
 def shop(items):
     """items: [(商品名, ひとこと, 楽天の商品URL)]"""
-    cards = ''.join(
-        f'<article class="card shop"><h3>{n}</h3><p>{d}</p>'
-        f'<a class="btn-rk" href="{rk(u)}" target="_blank" rel="sponsored nofollow noopener">楽天市場で見る</a>'
-        f'<a class="btn-amz" href="{amz(n)}" target="_blank" rel="sponsored nofollow noopener">Amazonで見る</a></article>'
-        for n, d, u in items)
+    cards = ''
+    for n, d, u in items:
+        im = pimg(u)
+        pic = (f'<a class="shop-pic" href="{rk(u)}" target="_blank" rel="sponsored nofollow noopener">'
+               f'<img src="{im}" width="300" height="300" alt="{n}の商品写真" loading="lazy"></a>') if im else ''
+        cards += (f'<article class="card shop">{pic}<div class="shop-body"><h3><a href="{rk(u)}" target="_blank" rel="sponsored nofollow noopener">{n}</a></h3><p>{d}</p>'
+                  f'<div class="shop-btns"><a class="btn-rk" href="{rk(u)}" target="_blank" rel="sponsored nofollow noopener">楽天で見る</a>'
+                  f'<a class="btn-amz" href="{amz(n)}" target="_blank" rel="sponsored nofollow noopener">Amazonで見る</a></div></div></article>')
     return f'<div class="cards shops">{cards}</div>'
