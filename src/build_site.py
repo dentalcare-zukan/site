@@ -25,7 +25,7 @@ body{margin:0;background:#F7F3EA;color:#13262E;font-family:'Noto Sans JP',sans-s
 img{max-width:100%;height:auto;display:block}
 a{color:#1C7F78}a:hover{color:#0A4659}
 h1,h2,h3{word-break:auto-phrase;text-wrap:balance;line-break:strict;margin:0}
-p,li,td,th{word-break:auto-phrase;line-break:strict;text-wrap:pretty}
+p,li,td,th{line-break:strict;text-wrap:wrap}
 p{margin:0}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .narrow{max-width:760px;margin:0 auto;padding:0 20px}
@@ -44,7 +44,7 @@ nav.main a{color:#13262E;text-decoration:none;padding:8px 0}
 .hero figure{flex:0 1 380px;margin:0}
 .hero figure img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;width:100%}
 .box{background:#FFFFFF;border:2px solid #0E5E78;border-radius:8px;padding:20px 22px}
-.box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.box ul,.page .box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .box li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
 .box li svg{flex:0 0 22px;margin-top:4px}
 section.block{padding:56px 0}
