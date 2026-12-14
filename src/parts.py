@@ -52,6 +52,9 @@ def pr():
 
 # 楽天の商品画像（楽天アフィリエイトの商品リンクと同じ thumbnail.image.rakuten.co.jp を使う）
 PIMG = {
+ 'https://item.rakuten.co.jp/biogaiajapan/pd30tabx1/': '@0_mall/biogaiajapan/cabinet/11158270/13690438/imgrc0204654137.jpg',
+ 'https://item.rakuten.co.jp/r-kojima/8710103997993/': '@0_mall/r-kojima/cabinet/n0000000514/8710103997993_1.jpg',
+ 'https://item.rakuten.co.jp/panasonic-store/ew-dp38-w/': '@0_mall/panasonic-store/cabinet/banner/12923490/ew-dp38_main007.jpg',
  'https://item.rakuten.co.jp/casora/oneshotpro/': '@0_mall/casora/cabinet/oneshotlp2_01.jpg',
  'https://item.rakuten.co.jp/creidea-coms/10002767/': '@0_mall/creidea-coms/cabinet/dailyuse/4901080589217-m.jpg',
  'https://item.rakuten.co.jp/d-fit/1680/': '@0_mall/d-fit/cabinet/wb_logo_4/00052.jpg',
