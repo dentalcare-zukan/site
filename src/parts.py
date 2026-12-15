@@ -47,6 +47,29 @@ AMAZON_TAG = 'reworldpeace-22'
 def amz(keyword):
     return f'https://www.amazon.co.jp/s?k={quote(keyword)}&tag={AMAZON_TAG}'
 
+# 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
+ASIN = {
+ 'https://item.rakuten.co.jp/biogaiajapan/pd30tabx1/':'B0GYX5HM6F',
+ 'https://item.rakuten.co.jp/casora/oneshotpro/':'B0G5Z691NX',
+ 'https://item.rakuten.co.jp/creidea-coms/10002767/':'B0D11RFRFQ',
+ 'https://item.rakuten.co.jp/d-fit/1680/':'B00CFBXN8I',
+ 'https://item.rakuten.co.jp/d-fit/hhhh57/':'B015E3BUD8',
+ 'https://item.rakuten.co.jp/d-fit/pppp25/':'B0999FKM84',
+ 'https://item.rakuten.co.jp/iiha/20000030/':'B01E6KAU2C',
+ 'https://item.rakuten.co.jp/iiha/22000361/':'B09SPPMMHX',
+ 'https://item.rakuten.co.jp/kkpli/oralb-superfloss1/':'B000KHTF2C',
+ 'https://item.rakuten.co.jp/officekanna/kodomo3set-eraberu/':'B005PKTE3E',
+ 'https://item.rakuten.co.jp/panasonic-store/ew-dp38-w/':'B0FKGDGZLJ',
+ 'https://item.rakuten.co.jp/philips-japan/hx4031-24/':'B0GR94N3HC',
+ 'https://item.rakuten.co.jp/philips-japan/hx6063/':'B07F9T419D',
+ 'https://item.rakuten.co.jp/r-kojima/8710103997993/':'B09KTGN184',
+ 'https://item.rakuten.co.jp/rakuten24/593486/':'B003B2CCPU',
+ 'https://item.rakuten.co.jp/sg-line/shikien-sita-w1-premium-3/':'B001893ED2',
+}
+def amzu(name, u):
+    a = ASIN.get(u)
+    return f'https://www.amazon.co.jp/dp/{a}?tag={AMAZON_TAG}' if a else amz(name)
+
 def pr():
     return '<p class="pr">この記事には広告（楽天アフィリエイト・Amazonアソシエイト）が含まれています。紹介する商品は、歯周病専門医の考えで選んでいます。</p>'
 
@@ -89,5 +112,5 @@ def shop(items):
                f'<img src="{im}" width="300" height="300" alt="{n}の商品写真" loading="lazy"></a>') if im else ''
         cards += (f'<article class="card shop">{pic}<div class="shop-body"><h3><a href="{rk(u)}" target="_blank" rel="sponsored nofollow noopener">{n}</a></h3><p>{d}</p>'
                   f'<div class="shop-btns"><a class="btn-rk" href="{rk(u)}" target="_blank" rel="sponsored nofollow noopener">楽天で見る</a>'
-                  f'<a class="btn-amz" href="{amz(n)}" target="_blank" rel="sponsored nofollow noopener">Amazonで見る</a></div></div></article>')
+                  f'<a class="btn-amz" href="{amzu(n, u)}" target="_blank" rel="sponsored nofollow noopener">Amazonで見る</a></div></div></article>')
     return f'<div class="cards shops">{cards}</div>'

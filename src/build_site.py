@@ -84,7 +84,7 @@ footer.site p{font-size:13px;color:#A9B8BC}
 @media (max-width:600px){.logo{flex-direction:column;align-items:flex-start;gap:0}.logo b{font-size:22px}nav.main{gap:2px 18px}.hero h1{font-size:28px}h2.sec{font-size:24px}.page h1{font-size:25px}.hero{padding:32px 0 40px}section.block{padding:44px 0}}
 """
 
-CSS += A1.CSS + '\n.rels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 28px}.rel{display:flex;align-items:center;min-height:64px;background:#fff;border:1px solid #E4DBC8;border-left:4px solid #0E5E78;border-radius:8px;padding:10px 14px;color:#13262E!important;text-decoration:none!important;font-size:16px!important;line-height:1.6}.rel:hover{background:#E3EEF0}@media(max-width:600px){.rels{grid-template-columns:1fr}}\n.page .box.tip a,.page ol.steps a,.page .card a{color:#0E5E78;text-decoration:underline}\n' + '.page p.pr{font-size:13px!important;color:#55666C;background:#F2ECDF;border-radius:6px;padding:8px 12px;margin:0 0 18px}.shops .card.shop{justify-content:space-between}.page .card a.btn-rk{display:block;margin-top:auto;text-align:center;background:#BF0000;color:#fff!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px}.page .card a.btn-rk:hover{background:#8C0000}.page .card a.btn-amz{display:block;margin-top:8px;text-align:center;background:#FFD814;color:#13262E!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px;border:1px solid #F2C200}.page .card a.btn-amz:hover{background:#F7CA00}\n' + '.shops{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important}.shops .card.shop{flex-direction:column;gap:10px;padding:16px}.shop-pic{display:block;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #EFE8D8}.shop-pic img{width:100%;height:240px;object-fit:contain;display:block}.shop-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.page .shop-body h3 a{color:#13262E!important;text-decoration:none!important}.page .shop-body p{font-size:15px!important;margin:0}.shop-btns{display:flex;gap:8px;margin-top:auto;padding-top:6px}.page .shop-btns a.btn-rk,.page .shop-btns a.btn-amz{flex:1;margin:0;padding:10px 8px;font-size:15px!important}.page a.plink{color:#BF0000;font-weight:700;text-decoration:underline}@media(max-width:600px){.shop-pic img{height:260px}}\n'
+CSS += A1.CSS + '\n.rels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 28px}.rel{display:flex;align-items:center;min-height:64px;background:#fff;border:1px solid #E4DBC8;border-left:4px solid #0E5E78;border-radius:8px;padding:10px 14px;color:#13262E!important;text-decoration:none!important;font-size:16px!important;line-height:1.6}.rel:hover{background:#E3EEF0}@media(max-width:600px){.rels{grid-template-columns:1fr}}\n.page .box.tip a,.page ol.steps a,.page .card a{color:#0E5E78;text-decoration:underline}\n' + '.page p.pr{font-size:13px!important;color:#55666C;background:#F2ECDF;border-radius:6px;padding:8px 12px;margin:0 0 18px}.shops .card.shop{justify-content:space-between}.page .card a.btn-rk{display:block;margin-top:auto;text-align:center;background:#BF0000;color:#fff!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px}.page .card a.btn-rk:hover{background:#8C0000}.page .card a.btn-amz{display:block;margin-top:8px;text-align:center;background:#FFD814;color:#13262E!important;text-decoration:none!important;font-size:16px!important;font-weight:700;border-radius:999px;padding:12px 16px;border:1px solid #F2C200}.page .card a.btn-amz:hover{background:#F7CA00}\n' + '.shops{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important}.shops .card.shop{flex-direction:column;gap:10px;padding:16px}.shop-pic{display:block;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #EFE8D8}.shop-pic img{width:100%;height:240px;object-fit:contain;display:block}.shop-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.page .shop-body h3 a{color:#13262E!important;text-decoration:none!important}.page .shop-body p{font-size:15px!important;margin:0}.shop-btns{display:flex;gap:8px;margin-top:auto;padding-top:6px}.page .shop-btns a.btn-rk,.page .shop-btns a.btn-amz{flex:1;margin:0;padding:10px 8px;font-size:15px!important}.page a.plink{color:#BF0000;font-weight:700;text-decoration:underline}@media(max-width:600px){.shop-pic img{height:260px}}\n' + '.pick{display:flex;gap:14px;align-items:center;background:#FFF8E6;border:2px solid #E0B44C;border-radius:12px;padding:14px;margin:0 0 26px}.pick-pic{flex:0 0 120px;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #EFE8D8}.pick-pic img{width:120px;height:120px;object-fit:contain;display:block}.pick-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.page p.pick-h{display:inline-block;align-self:flex-start;background:#E0B44C;color:#13262E;font-weight:700;font-size:14px!important;border-radius:999px;padding:2px 12px;margin:0}.page p.pick-n{font-size:18px!important;font-weight:700;margin:0;line-height:1.5}.page .pick-n a{color:#13262E!important;text-decoration:none!important}.page p.pick-s{font-size:14px!important;color:#55666C;margin:0}.page .pick .shop-btns a.btn-rk,.page .pick .shop-btns a.btn-amz{flex:1;display:block;text-align:center;text-decoration:none!important;font-weight:700;border-radius:999px;padding:10px 8px;font-size:15px!important}.page .pick a.btn-rk{background:#BF0000;color:#fff!important}.page .pick a.btn-amz{background:#FFD814;color:#13262E!important;border:1px solid #F2C200}@media(max-width:600px){.pick{flex-direction:column;align-items:stretch}.pick-pic{flex:none;align-self:center}.pick-pic img{width:160px;height:160px}}\n'
 CHECK = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 # カテゴリのアイコン（文字ラベルなし）
@@ -389,13 +389,35 @@ def with_related(html, cur):
 
 # 記事
 ld = {"@context":"https://schema.org","@type":"Article","headline":A1.TITLE,"datePublished":"2026-12-03","author":{"@type":"Person","name":"歯周病専門医"},"publisher":{"@type":"Organization","name":"株式会社Sand Bank"},"mainEntityOfPage":URL+A1.SLUG,"image":URL+"/interdental-brush/interdental-hero.webp"}
-write(A1.SLUG, head(A1.TITLE, A1.DESC, A1.SLUG, ld, URL+'/interdental-brush/interdental-hero.webp') + f'<main class="narrow page">\n<p class="note" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ 歯間ブラシ・フロス</p>\n<h1>{A1.TITLE}</h1>\n{with_related(A1.body(), A1.SLUG)}\n</main>\n' + FOOT)
+import re as _re
+def with_pick(html):
+    """結論ボックスの直後に「迷ったらこれ」カード（最初の商品）を入れる"""
+    m = _re.search(r'<article class="card shop">(.*?)</article>', html, _re.S)
+    i = html.find('<div class="box concl">')
+    if not m or i < 0: return html
+    j = html.find('</ul></div>', i)
+    if j < 0: return html
+    c = m.group(1)
+    img = _re.search(r'<img src="([^"]+)"', c)
+    nm = _re.search(r'<h3><a href="([^"]+)"[^>]*>(.*?)</a></h3>', c)
+    az = _re.search(r'class="btn-amz" href="([^"]+)"', c)
+    if not nm: return html
+    R = 'target="_blank" rel="sponsored nofollow noopener"'
+    pic = f'<a class="pick-pic" href="{nm.group(1)}" {R}><img src="{img.group(1)}" width="300" height="300" alt="{nm.group(2)}の商品写真"></a>' if img else ''
+    btn = f'<a class="btn-rk" href="{nm.group(1)}" {R}>楽天で見る</a>' + (f'<a class="btn-amz" href="{az.group(1)}" {R}>Amazonで見る</a>' if az else '')
+    box = (f'<div class="pick">{pic}<div class="pick-body"><p class="pick-h">迷ったらこれ</p>'
+           f'<p class="pick-n"><a href="{nm.group(1)}" {R}>{nm.group(2)}</a></p>'
+           f'<p class="pick-s">専門医がまずすすめるひとつです。</p><div class="shop-btns">{btn}</div></div></div>')
+    k = j + len('</ul></div>')
+    return html[:k] + box + html[k:]
+
+write(A1.SLUG, head(A1.TITLE, A1.DESC, A1.SLUG, ld, URL+'/interdental-brush/interdental-hero.webp') + f'<main class="narrow page">\n<p class="note" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ 歯間ブラシ・フロス</p>\n<h1>{A1.TITLE}</h1>\n{with_related(with_pick(A1.body()), A1.SLUG)}\n</main>\n' + FOOT)
 
 for M in MORE:
     hero = URL+M.SLUG+M.PFX+'-hero.webp' if os.path.exists(os.path.join(os.path.dirname(__file__),'img',M.PFX+'-hero.webp')) else None
     ldm = {"@context":"https://schema.org","@type":"Article","headline":M.TITLE,"datePublished":M.ISO,"author":{"@type":"Person","name":"歯周病専門医"},"publisher":{"@type":"Organization","name":"株式会社Sand Bank"},"mainEntityOfPage":URL+M.SLUG}
     if hero: ldm["image"] = hero
-    write(M.SLUG, head(M.TITLE, M.DESC, M.SLUG, ldm, hero) + f'<main class="narrow page">\n<p class="note" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ {M.CAT}</p>\n<h1>{M.TITLE}</h1>\n{with_related(M.body(), M.SLUG)}\n</main>\n' + FOOT)
+    write(M.SLUG, head(M.TITLE, M.DESC, M.SLUG, ldm, hero) + f'<main class="narrow page">\n<p class="note" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ {M.CAT}</p>\n<h1>{M.TITLE}</h1>\n{with_related(with_pick(M.body()), M.SLUG)}\n</main>\n' + FOOT)
     for f in os.listdir(os.path.join(os.path.dirname(__file__),'img')):
         if f.startswith(M.PFX+'-'): shutil.copy(os.path.join(os.path.dirname(__file__),'img',f), os.path.join(OUT,M.SLUG.strip('/'),f))
 
