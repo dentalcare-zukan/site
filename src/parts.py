@@ -49,6 +49,8 @@ def amz(keyword):
 
 # 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
 ASIN = {
+ 'https://item.rakuten.co.jp/drugwakuwaku/wakuwaku_01201/':'B0B3RLJ8Q5',
+ 'https://item.rakuten.co.jp/officekanna/4548161163241/':'B00518BXWU',
  'https://item.rakuten.co.jp/biogaiajapan/pd30tabx1/':'B0GYX5HM6F',
  'https://item.rakuten.co.jp/casora/oneshotpro/':'B0G5Z691NX',
  'https://item.rakuten.co.jp/creidea-coms/10002767/':'B0D11RFRFQ',
@@ -75,6 +77,8 @@ def pr():
 
 # 楽天の商品画像（楽天アフィリエイトの商品リンクと同じ thumbnail.image.rakuten.co.jp を使う）
 PIMG = {
+ 'https://item.rakuten.co.jp/drugwakuwaku/wakuwaku_01201/': '@0_mall/drugwakuwaku/cabinet/shouhin2/wakuwaku_01201.jpg',
+ 'https://item.rakuten.co.jp/officekanna/4548161163241/': '@0_mall/officekanna/cabinet/12162853/compass1751246849.jpg',
  'https://item.rakuten.co.jp/biogaiajapan/pd30tabx1/': '@0_mall/biogaiajapan/cabinet/11158270/13690438/imgrc0204654137.jpg',
  'https://item.rakuten.co.jp/r-kojima/8710103997993/': '@0_mall/r-kojima/cabinet/n0000000514/8710103997993_1.jpg',
  'https://item.rakuten.co.jp/panasonic-store/ew-dp38-w/': '@0_mall/panasonic-store/cabinet/banner/12923490/ew-dp38_main007.jpg',
