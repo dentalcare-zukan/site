@@ -49,6 +49,12 @@ def amz(keyword):
 
 # 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
 ASIN = {
+ 'https://item.rakuten.co.jp/rakuten24/4902705042278/':'B0982LYF7V',
+ 'https://item.rakuten.co.jp/rakuten24/4902380211761/':'B075741513',
+ 'https://item.rakuten.co.jp/harvest/90463/':'B00IP21VDK',
+ 'https://item.rakuten.co.jp/braunhousehold/0x22111564/':'B0FTMR59ZY',
+ 'https://item.rakuten.co.jp/rakuten24/e535922h/':'B079Y6SGJ4',
+ 'https://item.rakuten.co.jp/kubarahonke/7958118236262/':'B00UG9X98U',
  'https://item.rakuten.co.jp/drugwakuwaku/wakuwaku_01201/':'B0B3RLJ8Q5',
  'https://item.rakuten.co.jp/officekanna/4548161163241/':'B00518BXWU',
  'https://item.rakuten.co.jp/biogaiajapan/pd30tabx1/':'B0GYX5HM6F',
@@ -77,6 +83,12 @@ def pr():
 
 # 楽天の商品画像（楽天アフィリエイトの商品リンクと同じ thumbnail.image.rakuten.co.jp を使う）
 PIMG = {
+ 'https://item.rakuten.co.jp/rakuten24/4902705042278/': '@0_mall/rakuten24/cabinet/278/4902705042278.jpg',
+ 'https://item.rakuten.co.jp/rakuten24/4902380211761/': '@0_mall/rakuten24/cabinet/761/4902380211761.jpg',
+ 'https://item.rakuten.co.jp/harvest/90463/': '@0_mall/harvest/cabinet/life/06107902/3g.jpg',
+ 'https://item.rakuten.co.jp/braunhousehold/0x22111564/': '@0_mall/braunhousehold/cabinet/ss06618479/item/12333149/mq50001m_01.jpg',
+ 'https://item.rakuten.co.jp/rakuten24/e535922h/': '@0_mall/rakuten24/cabinet/102/4902777302102.jpg',
+ 'https://item.rakuten.co.jp/kubarahonke/7958118236262/': '@0_mall/kubarahonke/cabinet/items1764837241/imgrc0207859462.jpg',
  'https://item.rakuten.co.jp/drugwakuwaku/wakuwaku_01201/': '@0_mall/drugwakuwaku/cabinet/shouhin2/wakuwaku_01201.jpg',
  'https://item.rakuten.co.jp/officekanna/4548161163241/': '@0_mall/officekanna/cabinet/12162853/compass1751246849.jpg',
  'https://item.rakuten.co.jp/biogaiajapan/pd30tabx1/': '@0_mall/biogaiajapan/cabinet/11158270/13690438/imgrc0204654137.jpg',
