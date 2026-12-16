@@ -49,6 +49,10 @@ def amz(keyword):
 
 # 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
 ASIN = {
+ 'https://item.rakuten.co.jp/r-kojima/4975479404016/':'B09GRWD72M',
+ 'https://item.rakuten.co.jp/life-rhythm/ne-c28/':'B002TK7N4U',
+ 'https://item.rakuten.co.jp/rakuten24/4901616009042/':'B007KSZRG2',
+ 'https://item.rakuten.co.jp/hoodluck/newhattan-3071/':'B08H87JHDD',
  'https://item.rakuten.co.jp/sundrug/4987206622778/':'B004XLJEOK',
  'https://item.rakuten.co.jp/iiha/20001099/':'B0D35LSKNQ',
  'https://item.rakuten.co.jp/enisey/20251029015941_210/':'B08R877KVS',
@@ -100,6 +104,11 @@ def pr():
 
 # 楽天の商品画像（楽天アフィリエイトの商品リンクと同じ thumbnail.image.rakuten.co.jp を使う）
 PIMG = {
+ 'https://item.rakuten.co.jp/r-kojima/4975479404016/': '@0_mall/r-kojima/cabinet/n0000000466/4975479404016_1.jpg',
+ 'https://item.rakuten.co.jp/life-rhythm/ne-c28/': '@0_mall/life-rhythm/cabinet/item01/ne-c28.jpg',
+ 'https://item.rakuten.co.jp/rakuten24/4901616009042/': '@0_mall/rakuten24/cabinet/042/4901616009042.jpg',
+ 'https://item.rakuten.co.jp/hoodluck/newhattan-3071/': '@0_mall/hoodluck/cabinet/08083315/newhattan-3071.jpg',
+ 'https://item.rakuten.co.jp/edgecity/110200/': '@0_mall/edgecity/cabinet/watch/110200-mo01-2022--.jpg',
  'https://item.rakuten.co.jp/icockaden/mxn63ja/': '@0_mall/icockaden/cabinet/202410/mxn63ja.jpg',
  'https://item.rakuten.co.jp/sundrug/4987206622778/': '@0_mall/sundrug/cabinet/202501_7/4987206622778.jpg',
  'https://item.rakuten.co.jp/iiha/20001099/': '@0_mall/iiha/cabinet/interdentalbrush/tepe/specialcare5-min.jpg',
