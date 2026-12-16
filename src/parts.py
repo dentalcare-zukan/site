@@ -49,6 +49,9 @@ def amz(keyword):
 
 # 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
 ASIN = {
+ 'https://item.rakuten.co.jp/sundrug/4987035576402/':'B01C6LEH8G',
+ 'https://item.rakuten.co.jp/elecom/4549550360548/':'B0F44764Y1',
+ 'https://item.rakuten.co.jp/pycno/kelo-cote/':'B004Q1QKGW',
  'https://item.rakuten.co.jp/rakuten24/88408/':'B09HWHYMJQ',
  'https://item.rakuten.co.jp/life-rhythm/hcr-6900t-m/':'B0854HZTRX',
  'https://item.rakuten.co.jp/minto-phm/kfc01m71m8xg/':'B01M71M8XG',
@@ -92,6 +95,12 @@ def pr():
 
 # 楽天の商品画像（楽天アフィリエイトの商品リンクと同じ thumbnail.image.rakuten.co.jp を使う）
 PIMG = {
+ 'https://item.rakuten.co.jp/sundrug/4987035576402/': '@0_mall/sundrug/cabinet/banar/4987035576402.jpg',
+ 'https://item.rakuten.co.jp/elecom/4549550360548/': '@0_mall/elecom/cabinet/s500_28/ect-3920bk_03r.jpg',
+ 'https://item.rakuten.co.jp/faburikkuandokyuto/4544742903497/': '@0_mall/faburikkuandokyuto/cabinet/12764335/4544742903497_0f.jpg',
+ 'https://item.rakuten.co.jp/nishiki/66068/': '@0_mall/nishiki/cabinet/mens/54204_0a.jpg',
+ 'https://item.rakuten.co.jp/kenko-fan/151304/': '@0_mall/kenko-fan/cabinet/breauty_health/05838484/05931820/151304-501.jpg',
+ 'https://item.rakuten.co.jp/pycno/kelo-cote/': '@0_mall/pycno/cabinet/kelo-cote/67010_2toku2.jpg',
  'https://item.rakuten.co.jp/rakuten24/88408/': '@0_mall/rakuten24/cabinet/408/88408.jpg',
  'https://item.rakuten.co.jp/life-rhythm/hcr-6900t-m/': '@0_mall/life-rhythm/cabinet/04971590/12383171/hcr-6900t-m_c_v2.jpg',
  'https://item.rakuten.co.jp/garmin/010-02863-80/': '@0_mall/garmin/cabinet/newlp/2024/forerunner165/imgrc0128362831.jpg',
