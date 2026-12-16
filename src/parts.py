@@ -49,6 +49,9 @@ def amz(keyword):
 
 # 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
 ASIN = {
+ 'https://item.rakuten.co.jp/sundrug/4987206622778/':'B004XLJEOK',
+ 'https://item.rakuten.co.jp/iiha/20001099/':'B0D35LSKNQ',
+ 'https://item.rakuten.co.jp/enisey/20251029015941_210/':'B08R877KVS',
  'https://item.rakuten.co.jp/icockaden/mxn63ja/':'B0DK467P86',
  'https://item.rakuten.co.jp/premoa/4986773255587/':'B0G51XWPHV',
  'https://item.rakuten.co.jp/sundrug/4987035576402/':'B01C6LEH8G',
@@ -98,6 +101,9 @@ def pr():
 # 楽天の商品画像（楽天アフィリエイトの商品リンクと同じ thumbnail.image.rakuten.co.jp を使う）
 PIMG = {
  'https://item.rakuten.co.jp/icockaden/mxn63ja/': '@0_mall/icockaden/cabinet/202410/mxn63ja.jpg',
+ 'https://item.rakuten.co.jp/sundrug/4987206622778/': '@0_mall/sundrug/cabinet/202501_7/4987206622778.jpg',
+ 'https://item.rakuten.co.jp/iiha/20001099/': '@0_mall/iiha/cabinet/interdentalbrush/tepe/specialcare5-min.jpg',
+ 'https://item.rakuten.co.jp/enisey/20251029015941_210/': '@0_mall/enisey/cabinet/r_2025030241/20251029015941_210_1.jpg',
  'https://item.rakuten.co.jp/premoa/4986773255587/': '@0_mall/premoa/cabinet/pics/1214/4986773255587.jpg',
  'https://item.rakuten.co.jp/sundrug/4987035576402/': '@0_mall/sundrug/cabinet/banar/4987035576402.jpg',
  'https://item.rakuten.co.jp/elecom/4549550360548/': '@0_mall/elecom/cabinet/s500_28/ect-3920bk_03r.jpg',
