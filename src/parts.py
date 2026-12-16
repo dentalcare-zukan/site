@@ -49,6 +49,8 @@ def amz(keyword):
 
 # 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
 ASIN = {
+ 'https://item.rakuten.co.jp/rakuten24/88408/':'B09HWHYMJQ',
+ 'https://item.rakuten.co.jp/life-rhythm/hcr-6900t-m/':'B0854HZTRX',
  'https://item.rakuten.co.jp/minto-phm/kfc01m71m8xg/':'B01M71M8XG',
  'https://item.rakuten.co.jp/rakuten24/s001190226163/':'B002M3UD64',
  'https://item.rakuten.co.jp/rakuten24/4901301413666/':'B0BT98ZQGG',
@@ -90,6 +92,9 @@ def pr():
 
 # 楽天の商品画像（楽天アフィリエイトの商品リンクと同じ thumbnail.image.rakuten.co.jp を使う）
 PIMG = {
+ 'https://item.rakuten.co.jp/rakuten24/88408/': '@0_mall/rakuten24/cabinet/408/88408.jpg',
+ 'https://item.rakuten.co.jp/life-rhythm/hcr-6900t-m/': '@0_mall/life-rhythm/cabinet/04971590/12383171/hcr-6900t-m_c_v2.jpg',
+ 'https://item.rakuten.co.jp/garmin/010-02863-80/': '@0_mall/garmin/cabinet/newlp/2024/forerunner165/imgrc0128362831.jpg',
  'https://item.rakuten.co.jp/minto-phm/kfc01m71m8xg/': '@0_mall/minto-phm/cabinet/rakutenpic/systempic123/b01m71m8xg-00.jpg',
  'https://item.rakuten.co.jp/matsukiyo/4956622110367/': '@0_mall/matsukiyo/cabinet/d0033/4956622110367_1.jpg',
  'https://item.rakuten.co.jp/rakuten24/s001190226163/': '@0_mall/rakuten24/cabinet/009/4534551101009.jpg',

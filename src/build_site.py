@@ -10,9 +10,9 @@ import article32 as A32, article33 as A33, article34 as A34, article35 as A35, a
 import article37 as A37, article38 as A38, article39 as A39, article40 as A40
 import article41 as A41, article42 as A42, article43 as A43, article44 as A44, article45 as A45
 import article46 as A46, article47 as A47, article48 as A48, article49 as A49, article50 as A50
-import article51 as A51, article52 as A52, article53 as A53, article54 as A54, article55 as A55, article56 as A56, article57 as A57, article58 as A58, article59 as A59
+import article51 as A51, article52 as A52, article53 as A53, article54 as A54, article55 as A55, article56 as A56, article57 as A57, article58 as A58, article59 as A59, article60 as A60, article61 as A61
 A1.CAT = '歯間ブラシ・フロス'
-MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A26, A27, A28, A29, A30, A31, A32, A33, A34, A35, A36, A37, A38, A39, A40, A41, A42, A43, A44, A45, A46, A47, A48, A49, A50, A51, A52, A53, A54, A55, A56, A57, A58, A59]
+MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A26, A27, A28, A29, A30, A31, A32, A33, A34, A35, A36, A37, A38, A39, A40, A41, A42, A43, A44, A45, A46, A47, A48, A49, A50, A51, A52, A53, A54, A55, A56, A57, A58, A59, A60, A61]
 # アイキャッチ画像がそろっていない記事はまだ公開しない
 MORE = [M for M in MORE if os.path.exists(os.path.join(os.path.dirname(__file__),'img',M.PFX+'-hero.webp')) and not getattr(M,'WAIT',False)]
 PUB = {A1.SLUG} | {M.SLUG for M in MORE}
@@ -222,6 +222,8 @@ articles = [
  ('抗がん剤治療中のスキンケア', A57.SLUG),
  ('がん治療中・治療後に眠れないとき', A58.SLUG),
  ('首の手術のあとの首・肩のこわばり', A59.SLUG),
+ ('首の手術のあと声がかすれる・出にくい', A60.SLUG),
+ ('がん治療のあと、体力を戻す運動', A61.SLUG),
 ]
 articles = [a for a in articles if not isinstance(a,tuple) or a[1] in PUB]
 top = head(SITE + '｜歯周病専門医が選ぶセルフケア用品と使い方',
