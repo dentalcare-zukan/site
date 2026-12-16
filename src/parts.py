@@ -49,6 +49,7 @@ def amz(keyword):
 
 # 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
 ASIN = {
+ 'https://item.rakuten.co.jp/minto-phm/kfc01m71m8xg/':'B01M71M8XG',
  'https://item.rakuten.co.jp/rakuten24/s001190226163/':'B002M3UD64',
  'https://item.rakuten.co.jp/rakuten24/4901301413666/':'B0BT98ZQGG',
  'https://item.rakuten.co.jp/biccamera/4951272037286/':'B0HGPRMD4X',
@@ -89,6 +90,7 @@ def pr():
 
 # 楽天の商品画像（楽天アフィリエイトの商品リンクと同じ thumbnail.image.rakuten.co.jp を使う）
 PIMG = {
+ 'https://item.rakuten.co.jp/minto-phm/kfc01m71m8xg/': '@0_mall/minto-phm/cabinet/rakutenpic/systempic123/b01m71m8xg-00.jpg',
  'https://item.rakuten.co.jp/matsukiyo/4956622110367/': '@0_mall/matsukiyo/cabinet/d0033/4956622110367_1.jpg',
  'https://item.rakuten.co.jp/rakuten24/s001190226163/': '@0_mall/rakuten24/cabinet/009/4534551101009.jpg',
  'https://item.rakuten.co.jp/rakuten24/4901301413666/': '@0_mall/rakuten24/cabinet/666/4901301413666.jpg',
