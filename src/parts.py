@@ -49,6 +49,10 @@ def amz(keyword):
 
 # 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
 ASIN = {
+ 'https://item.rakuten.co.jp/ms-store21/4582377646273-1/':'B010S5YSPY',
+ 'https://item.rakuten.co.jp/enone-store/ore-paste/':'B09VXGP3RN',
+ 'https://item.rakuten.co.jp/dog-penet/j11031-set/':'B09WGCYT7C',
+ 'https://item.rakuten.co.jp/premium-asuka/pz-001/':'B00C8RLXF4',
  'https://item.rakuten.co.jp/ms-store21/4512063150012-1/':'B079ZND1WC',
  'https://item.rakuten.co.jp/bellelune/pw00100009882/':'B0B5Q6KZ2P',
  'https://item.rakuten.co.jp/fuji-ef/4580287540759/':'B003VLTE2A',
@@ -138,6 +142,11 @@ PIMG = {
  'https://item.rakuten.co.jp/ms-store21/4512063150012-1/': '@0_mall/ms-store21/cabinet/beaudent_top.jpg',
  'https://item.rakuten.co.jp/bellelune/pw00100009882/': '@0_mall/bellelune/cabinet/05470851/05477567/11539298/imgrc0131799023.jpg',
  'https://item.rakuten.co.jp/fuji-ef/4580287540759/': '@0_mall/fuji-ef/cabinet/10221150/4580287540759.jpg',
+ 'https://item.rakuten.co.jp/ms-store21/4582377646273-1/': '@0_mall/ms-store21/cabinet/manuka_30ml.jpg',
+ 'https://item.rakuten.co.jp/enone-store/ore-paste/': '@0_mall/enone-store/cabinet/11099995/imgrc0093135254.jpg',
+ 'https://item.rakuten.co.jp/dog-penet/j11031-set/': '@0_mall/dog-penet/cabinet/greenies/j11031-set.jpg',
+ 'https://item.rakuten.co.jp/premium-asuka/pz-001/': '@0_mall/premium-asuka/cabinet/pz/pz-001.jpg',
+ 'https://item.rakuten.co.jp/peppyshop/10000347/': '@0_mall/peppyshop/cabinet/10767323/230517__ra00345.jpg',
  'https://item.rakuten.co.jp/icockaden/mxn63ja/': '@0_mall/icockaden/cabinet/202410/mxn63ja.jpg',
  'https://item.rakuten.co.jp/sundrug/4987206622778/': '@0_mall/sundrug/cabinet/202501_7/4987206622778.jpg',
  'https://item.rakuten.co.jp/iiha/20001099/': '@0_mall/iiha/cabinet/interdentalbrush/tepe/specialcare5-min.jpg',
@@ -207,3 +216,7 @@ def shop(items):
                   f'<div class="shop-btns"><a class="btn-rk" href="{rk(u)}" target="_blank" rel="sponsored nofollow noopener">楽天で見る</a>'
                   f'<a class="btn-amz" href="{amzu(n, u)}" target="_blank" rel="sponsored nofollow noopener">Amazonで見る</a></div></div></article>')
     return f'<div class="cards shops">{cards}</div>'
+
+
+def perio(text):
+    return f'<div style="display:flex;align-items:center;gap:14px;border:1px solid #E4DBC8;border-radius:12px;padding:12px 16px;margin:16px 0;background:#fff"><img src="/perio-avatar.webp" width="72" height="72" alt="チワワのペリオのイラスト" style="width:72px;height:72px;border-radius:50%;flex:0 0 72px"><p style="margin:0;font-size:16px !important"><b>ペリオ</b>（6歳・チワワ）<br>{text}</p></div>'
