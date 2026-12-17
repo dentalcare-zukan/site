@@ -49,6 +49,9 @@ def amz(keyword):
 
 # 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
 ASIN = {
+ 'https://item.rakuten.co.jp/kelly-s/10002814/':'B0H46Q3CL1',
+ 'https://item.rakuten.co.jp/rakuten24/9421023628162/':'B07SQ79HSQ',
+ 'https://item.rakuten.co.jp/livingut/4580244680702/':'B0D9XZ5MQF',
  'https://item.rakuten.co.jp/sundrug/4987035576228/':'B0038BB13S',
  'https://item.rakuten.co.jp/ksdenki/4550719178317/':'B0H5BKLQR9',
  'https://item.rakuten.co.jp/rakuten24/4968760602673/':'B0C6GMLM1D',
@@ -121,6 +124,9 @@ PIMG = {
  'https://item.rakuten.co.jp/sundrug/4987035576228/': '@0_mall/sundrug/cabinet/202502_3/4987035576228.jpg',
  'https://item.rakuten.co.jp/tuzukiya/a28-42470/': '@0_mall/tuzukiya/cabinet/0/1/440/a28-42470.jpg',
  'https://item.rakuten.co.jp/ksdenki/4550719178317/': '@0_mall/ksdenki/cabinet/images/n0000000050/4550719178317_1.jpg',
+ 'https://item.rakuten.co.jp/kelly-s/10002814/': '@0_mall/kelly-s/cabinet/2023/aimgrc0076548929.jpg',
+ 'https://item.rakuten.co.jp/rakuten24/9421023628162/': '@0_mall/rakuten24/cabinet/162/9421023628162.jpg',
+ 'https://item.rakuten.co.jp/livingut/4580244680702/': '@0_mall/livingut/cabinet/maker_thermos15/uni464531.jpg',
  'https://item.rakuten.co.jp/icockaden/mxn63ja/': '@0_mall/icockaden/cabinet/202410/mxn63ja.jpg',
  'https://item.rakuten.co.jp/sundrug/4987206622778/': '@0_mall/sundrug/cabinet/202501_7/4987206622778.jpg',
  'https://item.rakuten.co.jp/iiha/20001099/': '@0_mall/iiha/cabinet/interdentalbrush/tepe/specialcare5-min.jpg',
