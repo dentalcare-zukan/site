@@ -49,6 +49,11 @@ def amz(keyword):
 
 # 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
 ASIN = {
+ 'https://item.rakuten.co.jp/ms-store21/4512063150012-1/':'B079ZND1WC',
+ 'https://item.rakuten.co.jp/bellelune/pw00100009882/':'B0B5Q6KZ2P',
+ 'https://item.rakuten.co.jp/fuji-ef/4580287540759/':'B003VLTE2A',
+ 'https://item.rakuten.co.jp/wwpc/4535023303266/':'B08B6LZJ3C',
+ 'https://item.rakuten.co.jp/petech/015378/':'B00F3WT1HS',
  'https://item.rakuten.co.jp/kelly-s/10002814/':'B0H46Q3CL1',
  'https://item.rakuten.co.jp/rakuten24/9421023628162/':'B07SQ79HSQ',
  'https://item.rakuten.co.jp/livingut/4580244680702/':'B0D9XZ5MQF',
@@ -127,6 +132,12 @@ PIMG = {
  'https://item.rakuten.co.jp/kelly-s/10002814/': '@0_mall/kelly-s/cabinet/2023/aimgrc0076548929.jpg',
  'https://item.rakuten.co.jp/rakuten24/9421023628162/': '@0_mall/rakuten24/cabinet/162/9421023628162.jpg',
  'https://item.rakuten.co.jp/livingut/4580244680702/': '@0_mall/livingut/cabinet/maker_thermos15/uni464531.jpg',
+ 'https://item.rakuten.co.jp/wwpc/4535023303266/': '@0_mall/wwpc/cabinet/266/4535023303266.jpg',
+ 'https://item.rakuten.co.jp/petech/015378/': '@0_mall/petech/cabinet/item6/015378.jpg',
+ 'https://item.rakuten.co.jp/aniha-petlife/d001/': '@0_mall/aniha-petlife/cabinet/13368473/13390981/ver4/imgrc0153949514.jpg',
+ 'https://item.rakuten.co.jp/ms-store21/4512063150012-1/': '@0_mall/ms-store21/cabinet/beaudent_top.jpg',
+ 'https://item.rakuten.co.jp/bellelune/pw00100009882/': '@0_mall/bellelune/cabinet/05470851/05477567/11539298/imgrc0131799023.jpg',
+ 'https://item.rakuten.co.jp/fuji-ef/4580287540759/': '@0_mall/fuji-ef/cabinet/10221150/4580287540759.jpg',
  'https://item.rakuten.co.jp/icockaden/mxn63ja/': '@0_mall/icockaden/cabinet/202410/mxn63ja.jpg',
  'https://item.rakuten.co.jp/sundrug/4987206622778/': '@0_mall/sundrug/cabinet/202501_7/4987206622778.jpg',
  'https://item.rakuten.co.jp/iiha/20001099/': '@0_mall/iiha/cabinet/interdentalbrush/tepe/specialcare5-min.jpg',
