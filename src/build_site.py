@@ -286,6 +286,7 @@ top += f'''<main>
 <p>日本歯周病学会の歯周病専門医です。毎日、診療室で患者さんの歯ぐきを見ています。</p>
 <p>「どの歯ブラシがいいですか？」とよく聞かれます。診療室でお話ししている選び方を、ここにまとめていきます。</p>
 <p>自身も咽頭がんの治療で、食べられないつらさを経験しました。口の病気で食事に困る人を減らしたいと思い、書いています。</p>
+<div style="display:flex;align-items:center;gap:14px;margin-top:14px"><img src="/perio-avatar.webp" width="72" height="72" alt="チワワのペリオのイラスト" style="width:72px;height:72px;border-radius:50%;flex:0 0 72px"><p style="margin:0"><b>ペリオ</b>（チワワ・6歳）もいっしょに暮らしています。犬の歯のケアは、ペリオで試したことを書いています。</p></div>
 <p><a href="/writer/">プロフィールをくわしく見る</a></p>
 <p class="note">記事は一般的な情報です。歯ぐきの出血や痛みがあるときは、かかりつけの歯科医院に相談してください。</p>
 </div></div>
@@ -322,6 +323,10 @@ page('/writer/', '書いている人', 'デンタルケア図鑑を書いてい�
 <tr><th scope="row">回復後</th><td>口の病気で食べられない人のために、活動を始めました</td></tr>
 </tbody></table>
 <p>食べられない毎日は、体だけでなく、気持ちも弱らせます。回復したとき、同じように困る人の力になりたいと考えました。</p>
+<h2>いっしょに暮らす犬は？</h2>
+<div style="display:flex;align-items:center;gap:16px;border:1px solid #E4DBC8;border-radius:12px;padding:14px 16px;background:#fff"><img src="/perio-avatar.webp" width="96" height="96" alt="チワワのペリオのイラスト" style="width:96px;height:96px;border-radius:50%;flex:0 0 96px"><div><h3 style="font-size:18px;margin:0 0 6px">ペリオ（チワワ・6歳）</h3><p style="margin:0">歯周病専門医の家の犬ですが、6歳で歯石取りを受けました。それからは、毎日のホームケアを習慣にしています。</p></div></div>
+<p>犬の歯のケアの記事では、ペリオで実際に試したことや、かかった費用をそのまま書いています。</p>
+<p><a href="/dog-dental-cleaning-cost/">ペリオの歯石取りの記事を読む</a></p>
 <h2>どんな活動をしていますか？</h2>
 <div class="cards">
 <article class="card"><h3>情報発信</h3><p>この図鑑で、毎日のセルフケアと、受診の目安をわかりやすく伝えています。</p></article>
@@ -464,6 +469,6 @@ paths = ['/', A1.SLUG] + [M.SLUG for M in MORE] + ['/writer/','/about/','/ad-pol
 with open(os.path.join(OUT,'sitemap.xml'),'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             ''.join(f'<url><loc>{URL}{p}</loc><lastmod>2026-12-09</lastmod></url>\n' for p in paths) + '</urlset>\n')
-for fn in ['favicon.svg','dental-hero.jpg','avatar.webp','ogp.jpg','google427d9ee414d29752.html']:
+for fn in ['favicon.svg','dental-hero.jpg','avatar.webp','perio-avatar.webp','ogp.jpg','google427d9ee414d29752.html']:
     shutil.copy(os.path.join(os.path.dirname(__file__),fn), OUT)
 print('ok')
