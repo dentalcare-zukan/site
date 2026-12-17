@@ -49,6 +49,9 @@ def amz(keyword):
 
 # 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
 ASIN = {
+ 'https://item.rakuten.co.jp/rakuten24/4968760602673/':'B0C6GMLM1D',
+ 'https://item.rakuten.co.jp/sundrug/4987072034354/':'B01LYHXR6V',
+ 'https://item.rakuten.co.jp/book/17271717/':'B0B75RC9C3',
  'https://item.rakuten.co.jp/r-kojima/4975479404016/':'B09GRWD72M',
  'https://item.rakuten.co.jp/life-rhythm/ne-c28/':'B002TK7N4U',
  'https://item.rakuten.co.jp/rakuten24/4901616009042/':'B007KSZRG2',
@@ -109,6 +112,10 @@ PIMG = {
  'https://item.rakuten.co.jp/rakuten24/4901616009042/': '@0_mall/rakuten24/cabinet/042/4901616009042.jpg',
  'https://item.rakuten.co.jp/hoodluck/newhattan-3071/': '@0_mall/hoodluck/cabinet/08083315/newhattan-3071.jpg',
  'https://item.rakuten.co.jp/edgecity/110200/': '@0_mall/edgecity/cabinet/watch/110200-mo01-2022--.jpg',
+ 'https://item.rakuten.co.jp/rakuten24/4968760602673/': '@0_mall/rakuten24/cabinet/673/4968760602673.jpg',
+ 'https://item.rakuten.co.jp/sundrug/4987072034354/': '@0_mall/sundrug/cabinet/3/4987072034354x3.jpg',
+ 'https://item.rakuten.co.jp/book/17271717/': '@0_mall/book/cabinet/0095/0810073610095_1_3.jpg',
+ 'https://item.rakuten.co.jp/pldesign/bst200/': '@0_mall/pldesign/cabinet/11053875/11053879/teiki_1.jpg',
  'https://item.rakuten.co.jp/icockaden/mxn63ja/': '@0_mall/icockaden/cabinet/202410/mxn63ja.jpg',
  'https://item.rakuten.co.jp/sundrug/4987206622778/': '@0_mall/sundrug/cabinet/202501_7/4987206622778.jpg',
  'https://item.rakuten.co.jp/iiha/20001099/': '@0_mall/iiha/cabinet/interdentalbrush/tepe/specialcare5-min.jpg',
