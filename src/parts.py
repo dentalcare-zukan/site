@@ -49,6 +49,8 @@ def amz(keyword):
 
 # 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
 ASIN = {
+ 'https://item.rakuten.co.jp/sundrug/4987035576228/':'B0038BB13S',
+ 'https://item.rakuten.co.jp/ksdenki/4550719178317/':'B0H5BKLQR9',
  'https://item.rakuten.co.jp/rakuten24/4968760602673/':'B0C6GMLM1D',
  'https://item.rakuten.co.jp/sundrug/4987072034354/':'B01LYHXR6V',
  'https://item.rakuten.co.jp/book/17271717/':'B0B75RC9C3',
@@ -116,6 +118,9 @@ PIMG = {
  'https://item.rakuten.co.jp/sundrug/4987072034354/': '@0_mall/sundrug/cabinet/3/4987072034354x3.jpg',
  'https://item.rakuten.co.jp/book/17271717/': '@0_mall/book/cabinet/0095/0810073610095_1_3.jpg',
  'https://item.rakuten.co.jp/pldesign/bst200/': '@0_mall/pldesign/cabinet/11053875/11053879/teiki_1.jpg',
+ 'https://item.rakuten.co.jp/sundrug/4987035576228/': '@0_mall/sundrug/cabinet/202502_3/4987035576228.jpg',
+ 'https://item.rakuten.co.jp/tuzukiya/a28-42470/': '@0_mall/tuzukiya/cabinet/0/1/440/a28-42470.jpg',
+ 'https://item.rakuten.co.jp/ksdenki/4550719178317/': '@0_mall/ksdenki/cabinet/images/n0000000050/4550719178317_1.jpg',
  'https://item.rakuten.co.jp/icockaden/mxn63ja/': '@0_mall/icockaden/cabinet/202410/mxn63ja.jpg',
  'https://item.rakuten.co.jp/sundrug/4987206622778/': '@0_mall/sundrug/cabinet/202501_7/4987206622778.jpg',
  'https://item.rakuten.co.jp/iiha/20001099/': '@0_mall/iiha/cabinet/interdentalbrush/tepe/specialcare5-min.jpg',
