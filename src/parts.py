@@ -49,6 +49,9 @@ def amz(keyword):
 
 # 楽天の商品URL → AmazonのASIN（商品ページに直接リンク）
 ASIN = {
+ 'https://item.rakuten.co.jp/fukuryusen/pele-sacks/':'B09R1HT9WK',
+ 'https://item.rakuten.co.jp/enone-store/ora-b001/':'B0C1JMVFS1',
+ 'https://item.rakuten.co.jp/petwill30/pw00100009881/':'B0B5Q22R7G',
  'https://item.rakuten.co.jp/ms-store21/4582377646273-1/':'B010S5YSPY',
  'https://item.rakuten.co.jp/enone-store/ore-paste/':'B09VXGP3RN',
  'https://item.rakuten.co.jp/dog-penet/j11031-set/':'B09WGCYT7C',
@@ -147,6 +150,10 @@ PIMG = {
  'https://item.rakuten.co.jp/dog-penet/j11031-set/': '@0_mall/dog-penet/cabinet/greenies/j11031-set.jpg',
  'https://item.rakuten.co.jp/premium-asuka/pz-001/': '@0_mall/premium-asuka/cabinet/pz/pz-001.jpg',
  'https://item.rakuten.co.jp/peppyshop/10000347/': '@0_mall/peppyshop/cabinet/10767323/230517__ra00345.jpg',
+ 'https://item.rakuten.co.jp/rakuten24/4984937663643/': '@0_mall/rakuten24/cabinet/643/4984937663643.jpg',
+ 'https://item.rakuten.co.jp/fukuryusen/pele-sacks/': '@0_mall/fukuryusen/cabinet/peletty/08664921/dpsdp.jpg',
+ 'https://item.rakuten.co.jp/enone-store/ora-b001/': '@0_mall/enone-store/cabinet/11099995/imgrc0098577687.jpg',
+ 'https://item.rakuten.co.jp/petwill30/pw00100009881/': '@0_mall/petwill30/cabinet/05171219/imgrc0109169162.jpg',
  'https://item.rakuten.co.jp/icockaden/mxn63ja/': '@0_mall/icockaden/cabinet/202410/mxn63ja.jpg',
  'https://item.rakuten.co.jp/sundrug/4987206622778/': '@0_mall/sundrug/cabinet/202501_7/4987206622778.jpg',
  'https://item.rakuten.co.jp/iiha/20001099/': '@0_mall/iiha/cabinet/interdentalbrush/tepe/specialcare5-min.jpg',
