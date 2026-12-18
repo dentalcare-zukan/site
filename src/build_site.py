@@ -93,11 +93,13 @@ ICON = {
  'interdental': '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#E3EEF0"/><rect x="10" y="26" width="26" height="4" rx="2" fill="#0E5E78"/><g stroke="#1C7F78" stroke-width="2" stroke-linecap="round"><path d="M36 22v12M39 21v14M42 22v12M45 23v10"/></g></svg>',
  'brush': '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#F3E6D3"/><rect x="8" y="30" width="32" height="6" rx="3" fill="#C9894B"/><rect x="34" y="20" width="14" height="10" rx="2" fill="#FFFFFF" stroke="#C9894B" stroke-width="2"/><g stroke="#C9894B" stroke-width="1.6"><path d="M37 22v6M41 22v6M45 22v6"/></g></svg>',
  'paste': '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#E6EEE2"/><path d="M14 22h22l6 6-6 6H14z" fill="#FFFFFF" stroke="#4F7F4A" stroke-width="2"/><rect x="42" y="25" width="5" height="6" rx="1" fill="#4F7F4A"/><path d="M20 28h10" stroke="#4F7F4A" stroke-width="2" stroke-linecap="round"/></svg>',
+ 'cancer': '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#E3ECF2"/><path d="M28 40s-12-7-12-15a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 8-12 15-12 15z" fill="#FFFFFF" stroke="#0E5E78" stroke-width="2.2"/></svg>',
+ 'pet': '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#F2ECE3"/><ellipse cx="28" cy="34" rx="8" ry="6" fill="#8A6A4A"/><circle cx="18" cy="25" r="3.2" fill="#8A6A4A"/><circle cx="24" cy="19" r="3.2" fill="#8A6A4A"/><circle cx="32" cy="19" r="3.2" fill="#8A6A4A"/><circle cx="38" cy="25" r="3.2" fill="#8A6A4A"/></svg>',
  'tongue': '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#F2E3E3"/><path d="M14 22c4 10 24 10 28 0" stroke="#A65A5A" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="31" rx="9" ry="7" fill="#E7A7A7"/><path d="M28 26v8" stroke="#C98585" stroke-width="1.6" stroke-linecap="round"/></svg>',
 }
 WRITER = '<img src="/avatar.webp" width="96" height="96" alt="歯周病専門医のイラスト" style="width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:0 0 96px">'
 
-def head(title, desc, path, extra_ld=None, og=None):
+def head(title, desc, path, extra_ld=None, og=None, ogtype='website'):
     full = title if title == SITE + '｜歯周病専門医が選ぶセルフケア用品と使い方' else f'{title}｜{SITE}'
     ld = extra_ld or {"@context":"https://schema.org","@type":"WebSite","name":SITE,"url":URL+'/',
           "publisher":{"@type":"Organization","name":"株式会社Sand Bank","alternateName":"Sand Bank Inc.","url":URL+'/'}}
@@ -112,7 +114,7 @@ def head(title, desc, path, extra_ld=None, og=None):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{URL}{path}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{ogtype}">
 <meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{full}">
 <meta property="og:description" content="{desc}">
@@ -161,7 +163,10 @@ topics = [
  ('brush','歯ブラシ・電動歯ブラシ','毛のかたさ、ヘッドの大きさ、電動にするかどうか。迷いやすい点を整理します。'),
  ('paste','歯みがき粉・洗口液','成分表示のどこを見ればいいか。目的に合わせた選び方を紹介します。'),
  ('tongue','舌・入れ歯・マウスピース','歯以外のお手入れも、毎日の気持ちよさにつながります。道具と順番をまとめます。'),
+ ('cancer','がん治療と口のケア','頭や首のがん治療を受けた歯周病専門医が、治療前・中・後の口と体のケアを書いています。'),
+ ('pet','ペットの歯のケア','犬と猫の歯みがき、歯石取り、デンタルガム。愛犬ペリオとの経験をもとにまとめます。'),
 ]
+TOPIC_URL={'interdental':'/category/interdental/','brush':'/category/toothbrush/','paste':'/category/toothpaste/','tongue':'/category/tongue-denture/','cancer':'/category/cancer/','pet':'/category/pet/'}
 articles = [
  ('歯間ブラシの選び方（サイズ・形・素材）', A1.SLUG),
  ('フロスと歯間ブラシ、どっちを使う？', A2.SLUG),
@@ -287,7 +292,7 @@ top += f'''<main>
 <h2 class="sec">どんなことが書いてありますか？</h2>
 <p class="sec-lead">お口のセルフケアを、4つのテーマに分けて紹介します。まずは気になるところから読んでみてください。</p>
 <div class="cards">
-''' + ''.join(f'<article class="card">{ICON[k]}<h3>{t}</h3><p>{d}</p></article>\n' for k,t,d in topics) + '''</div>
+''' + ''.join(f'<article class="card">{ICON[k]}<h3><a href="{TOPIC_URL[k]}">{t}</a></h3><p>{d}</p></article>\n' for k,t,d in topics) + '''</div>
 </div></section>
 
 <section class="block" id="articles"><div class="wrap">
@@ -437,15 +442,43 @@ ALL_ART = [A1] + MORE
 def related(cur):
     me = [a for a in ALL_ART if a.SLUG == cur][0]
     others = [a for a in ALL_ART if a.SLUG != cur]
-    items = ([a for a in others if a.CAT == me.CAT] + [a for a in others if a.CAT != me.CAT])[:4]
+    hubs = {'がん治療と口のケア':'/cancer-oral-care-guide/','ペットの歯のケア':'/pet-dental-care-guide/'}
+    h = hubs.get(me.CAT, '/daily-oral-care-guide/')
+    hub = [a for a in others if a.SLUG == h]
+    same = [a for a in others if a.CAT == me.CAT and a.SLUG != h]
+    items = (hub + same + [a for a in others if a.CAT != me.CAT and a.SLUG != h])[:5]
     cards = ''.join(f'<a class="rel" href="{a.SLUG}"><span>{a.TITLE.split("｜")[0]}</span></a>' for a in items)
     return f'<h2>あわせて読みたい</h2>\n<div class="rels">{cards}</div>\n'
 def with_related(html, cur):
     return html.replace('<h2 class="refs-h">', related(cur) + '<h2 class="refs-h">', 1)
 
 # 記事
-ld = {"@context":"https://schema.org","@type":"Article","headline":A1.TITLE,"datePublished":"2026-12-03","author":{"@type":"Person","name":"歯周病専門医"},"publisher":{"@type":"Organization","name":"株式会社Sand Bank"},"mainEntityOfPage":URL+A1.SLUG,"image":URL+"/interdental-brush/interdental-hero.webp"}
 import re as _re
+CATS = {'歯間ブラシ・フロス':'interdental','歯ブラシ・電動歯ブラシ':'toothbrush','歯みがき粉・洗口液':'toothpaste','舌・入れ歯・マウスピース':'tongue-denture','がん治療と口のケア':'cancer','ペットの歯のケア':'pet'}
+CAT_DESC = {'歯間ブラシ・フロス':'歯と歯のすき間のケア。歯間ブラシのサイズ選び、フロスの使い方を歯周病専門医が解説します。',
+ '歯ブラシ・電動歯ブラシ':'歯ブラシ・電動歯ブラシの選び方と使い方、毎日のセルフケアの基本を歯周病専門医が解説します。',
+ '歯みがき粉・洗口液':'歯みがき粉・マウスウォッシュ・フッ素・ホワイトニングなど、成分で選ぶポイントを歯周病専門医が解説します。',
+ '舌・入れ歯・マウスピース':'舌ブラシ、入れ歯・マウスピースのお手入れ、口臭や歯ぎしりのケアを歯周病専門医が解説します。',
+ 'がん治療と口のケア':'頭や首のがん治療を受けた歯周病専門医が、治療前・治療中・治療後の口と体のケアを、自身の経験と研究をもとに解説します。',
+ 'ペットの歯のケア':'犬と猫の歯みがき、歯石取りの費用、デンタルガムや口臭チェックまで。愛犬ペリオとの経験をもとに歯周病専門医が解説します。'}
+HUB = {'がん治療と口のケア':'/cancer-oral-care-guide/','ペットの歯のケア':'/pet-dental-care-guide/'}
+def cat_url(c): return f'/category/{CATS[c]}/'
+def iso(a): return getattr(a,'ISO','2026-12-03')
+def article_ld(a, hero):
+    url=URL+a.SLUG
+    art={"@type":"Article","@id":url+"#article","headline":a.TITLE.split('｜')[0],"name":a.TITLE,"description":a.DESC,
+      "datePublished":iso(a),"dateModified":getattr(a,'MOD',iso(a)),"inLanguage":"ja",
+      "author":{"@type":"Person","name":"歯周病専門医","jobTitle":"日本歯周病学会 歯周病専門医","url":URL+"/writer/"},
+      "publisher":{"@type":"Organization","name":"株式会社Sand Bank","url":URL+"/about/","logo":{"@type":"ImageObject","url":URL+"/ogp.jpg"}},
+      "mainEntityOfPage":url,"articleSection":a.CAT}
+    if hero: art["image"]=hero
+    bc={"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":SITE,"item":URL+"/"},
+      {"@type":"ListItem","position":2,"name":a.CAT,"item":URL+cat_url(a.CAT)},
+      {"@type":"ListItem","position":3,"name":a.TITLE.split('｜')[0],"item":url}]}
+    return {"@context":"https://schema.org","@graph":[art,bc]}
+def crumb(a):
+    return f'<nav class="note" aria-label="パンくずリスト" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ <a href="{cat_url(a.CAT)}">{a.CAT}</a></nav>'
 def with_pick(html):
     """結論ボックスの直後に「迷ったらこれ」カード（最初の商品）を入れる"""
     m = _re.search(r'<article class="card shop">(.*?)</article>', html, _re.S)
@@ -467,18 +500,26 @@ def with_pick(html):
     k = j + len('</ul></div>')
     return html[:k] + box + html[k:]
 
-write(A1.SLUG, head(A1.TITLE, A1.DESC, A1.SLUG, ld, URL+'/interdental-brush/interdental-hero.webp') + f'<main class="narrow page">\n<p class="note" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ 歯間ブラシ・フロス</p>\n<h1>{A1.TITLE}</h1>\n{with_related(with_pick(A1.body()), A1.SLUG)}\n</main>\n' + FOOT)
-
-for M in MORE:
-    hero = URL+M.SLUG+M.PFX+'-hero.webp' if os.path.exists(os.path.join(os.path.dirname(__file__),'img',M.PFX+'-hero.webp')) else None
-    ldm = {"@context":"https://schema.org","@type":"Article","headline":M.TITLE,"datePublished":M.ISO,"author":{"@type":"Person","name":"歯周病専門医"},"publisher":{"@type":"Organization","name":"株式会社Sand Bank"},"mainEntityOfPage":URL+M.SLUG}
-    if hero: ldm["image"] = hero
-    write(M.SLUG, head(M.TITLE, M.DESC, M.SLUG, ldm, hero) + f'<main class="narrow page">\n<p class="note" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ {M.CAT}</p>\n<h1>{M.TITLE}</h1>\n{with_related(with_pick(M.body()), M.SLUG)}\n</main>\n' + FOOT)
+def hero_of(a):
+    return URL+a.SLUG+a.PFX+'-hero.webp' if os.path.exists(os.path.join(os.path.dirname(__file__),'img',a.PFX+'-hero.webp')) else None
+if not hasattr(A1,'PFX'): A1.PFX='interdental'
+if not hasattr(A1,'ISO'): A1.ISO='2026-12-03'
+for M in [A1]+MORE:
+    hero = hero_of(M)
+    write(M.SLUG, head(M.TITLE, M.DESC, M.SLUG, article_ld(M,hero), hero, 'article') + f'<main class="narrow page">\n{crumb(M)}\n<h1>{M.TITLE}</h1>\n{with_related(with_pick(M.body()), M.SLUG)}\n</main>\n' + FOOT)
     for f in os.listdir(os.path.join(os.path.dirname(__file__),'img')):
         if f.startswith(M.PFX+'-'): shutil.copy(os.path.join(os.path.dirname(__file__),'img',f), os.path.join(OUT,M.SLUG.strip('/'),f))
 
-for f in os.listdir(os.path.join(os.path.dirname(__file__),'img')):
-    if f.startswith('interdental-'): shutil.copy(os.path.join(os.path.dirname(__file__),'img',f), os.path.join(OUT,'interdental-brush',f))
+# カテゴリページ
+for c,sl in CATS.items():
+    arts=[a for a in [A1]+MORE if a.CAT==c]
+    hub=HUB.get(c)
+    if hub: arts=sorted(arts,key=lambda a:a.SLUG!=hub)
+    items=''.join(f'<a class="rel" href="{a.SLUG}"><span>{a.TITLE.split("｜")[0]}</span></a>' for a in arts)
+    ldc={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":c,"description":CAT_DESC[c],"url":URL+cat_url(c),"inLanguage":"ja"},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":SITE,"item":URL+"/"},{"@type":"ListItem","position":2,"name":c,"item":URL+cat_url(c)}]},
+      {"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":URL+a.SLUG} for i,a in enumerate(arts)]}]}
+    write(cat_url(c), head(f'{c}の記事一覧', CAT_DESC[c], cat_url(c), ldc) + f'<main class="narrow page">\n<nav class="note" aria-label="パンくずリスト" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ {c}</nav>\n<h1>{c}</h1>\n<p>{CAT_DESC[c]}</p>\n<p class="note">{len(arts)}本の記事</p>\n<div class="rels">{items}</div>\n</main>\n' + FOOT)
 
 # 404 と robots / sitemap
 write('/404', head('ページが見つかりません', 'お探しのページは見つかりませんでした。', '/404/') +
@@ -486,10 +527,12 @@ write('/404', head('ページが見つかりません', 'お探しのページ�
 shutil.move(os.path.join(OUT,'404','index.html'), os.path.join(OUT,'404.html')); os.rmdir(os.path.join(OUT,'404'))
 with open(os.path.join(OUT,'robots.txt'),'w') as f:
     f.write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')
-paths = ['/', A1.SLUG] + [M.SLUG for M in MORE] + ['/writer/','/about/','/ad-policy/','/privacy/','/disclaimer/']
+LM = {M.SLUG:getattr(M,'MOD',M.ISO) for M in [A1]+MORE}
+latest = max(LM.values())
+paths = ['/'] + [M.SLUG for M in [A1]+MORE] + [cat_url(c) for c in CATS] + ['/writer/','/about/','/ad-policy/','/privacy/','/disclaimer/']
 with open(os.path.join(OUT,'sitemap.xml'),'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-            ''.join(f'<url><loc>{URL}{p}</loc><lastmod>2026-12-09</lastmod></url>\n' for p in paths) + '</urlset>\n')
+            ''.join(f'<url><loc>{URL}{p}</loc><lastmod>{LM.get(p,latest)}</lastmod></url>\n' for p in paths) + '</urlset>\n')
 for fn in ['favicon.svg','dental-hero.jpg','avatar.webp','perio-avatar.webp','ogp.jpg','google427d9ee414d29752.html']:
     shutil.copy(os.path.join(os.path.dirname(__file__),fn), OUT)
 print('ok')
