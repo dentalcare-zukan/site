@@ -10,9 +10,9 @@ import article32 as A32, article33 as A33, article34 as A34, article35 as A35, a
 import article37 as A37, article38 as A38, article39 as A39, article40 as A40
 import article41 as A41, article42 as A42, article43 as A43, article44 as A44, article45 as A45
 import article46 as A46, article47 as A47, article48 as A48, article49 as A49, article50 as A50
-import article51 as A51, article52 as A52, article53 as A53, article54 as A54, article55 as A55, article56 as A56, article57 as A57, article58 as A58, article59 as A59, article60 as A60, article61 as A61, article62 as A62, article63 as A63, article64 as A64, article65 as A65, article66 as A66, article67 as A67, article68 as A68, article69 as A69, article70 as A70, article71 as A71, article72 as A72, article73 as A73, article74 as A74, article75 as A75, article76 as A76, article77 as A77, article78 as A78, article79 as A79, article80 as A80, article81 as A81, article82 as A82, article83 as A83, article84 as A84, article85 as A85, article86 as A86, article87 as A87, article88 as A88, article89 as A89, article90 as A90, article91 as A91, article92 as A92, article93 as A93, article94 as A94, article95 as A95, article96 as A96, article97 as A97, article98 as A98, article99 as A99, article100 as A100, article102 as A102, article103 as A103, article104 as A104, article105 as A105, article106 as A106, article107 as A107
+import article51 as A51, article52 as A52, article53 as A53, article54 as A54, article55 as A55, article56 as A56, article57 as A57, article58 as A58, article59 as A59, article60 as A60, article61 as A61, article62 as A62, article63 as A63, article64 as A64, article65 as A65, article66 as A66, article67 as A67, article68 as A68, article69 as A69, article70 as A70, article71 as A71, article72 as A72, article73 as A73, article74 as A74, article75 as A75, article76 as A76, article77 as A77, article78 as A78, article79 as A79, article80 as A80, article81 as A81, article82 as A82, article83 as A83, article84 as A84, article85 as A85, article86 as A86, article87 as A87, article88 as A88, article89 as A89, article90 as A90, article91 as A91, article92 as A92, article93 as A93, article94 as A94, article95 as A95, article96 as A96, article97 as A97, article98 as A98, article99 as A99, article100 as A100, article102 as A102, article103 as A103, article104 as A104, article105 as A105, article106 as A106, article107 as A107, article108 as A108, article109 as A109, article110 as A110, article111 as A111
 A1.CAT = '歯間ブラシ・フロス'
-MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A26, A27, A28, A29, A30, A31, A32, A33, A34, A35, A36, A37, A38, A39, A40, A41, A42, A43, A44, A45, A46, A47, A48, A49, A50, A51, A52, A53, A54, A55, A56, A57, A58, A59, A60, A61, A62, A63, A64, A65, A66, A67, A68, A69, A70, A71, A72, A73, A74, A75, A76, A77, A78, A79, A80, A81, A82, A83, A84, A85, A86, A87, A88, A89, A90, A91, A92, A93, A94, A95, A96, A97, A98, A99, A100, A102, A103, A104, A105, A106, A107]
+MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A26, A27, A28, A29, A30, A31, A32, A33, A34, A35, A36, A37, A38, A39, A40, A41, A42, A43, A44, A45, A46, A47, A48, A49, A50, A51, A52, A53, A54, A55, A56, A57, A58, A59, A60, A61, A62, A63, A64, A65, A66, A67, A68, A69, A70, A71, A72, A73, A74, A75, A76, A77, A78, A79, A80, A81, A82, A83, A84, A85, A86, A87, A88, A89, A90, A91, A92, A93, A94, A95, A96, A97, A98, A99, A100, A102, A103, A104, A105, A106, A107, A108, A109, A110, A111]
 # アイキャッチ画像がそろっていない記事はまだ公開しない
 MORE = [M for M in MORE if os.path.exists(os.path.join(os.path.dirname(__file__),'img',M.PFX+'-hero.webp')) and not getattr(M,'WAIT',False)]
 PUB = {A1.SLUG} | {M.SLUG for M in MORE}
@@ -274,6 +274,10 @@ articles = [
     ('抗がん剤で髪が抜けたときの帽子・ストール選び', A105.SLUG),
     ('カーテンのすき間から光が漏れて眠れない', A106.SLUG),
     ('前開きのリカバリーウェアの選び方', A107.SLUG),
+    ('半夏瀉心湯は口内炎に効く？', A108.SLUG),
+    ('味覚障害に亜鉛サプリは効く？', A109.SLUG),
+    ('とろみ剤はどれがいい？', A110.SLUG),
+    ('夜中に口が乾いて目がさめる', A111.SLUG),
 ]
 articles = [a for a in articles if not isinstance(a,tuple) or a[1] in PUB]
 top = head(SITE + '｜歯周病専門医が選ぶセルフケア用品と使い方',
