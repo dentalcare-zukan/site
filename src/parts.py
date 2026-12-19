@@ -171,6 +171,8 @@ PIMG = {
  'https://item.rakuten.co.jp/rakuten24/508570/': '@0_mall/rakuten24/cabinet/570/508570.jpg',
  'https://item.rakuten.co.jp/lorelife/h2504c-235/': '@0_mall/lorelife/cabinet/beauty/235/imgrc0109898218.jpg',
  'https://item.rakuten.co.jp/book/18754524/': '@0_mall/book/cabinet/3935/9784478123935_1_2.jpg',
+ 'https://item.rakuten.co.jp/tuzukiya/a28-42471/': '@0_mall/tuzukiya/cabinet/0/1/440/a28-42471.jpg',
+ 'https://item.rakuten.co.jp/athlete-med/11314651/': '@0_mall/athlete-med/cabinet/04762204/11314651_rr1.jpg',
  'https://item.rakuten.co.jp/icockaden/mxn63ja/': '@0_mall/icockaden/cabinet/202410/mxn63ja.jpg',
  'https://item.rakuten.co.jp/sundrug/4987206622778/': '@0_mall/sundrug/cabinet/202501_7/4987206622778.jpg',
  'https://item.rakuten.co.jp/iiha/20001099/': '@0_mall/iiha/cabinet/interdentalbrush/tepe/specialcare5-min.jpg',
