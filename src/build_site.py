@@ -154,8 +154,8 @@ def write(path, html):
     with open(os.path.join(d, 'index.html'), 'w') as f:
         f.write(html)
 
-def page(path, title, desc, body):
-    write(path, head(title, desc, path) + f'<main class="narrow page">\n<h1>{title}</h1>\n{body}\n<p class="note">最終更新：{UPDATED}</p>\n</main>\n' + FOOT)
+def page(path, title, desc, body, ld=None):
+    write(path, head(title, desc, path, ld) + f'<main class="narrow page">\n<h1>{title}</h1>\n{body}\n<p class="note">最終更新：{UPDATED}</p>\n</main>\n' + FOOT)
 
 # ---------------- トップ ----------------
 topics = [
@@ -340,6 +340,11 @@ top += f'''<main>
 write('/', top)
 
 # ---------------- 書いている人 ----------------
+WRITER_ADD = open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'writer_add.html'),encoding='utf-8').read().replace('@@ROWS@@', ''.join(f'<tr><th scope="row"><a href="/category/{v}/">{c}</a></th><td>{sum(1 for a in [A1]+MORE if getattr(a,"CAT","歯間ブラシ・フロス")==c)}本</td></tr>' for c,v in {'歯間ブラシ・フロス':'interdental','歯ブラシ・電動歯ブラシ':'toothbrush','歯みがき粉・洗口液':'toothpaste','舌・入れ歯・マウスピース':'tongue-denture','がん治療と口のケア':'cancer','ペットの歯のケア':'pet'}.items()))
+WRITER_LD = {"@context":"https://schema.org","@type":"ProfilePage","url":URL+"/writer/","mainEntity":{"@type":"Person","name":"歯周病専門医","jobTitle":"日本歯周病学会 歯周病専門医","url":URL+"/writer/",
+ "hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"専門医","name":"日本歯周病学会 歯周病専門医"},
+ "memberOf":[{"@type":"Organization","name":"日本歯周病学会"},{"@type":"Organization","name":"American Academy of Periodontology"}],
+ "knowsAbout":["歯周病","歯周病治療","インプラント周囲のケア","セルフケア用品","頭頸部がん治療中の口腔ケア","犬の歯のケア"]}}
 page('/writer/', '書いている人', 'デンタルケア図鑑を書いている歯周病専門医のプロフィールです。咽頭がんの治療で食べられない時期を経験し、口の病気で食事に困る人のために情報を発信しています。', '''
 <div class="box" style="margin-bottom:24px"><p>日本歯周病学会の歯周病専門医です。咽頭がんの治療で、食事がとれないつらさを経験しました。口の病気で食べられない人を減らしたいと思い、この図鑑を書いています。</p></div>
 <h2>どんな歯科医師ですか？</h2>
@@ -368,8 +373,8 @@ page('/writer/', '書いている人', 'デンタルケア図鑑を書いてい�
 <article class="card"><h3>情報発信</h3><p>この図鑑で、毎日のセルフケアと、受診の目安をわかりやすく伝えています。</p></article>
 <article class="card"><h3>食べられない時期を減らす</h3><p>自分の医院では、治療中に食べられない時期をなるべく減らすしくみをつくっています。</p></article>
 </div>
-<p>記事は一般的な情報です。気になる症状があるときは、かかりつけの歯科医院に相談してください。</p>
-''')
+''' + WRITER_ADD + '''<p>記事は一般的な情報で、診断や治療の代わりにはなりません。気になる症状があるときは、かかりつけの歯科医院や主治医に相談してください。</p>
+''', WRITER_LD)
 
 # ---------------- 運営者情報 ----------------
 page('/about/', '運営者情報', 'デンタルケア図鑑の運営者情報です。運営は株式会社Sand Bankです。', f'''
