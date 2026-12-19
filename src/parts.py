@@ -186,6 +186,8 @@ PIMG = {
  'https://item.rakuten.co.jp/r-aoki/a90_rcp_pajama/': '@0_mall/r-aoki/cabinet/fujita/a90_rcp_pajama/2212006a_thz.jpg',
  'https://item.rakuten.co.jp/a-price/4981325604806/': '@0_mall/a-price/cabinet/pics/vari01/0-4981325604806.jpg',
  'https://item.rakuten.co.jp/tential/bakune-sweat-m_25fw/': '@0_mall/tential/cabinet/13757035/imgrc0142353720.jpg',
+ 'https://item.rakuten.co.jp/coordinators/lan3281/': '@0_mall/coordinators/cabinet/11646003/11913279/lan3281-01.jpg',
+ 'https://item.rakuten.co.jp/oralcare-dod/10000141/': '@0_mall/oralcare-dod/cabinet/t/01/86000300_thum01.jpg',
  'https://item.rakuten.co.jp/icockaden/mxn63ja/': '@0_mall/icockaden/cabinet/202410/mxn63ja.jpg',
  'https://item.rakuten.co.jp/sundrug/4987206622778/': '@0_mall/sundrug/cabinet/202501_7/4987206622778.jpg',
  'https://item.rakuten.co.jp/iiha/20001099/': '@0_mall/iiha/cabinet/interdentalbrush/tepe/specialcare5-min.jpg',

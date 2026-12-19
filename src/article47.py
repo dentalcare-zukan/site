@@ -3,10 +3,11 @@ from parts import *
 SLUG = '/cheap-electric-toothbrush/'
 PFX = 'cheapeb'
 CAT = '歯ブラシ・電動歯ブラシ'
-TITLE = '安い電動歯ブラシでも大丈夫？｜数千円なら手みがきのほうがいい'
+TITLE = '安い電動歯ブラシでも大丈夫？いくらから選ぶ？｜数千円なら手みがきのほうがいい'
 DESC = '数千円の電動歯ブラシは、ただ振動しているだけのことがあります。歯周病専門医は、安い電動を買うなら手みがきで十分と考えています。買うならソニッケアー、日本製ならパナソニックのドルツがおすすめです。'
 DATE = '2026年12月15日'
 ISO = '2026-12-15'
+MOD = '2026-12-19'
 
 def body():
     f = lambda n, alt, cap=None, hero=False: fig(SLUG, PFX, n, alt, cap, hero)
@@ -35,6 +36,17 @@ def body():
 <article class="card"><h3>歯ぐきの炎症</h3><p>3か月以上使うと、歯肉炎が<b>約11%</b>多く減りました<sup>[1]</sup>。</p></article>
 </div>
 <p>ただし、こうした研究の多くは、メーカーの上位の製品で行われています。数千円の製品で同じ効果があるとは限りません。</p>
+
+<h2>いくらくらいのものを選べばいいですか？</h2>
+<p>目安は、<b>音波式の入門モデル（1万円前後）</b>からです。</p>
+<table class="info"><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<thead><tr><th>価格の目安</th><th>どんなもの？</th></tr></thead><tbody>
+<tr><th scope="row">3千円以下</th><td>電池式が多い。振動が弱く、手みがきで十分なことが多い</td></tr>
+<tr><th scope="row">1万円前後</th><td>音波式の入門モデル。押しつけ防止やタイマーつきもある</td></tr>
+<tr><th scope="row">2万円以上</th><td>モードやセンサーが増える。落とす力の基本は入門モデルと同じ考え方</td></tr>
+</tbody></table>
+<p>たとえば{plink('ソニッケアー 3100シリーズ','https://item.rakuten.co.jp/philips-japan/hx4031-24/')}は、公式ストアで1万円を切る価格です（2026年12月時点）。高いモデルを買うより、<b>入門モデルを正しく当てる</b>ほうが大切です。</p>
+{tip('安い電動歯ブラシでも、替えブラシが高いことがあります。本体だけでなく、替えブラシの値段も確かめてから選びましょう。','替えブラシの値段も')}
 
 <h2>買うなら、どれがいいですか？</h2>
 <p>歯周病専門医のおすすめは、<b>{plink('ソニッケアー','https://item.rakuten.co.jp/philips-japan/hx4031-24/')}</b>です。</p>

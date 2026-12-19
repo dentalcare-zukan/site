@@ -3,10 +3,11 @@ from parts import *
 SLUG = '/sensitive-teeth-toothpaste/'
 PFX = 'sensitive'
 CAT = '歯みがき粉・洗口液'
-TITLE = '知覚過敏の歯みがき粉の選び方｜歯周病専門医が使っているのはこれ'
+TITLE = '知覚過敏の歯磨き粉、最強はどれ？成分の選び方｜歯周病専門医が使っているのはこれ'
 DESC = '知覚過敏の歯みがき粉の選び方を歯周病専門医が解説。定番は硝酸カリウム入りのシュミテクト。専門医が自分でよく使っているスーパースマイルと、歯の表面の膜「ペリクル」の話も紹介します。'
 DATE = '2026年12月9日'
 ISO = '2026-12-09'
+MOD = '2026-12-19'
 
 def body():
     f = lambda n, alt, cap=None, hero=False: fig(SLUG, PFX, n, alt, cap, hero)
@@ -33,6 +34,22 @@ def body():
 <tr><th scope="row">フッ素</th><td>歯の表面を強くする。むし歯も防ぐ</td></tr>
 </tbody></table>
 <p>箱の裏の「有効成分」の欄で確認できます。<a href="/toothpaste-for-gums/">歯みがき粉の選び方</a>の記事でも、成分表示の見かたを紹介しています。</p>
+
+<h2>「最強」の知覚過敏用の歯磨き粉はどれですか？</h2>
+<p>1つの商品が「最強」とは言えません。ただ、<b>2つの働きを持つもの</b>は理にかなっています。</p>
+<div class="cards">
+<article class="card"><h3>神経をしずめる</h3><p>硝酸カリウム。神経が刺激を感じにくくなります。</p></article>
+<article class="card"><h3>管をふさぐ</h3><p>乳酸アルミニウムなど。刺激が神経に届きにくくなります。</p></article>
+</div>
+<p>メーカーの資料では、この2つを両方入れた製品もあります<sup>[3]</sup>。箱の「有効成分」に2つとも書かれているかを見てください。</p>
+<p>知覚過敏の研究を続けているメーカーとしては、シュミテクトのメーカーが、成分のしくみや研究を公開しています<sup>[3]</sup>。</p>
+<table class="info"><colgroup><col style="width:36%"><col style="width:64%"></colgroup>
+<thead><tr><th>見るところ</th><th>選び方</th></tr></thead><tbody>
+<tr><th scope="row">有効成分</th><td>硝酸カリウム＋管をふさぐ成分</td></tr>
+<tr><th scope="row">フッ素</th><td>1,450ppm前後なら、むし歯予防にも</td></tr>
+<tr><th scope="row">続けやすさ</th><td>味と泡立ちが合い、毎日使えるもの</td></tr>
+</tbody></table>
+<p>どんなによい成分でも、<b>数週間続けないと効果はわかりません</b>。続けられる味を選ぶことも大切です。</p>
 
 <h2>どの商品がおすすめですか？</h2>
 <p>迷ったら、ドラッグストアで買える<b>{plink('シュミテクト','https://item.rakuten.co.jp/rakuten24/593486/')}</b>で十分です。知覚過敏用として広く使われている歯みがき粉です。</p>
@@ -63,5 +80,5 @@ def body():
 {today(['いま使っている歯みがき粉の「有効成分」を確認する','しみる方は、硝酸カリウム入りに替えてみる','やわらかめの歯ブラシで、力を入れずにみがく'])}
 {consult('数週間使ってもしみる、ズキズキと痛みが続く、特定の歯だけがしみる。こんなときは、むし歯や歯のひび、歯ぐきの病気のことがあります。歯科医院で見てもらいましょう。')}
 
-{refs(['Poulsen S, Errboe M, Lescay Mevil Y, Glenny AM. Potassium containing toothpastes for dentine hypersensitivity. Cochrane Database Syst Rev. 2006;(3):CD001476.','Hannig M, Joiner A. The structure, function and properties of the acquired pellicle. Monogr Oral Sci. 2006;19:29-64.'])}
+{refs(['Poulsen S, Errboe M, Lescay Mevil Y, Glenny AM. Potassium containing toothpastes for dentine hypersensitivity. Cochrane Database Syst Rev. 2006;(3):CD001476.','Hannig M, Joiner A. The structure, function and properties of the acquired pellicle. Monogr Oral Sci. 2006;19:29-64.','Haleon. シュミテクトプラチナプロテクトEX 製品情報（ヘルスパートナー）.'])}
 '''

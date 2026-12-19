@@ -3,6 +3,7 @@ SLUG = '/interdental-brush/'
 TITLE = '歯間ブラシの選び方｜サイズは「小さいほうから試す」が近道'
 DESC = '歯間ブラシのサイズ・形・素材の選び方を歯周病専門医が解説。サイズは小さいものから試し、当たりが弱いところだけ大きくする。形はL字で統一してOKです。'
 DATE = '2026年12月3日'
+MOD = '2026-12-19'
 
 CHK = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E5E78"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 DOC = '<img class="av" src="/avatar.webp" width="64" height="64" alt="歯周病専門医のイラスト">'
@@ -76,6 +77,20 @@ def body():
 </ol>
 {voice('最終的には「細いもの1本＋太いもの1本」の2本立てで落ち着く方が多いです。最初から完ぺきを目指さなくて大丈夫ですよ。')}
 
+<h2>歯間ブラシの色とサイズは、決まっていますか？</h2>
+<p>色とサイズの組み合わせは、<b>メーカーごとにちがいます</b>。同じピンクでも、太さが同じとは限りません。</p>
+<table class="info cmp"><colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup>
+<thead><tr><th>サイズ</th><th>DENT.EX</th><th>TePe</th></tr></thead><tbody>
+<tr><th scope="row">いちばん細い</th><td>4S：赤</td><td>0：ピンク</td></tr>
+<tr><th scope="row">細い</th><td>SSS：ピンク</td><td>1：オレンジ</td></tr>
+<tr><th scope="row">やや細い</th><td>SS：白</td><td>2：赤</td></tr>
+<tr><th scope="row">ふつう</th><td>S：黄</td><td>3：青</td></tr>
+<tr><th scope="row">やや太い</th><td>M：青</td><td>4：黄</td></tr>
+<tr><th scope="row">太い</th><td>L：緑</td><td>5：緑</td></tr>
+</tbody></table>
+<p>表のとおり、DENT.EXのピンクは「SSS」ですが、TePeのピンクは「0」でいちばん細いサイズです<sup>[4][5]</sup>。メーカーを替えるときは、<b>色ではなくサイズの表示</b>で選んでください。</p>
+<p>小さいサイズから試すなら、{plink('DENT.EX 歯間ブラシ','https://item.rakuten.co.jp/oralcare-dod/10000141/')}の4SやSSS、{plink('TePe 歯間ブラシ','https://item.rakuten.co.jp/iiha/24000182/')}の0や1が候補です。</p>
+
 <h2>使ってみて困ったときは？</h2>
 <p>よくある3つのお悩みと、その対処をまとめました。</p>
 <table class="info"><colgroup><col style="width:42%"><col style="width:58%"></colgroup>
@@ -133,6 +148,8 @@ def body():
 <li>Worthington HV, MacDonald L, Poklepovic Pericic T, et al. Home use of interdental cleaning devices, in addition to toothbrushing, for preventing and controlling periodontal diseases and dental caries. Cochrane Database Syst Rev. 2019;4:CD012018.</li>
 <li>Slot DE, Dörfer CE, Van der Weijden GA. The efficacy of interdental brushes on plaque and parameters of periodontal inflammation: a systematic review. Int J Dent Hyg. 2008;6(4):253-264.</li>
 <li>Chapple ILC, Van der Weijden F, Doerfer C, et al. Primary prevention of periodontitis: managing gingivitis. J Clin Periodontol. 2015;42 Suppl 16:S71-S76.</li>
+<li>ライオン歯科材. DENT.EX 歯間ブラシ 製品情報（サイズ・カラー）.</li>
+<li>TePe. Interdental brushes: colour-coded sizes according to ISO 16409.</li>
 </ol>
 '''
 
