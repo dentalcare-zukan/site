@@ -6,6 +6,7 @@ CAT = 'がん治療と口のケア'
 TITLE = 'がん治療と口のケア まとめ｜治療前・治療中・治療後にすること'
 DESC = '頭や首のがん治療を受けた歯周病専門医が、治療前・治療中・治療後に役立った口のケアと体のケアの記事をまとめました。時期ごとに、いま読むべき記事が分かります。'
 DATE = '2026年12月18日'
+MOD = '2026-12-19'
 ISO = '2026-12-18'
 
 def C(h,p,u): return f'<article class="card"><h3><a href="{u}">{h}</a></h3><p>{p}</p></article>'
@@ -61,6 +62,19 @@ def body():
 {C('食後の血糖値を測ってみた','センサーで分かった食事と運動のコツ。','/post-meal-blood-sugar-libre/')}
 </div>
 {tip('このページの記事は、私の経験と研究をもとにした一般的な情報です。治療の内容や体の状態は人によって違います。必ず主治医や歯科医師と相談してください。','主治医と相談を')}
+
+<h2>ほかの症状は、どこで調べられますか？</h2>
+<p>上で紹介した記事のほかにも、治療中・治療後の困りごとを記事にしています。<b>気になる症状</b>から選んでください。</p>
+<table class="info"><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<thead><tr><th>分野</th><th>記事</th></tr></thead><tbody>
+<tr><th scope="row">抗がん剤の副作用</th><td><a href="/chemo-numbness-frozen-gloves/">手足のしびれと冷却（フローズングローブ）</a><br><a href="/cisplatin-numbness-cooling/">シスプラチンのしびれ</a><br><a href="/cisplatin-tinnitus-hearing/">耳鳴り・聞こえにくさ</a><br><a href="/nausea-during-cancer-treatment/">吐き気</a><br><a href="/constipation-during-cancer-treatment/">便秘</a><br><a href="/fatigue-during-cancer-treatment/">疲れ・だるさ</a></td></tr>
+<tr><th scope="row">口とのど</th><td><a href="/hangeshashinto-mouth-sores/">半夏瀉心湯と口内炎</a><br><a href="/zinc-taste-supplement/">亜鉛サプリと味覚</a><br><a href="/thickener-choice/">とろみ剤の選び方</a><br><a href="/bad-breath-after-radiation/">放射線治療のあとの口臭</a><br><a href="/cough-after-throat-radiation/">のどがチクッとして咳が出る</a></td></tr>
+<tr><th scope="row">皮膚・髪</th><td><a href="/skin-care-during-treatment/">肌の乾燥・かゆみ</a><br><a href="/cetuximab-skin-dryness-rash/">アービタックスの皮膚の変化</a><br><a href="/hair-loss-during-chemotherapy/">髪が抜けたら</a><br><a href="/hair-loss-hat-scalp-sunscreen/">帽子・ストールと日焼け対策</a></td></tr>
+<tr><th scope="row">首の手術のあと</th><td><a href="/neck-shoulder-after-neck-dissection/">首や肩のこわばり</a><br><a href="/neck-scar-care/">傷あとのケア</a></td></tr>
+<tr><th scope="row">眠り</th><td><a href="/sleep-during-treatment/">治療中に眠れないとき</a><br><a href="/sleep-bruxism-and-sleep-quality/">歯ぎしりと眠りの浅さ</a><br><a href="/blackout-curtain-gap-sleep/">寝室を暗くする工夫</a><br><a href="/front-open-recovery-wear/">前開きのリカバリーウェア</a></td></tr>
+<tr><th scope="row">体と食事</th><td><a href="/exercise-after-cancer-treatment/">体力を戻す運動</a><br><a href="/oura-apple-watch-withings/">健康ガジェットで分かること</a><br><a href="/home-blood-pressure-monitor/">家庭用血圧計</a><br><a href="/low-glycemic-japanese-meals/">血糖値を上げにくい日本食</a><br><a href="/sauna-mitochondria/">サウナとミトコンドリア</a><br><a href="/raise-core-body-temperature/">深部体温は上げられる？</a><br><a href="/broccoli-sprout-sulforaphane/">ブロッコリースプラウト</a></td></tr>
+</tbody></table>
+<p>どの記事も、私が治療を受けたときに調べたことや、感じたことをもとにしています。</p>
 
 <h2>口のケアで、まずそろえたいものは？</h2>
 <p>治療中・治療後の口は、とてもデリケートです。<b>やわらかく、刺激の少ない道具</b>を選びましょう。</p>

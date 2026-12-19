@@ -449,14 +449,27 @@ page('/disclaimer/', '免責事項', 'デンタルケア図鑑の免責事項で
 
 
 ALL_ART = [A1] + MORE
+CLUSTERS = [[74,102],[68,105],[57,104],[61,86,88],[58,94,106,95,107],[64,108,40],[54,109],[55,110,56,73],[52,111,32,53],
+ [59,60,63,75,66,62],[51,53,65,77],[67,78],[69,17,5],[103,102],[87,92,89],[90,91],[71,76,70],[79,80,81,82,83,84,93],[85,96],
+ [16,95,34],[3,26,47,41,48],[1,2,38,6],[14,43,48,33],[9,50,45],[29,31,18,21,30,27,46,44,28],[10,36,37],[12,42,22],[4,7,8,23],
+ [72,56],[11,19,35],[13,25,24,15],[20,21],[39,23],[44,27,18],[28,29],[90,91,86],[20,14]]
+def _num(a): return int(''.join(ch for ch in a.__name__ if ch.isdigit()))
+def _bg(t): t=t.split('｜')[0]; return {t[i:i+2] for i in range(len(t)-1)}
 def related(cur):
     me = [a for a in ALL_ART if a.SLUG == cur][0]
     others = [a for a in ALL_ART if a.SLUG != cur]
     hubs = {'がん治療と口のケア':'/cancer-oral-care-guide/','ペットの歯のケア':'/pet-dental-care-guide/'}
     h = hubs.get(me.CAT, '/daily-oral-care-guide/')
-    hub = [a for a in others if a.SLUG == h]
-    same = [a for a in others if a.CAT == me.CAT and a.SLUG != h]
-    items = (hub + same + [a for a in others if a.CAT != me.CAT and a.SLUG != h])[:5]
+    items = [a for a in others if a.SLUG == h]
+    n = _num(me); byn = {_num(a):a for a in others}
+    for c in sorted([c for c in CLUSTERS if n in c], key=len):
+        if True:
+            for k in c:
+                if k in byn and byn[k] not in items: items.append(byn[k])
+    mb = _bg(me.TITLE)
+    rest = sorted([a for a in others if a not in items and a.CAT == me.CAT and a.SLUG not in hubs.values()],
+                  key=lambda a: -len(mb & _bg(a.TITLE)))
+    items = (items + rest)[:6]
     cards = ''.join(f'<a class="rel" href="{a.SLUG}"><span>{a.TITLE.split("｜")[0]}</span></a>' for a in items)
     return f'<h2>あわせて読みたい</h2>\n<div class="rels">{cards}</div>\n'
 def with_related(html, cur):

@@ -6,6 +6,7 @@ CAT = '歯ブラシ・電動歯ブラシ'
 TITLE = '歯周病を防ぐ毎日のセルフケア 完全ガイド｜朝・夜・3か月ごとにすること'
 DESC = '歯周病は、毎日のセルフケアと定期的な歯科検診で防げる病気です。朝・夜にすること、3か月ごとにすること、年に1回見直すことを、歯周病専門医が1ページにまとめました。'
 DATE = '2026年12月18日'
+MOD = '2026-12-19'
 ISO = '2026-12-18'
 
 def C(h,p,u): return f'<article class="card"><h3><a href="{u}">{h}</a></h3><p>{p}</p></article>'
@@ -51,6 +52,21 @@ def body():
 </div>
 {tip('歯周病は、糖尿病や心臓の病気とも関係しています。たばこを吸う人は、歯周病が進んでも血が出にくく、気づきにくいので注意が必要です。','全身とのつながり')}
 <p>道具の選び方は、<a href="/recommended-oral-care-items/">歯周病専門医がすすめるセルフケア用品</a>にまとめています。</p>
+
+<h2>悩みに合わせて、どの記事を読めばいいですか？</h2>
+<p>毎日のケアの基本に加えて、<b>悩みや目的</b>ごとに記事を用意しています。気になるところから読んでください。</p>
+<table class="info"><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<thead><tr><th>悩み</th><th>記事</th></tr></thead><tbody>
+<tr><th scope="row">歯ぐき・歯周病</th><td><a href="/toothpaste-for-gums/">歯ぐきが気になる人の歯みがき粉の選び方</a><br><a href="/diabetes-periodontitis/">糖尿病と歯周病の関係</a><br><a href="/smoking-periodontitis/">たばこと歯周病</a><br><a href="/pregnancy-gum-care/">妊娠中の歯ぐきケア</a><br><a href="/gum-massage/">歯ぐきマッサージは効く？</a><br><a href="/probiotics-periodontitis/">乳酸菌サプリ（ロイテリ菌など）は歯周病に効く？</a></td></tr>
+<tr><th scope="row">インプラント</th><td><a href="/implant-care/">インプラントのお手入れ道具</a><br><a href="/implant-longevity/">インプラントは何年もつ？</a><br><a href="/peri-implantitis-signs/">インプラント周囲炎のサイン</a></td></tr>
+<tr><th scope="row">歯ブラシ</th><td><a href="/cheap-electric-toothbrush/">安い電動歯ブラシでも大丈夫？いくらから選ぶ？</a><br><a href="/replacement-brush-heads/">電動歯ブラシの替えブラシ、互換品でもいい？</a><br><a href="/orthodontic-care/">矯正中のお手入れ道具</a></td></tr>
+<tr><th scope="row">子ども</th><td><a href="/kids-finishing-brushing/">子どもの仕上げみがきは何歳まで？</a><br><a href="/kids-toothbrush/">子どもの歯ブラシの選び方</a><br><a href="/kids-electric-toothbrush/">子ども用の電動歯ブラシ</a><br><a href="/kids-fluoride/">子どものフッ素</a></td></tr>
+<tr><th scope="row">歯みがき粉・洗口液</th><td><a href="/sensitive-teeth-toothpaste/">知覚過敏の歯磨き粉、最強はどれ？成分の選び方</a><br><a href="/mouthwash/">マウスウォッシュ（洗口液）の選び方</a><br><a href="/fluoride-adults/">大人にもフッ素は必要？</a><br><a href="/xylitol-gum/">キシリトールガムは効く？</a><br><a href="/water-flosser/">ウォーターフロス（口腔洗浄器）は必要？</a></td></tr>
+<tr><th scope="row">白い歯</th><td><a href="/whitening-toothpaste/">ホワイトニング歯みがき粉は効く？</a><br><a href="/home-whitening-kit/">市販のホワイトニングキットは効く？</a><br><a href="/coffee-wine-stain/">コーヒー・ワインの着色を防ぐには</a></td></tr>
+<tr><th scope="row">口臭・口の乾き</th><td><a href="/bad-breath/">口臭の原因とセルフチェック</a><br><a href="/dry-mouth/">口が乾く（ドライマウス）</a><br><a href="/dry-mouth-at-night/">夜中に口が乾いて目がさめる</a><br><a href="/mouth-tape/">寝るときの口閉じテープは効く？</a><br><a href="/mouth-ulcer/">口内炎のセルフケア</a></td></tr>
+<tr><th scope="row">歯ぎしり・入れ歯</th><td><a href="/night-guard/">歯ぎしり用マウスピースは市販でいい？おすすめの選び方</a><br><a href="/daytime-clenching/">日中の食いしばり</a><br><a href="/denture-cleaning/">入れ歯・マウスピースのお手入れ</a><br><a href="/denture-adhesive/">入れ歯安定剤は使っていい？</a><br><a href="/elderly-oral-care/">高齢の親の口のケア</a></td></tr>
+</tbody></table>
+<p>迷ったら、まずは歯間ブラシと歯ブラシの選び方から始めるのがおすすめです。</p>
 
 <h2>この記事で紹介した商品</h2>
 {shop([('ソニッケアー','音波式の電動歯ブラシ。毎朝のケアを短い時間でむらなく。','https://item.rakuten.co.jp/philips-japan/hx4031-24/'),('TePe 歯間ブラシ','寝る前の、歯と歯のあいだのケアに。','https://item.rakuten.co.jp/iiha/24000182/'),('チェックアップ','フッ素入りの歯みがき粉。','https://item.rakuten.co.jp/iiha/22000361/')])}
