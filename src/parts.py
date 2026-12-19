@@ -173,6 +173,8 @@ PIMG = {
  'https://item.rakuten.co.jp/book/18754524/': '@0_mall/book/cabinet/3935/9784478123935_1_2.jpg',
  'https://item.rakuten.co.jp/tuzukiya/a28-42471/': '@0_mall/tuzukiya/cabinet/0/1/440/a28-42471.jpg',
  'https://item.rakuten.co.jp/athlete-med/11314651/': '@0_mall/athlete-med/cabinet/04762204/11314651_rr1.jpg',
+ 'https://item.rakuten.co.jp/rakutenmobile-store/apple-rm2509012/': '@0_mall/rakutenmobile-store/cabinet/item/apple-rm2509012/main_2606.jpg',
+ 'https://item.rakuten.co.jp/sokutei/4548736143470/': '@0_mall/sokutei/cabinet/item05/4548736143470.jpg',
  'https://item.rakuten.co.jp/icockaden/mxn63ja/': '@0_mall/icockaden/cabinet/202410/mxn63ja.jpg',
  'https://item.rakuten.co.jp/sundrug/4987206622778/': '@0_mall/sundrug/cabinet/202501_7/4987206622778.jpg',
  'https://item.rakuten.co.jp/iiha/20001099/': '@0_mall/iiha/cabinet/interdentalbrush/tepe/specialcare5-min.jpg',
