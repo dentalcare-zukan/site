@@ -77,7 +77,7 @@ a.t{color:#0E5E78}
 .page li{margin-bottom:6px}
 table.info{width:100%;border-collapse:collapse;background:#FFFFFF;margin:8px 0 20px;table-layout:fixed}
 table.info th{width:8em;text-align:center;font-weight:500;color:#34474E;background:#F2ECDF;padding:14px 10px;border:1px solid #E4DBC8;font-size:16px;white-space:nowrap;vertical-align:middle}
-table.info td{padding:14px 14px;border:1px solid #E4DBC8;font-size:16px}
+table.info td{padding:14px 14px;border:1px solid #E4DBC8;font-size:16px;text-align:center;vertical-align:middle}table.info td.tl{text-align:left}
 footer.site{background:#13262E;color:#D9E2E4;padding:36px 0 40px;margin-top:64px}
 footer.site nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;margin-bottom:16px}
 footer.site a{color:#D9E2E4;text-decoration:none}
@@ -148,11 +148,35 @@ FOOT = f'''<footer class="site"><div class="wrap">
 </html>
 '''
 
+
+import re as _re2
+def _align_tables(html):
+    """表のセルは中央寄せ。ただし長い文章が入る列だけは左寄せ（列ごとにそろえる）"""
+    def fix(m):
+        t = m.group(0)
+        rows = _re2.findall(r'<tr>(.*?)</tr>', t, _re2.S)
+        longcols = set()
+        for r in rows:
+            cells = _re2.findall(r'<(t[hd])\b[^>]*>(.*?)</t[hd]>', r, _re2.S)
+            for i,(tag,c) in enumerate(cells):
+                if tag=='td' and len(_re2.sub(r'<[^>]+>','',c).replace('<br>','')) > 24: longcols.add(i)
+        if not longcols: return t
+        def fixrow(rm):
+            r = rm.group(1); i = -1
+            def fc(cm):
+                nonlocal i; i += 1
+                if cm.group(1)=='td' and i in longcols and 'class=' not in cm.group(2):
+                    return f'<td class="tl"{cm.group(2)}>'
+                return cm.group(0)
+            return '<tr>' + _re2.sub(r'<(t[hd])\b([^>]*)>', fc, r) + '</tr>'
+        return _re2.sub(r'<tr>(.*?)</tr>', fixrow, t, flags=_re2.S)
+    return _re2.sub(r'<table class="info[^"]*".*?</table>', fix, html, flags=_re2.S)
+
 def write(path, html):
     d = os.path.join(OUT, path.strip('/'))
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, 'index.html'), 'w') as f:
-        f.write(html)
+        f.write(_align_tables(html))
 
 def page(path, title, desc, body, ld=None):
     write(path, head(title, desc, path, ld) + f'<main class="narrow page">\n<h1>{title}</h1>\n{body}\n<p class="note">最終更新：{UPDATED}</p>\n</main>\n' + FOOT)
@@ -381,7 +405,7 @@ page('/writer/', '書いている人', 'デンタルケア図鑑を書いてい�
 # ---------------- おすすめ（固定ページ） ----------------
 import best_pages as BP
 for _p,_t,_d,_b in BP.PAGES:
-    page(_p,_t,_d,'<nav class="note" aria-label="パンくずリスト"><a href="/">デンタルケア図鑑</a> ＞ <a href="/best/">おすすめ</a></nav>\n'+_b)
+    page(_p,f'{_t}【{BP.MONTH}】',_d,'<nav class="note" aria-label="パンくずリスト"><a href="/">デンタルケア図鑑</a> ＞ <a href="/best/">おすすめ</a></nav>\n'+_b)
 page('/best/','歯周病専門医が選ぶ おすすめのケア用品','歯周病専門医が選ぶ、電動歯ブラシ・歯間ブラシとフロス・歯みがき粉のおすすめをまとめたページです。', '<div class="box" style="margin-bottom:24px"><p>毎日のケアに使う道具を、歯周病専門医が目的別に選びました。どれも、自分で使っているもの、患者さんにすすめているものです。</p></div>\n<div class="rels">'+''.join(f'<a class="rel" href="{_p}"><span>{_t}</span></a>' for _p,_t,_d,_b in BP.PAGES)+'</div>\n<p>商品の選び方の考え方は、<a href="/writer/">書いている人</a>のページで紹介しています。</p>')
 
 page('/contact/','お問い合わせ','デンタルケア図鑑へのお問い合わせ方法です。記事の内容の誤り、商品掲載のご相談などは、お問い合わせフォームからご連絡ください。', '''
@@ -481,6 +505,51 @@ CLUSTERS = [[74,102],[68,105],[57,104],[61,86,88],[58,94,106,95,107],[64,108,40]
  [59,60,63,75,66,62],[51,53,65,77],[67,78],[69,17,5],[103,102],[87,92,89],[90,91],[71,76,70],[79,80,81,82,83,84,93],[85,96],
  [16,95,34],[3,26,47,41,48],[1,2,38,6],[14,43,48,33],[9,50,45],[29,31,18,21,30,27,46,44,28],[10,36,37],[12,42,22],[4,7,8,23],
  [72,56],[11,19,35],[13,25,24,15],[20,21],[39,23],[44,27,18],[28,29],[90,91,86],[20,14],[101,27,7,23]]
+CSS += '.bestbn{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0 0 28px}.bestbn a{position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:120px;border-radius:12px;overflow:hidden;padding:18px 20px;text-decoration:none!important;color:#fff!important}.bestbn a .bg{position:absolute;inset:-12px;background-size:cover;background-position:center;filter:blur(3px);transform:scale(1.05)}.bestbn a::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,94,120,.82) 0%,rgba(14,94,120,.55) 60%,rgba(14,94,120,.25) 100%)}.bestbn a>span:not(.bg){position:relative;z-index:1}.bestbn .k{font-size:14px!important;font-weight:700;opacity:.9}.bestbn .t{font-size:18px!important;font-weight:700;line-height:1.5}.bestbn .m{font-size:15px!important}.bestbn a>span:not(.bg){text-shadow:0 1px 3px rgba(0,0,0,.35)}.bestbn a:hover::after{opacity:.9}\n'
+CSS += '.page p.bestln{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:#E3EEF0;border-radius:10px;padding:12px 16px;margin:0 0 26px}.page .bestln .mc{font-size:14px!important;font-weight:700;color:#0E5E78}.page .bestln a{font-size:17px!important;font-weight:700;color:#0E5E78;text-decoration:underline}.page .bestln .sub{font-size:14px!important;color:#34474E}.page p.btn-mc{font-size:13px!important;font-weight:700;color:#BF0000;text-align:center;margin:6px 0 0}\n'
+BEST_BN = {'歯ブラシ・電動歯ブラシ':[('/best/electric-toothbrush/','歯周病専門医が選んだ電動歯ブラシ','結論はソニッケアー。理由と選び方','/sonicare-vs-oralb/sonic-hero.webp'),('/best/toothbrush/','歯周病専門医が選んだ手みがき歯ブラシ','かたさは「ふつう」。歯科医院の定番4本','/toothbrush/brush-hero.webp')],
+ '歯間ブラシ・フロス':[('/best/interdental/','歯周病専門医が選んだ歯間ブラシ・フロス','フロスはフロアフロス。サイズの選び方も','/floss-or-interdental-brush/floss-hero.webp')],
+ '歯みがき粉・洗口液':[('/best/toothpaste/','歯周病専門医が選んだ歯みがき粉','ふだん使いはスーパースマイル。目的別に4本','/toothpaste-for-gums/paste-hero.webp')]}
+def _best_main(me):
+    bs = BEST_BN.get(me.CAT)
+    if not bs: return None
+    if len(bs) > 1:
+        t = me.TITLE + me.SLUG
+        return bs[0] if any(k in t for k in ('電動','ソニッケアー','オーラルB','electric','sonic')) else bs[1]
+    return bs[0]
+def best_textlink(me):
+    b = _best_main(me)
+    if not b: return ''
+    u,t,m,_ = b
+    return f'<p class="bestln"><span class="mc">＼どれを買うか迷ったら／</span><a href="{u}">{t} →</a><span class="sub">{m}</span></p>'
+def with_best(html, me):
+    ln = best_textlink(me)
+    if not ln: return html
+    # 上：「迷ったらこれ」カード（なければ結論の囲み）の直後
+    k = -1
+    i = html.find('<div class="pick">')
+    if i >= 0:
+        d = 0; j = i
+        for mt in _re.finditer(r'<(/?)div\b', html[i:]):
+            d += -1 if mt.group(1) else 1
+            if d == 0: k = i + mt.end() + 1; break
+    else:
+        i = html.find('<div class="box concl">')
+        if i >= 0: k = html.find('</ul></div>', i) + len('</ul></div>')
+    if k > 0: html = html[:k] + ln + html[k:]
+    # 途中：本文のまん中に近い h2 の直前
+    hs = [mt.start() for mt in _re.finditer('<h2', html)]
+    hs = [h for h in hs if h > k + 200 and 'refs-h' not in html[h:h+30]]
+    if len(hs) >= 3:
+        mid = len(html) // 2
+        h = min(hs[:-1], key=lambda x: abs(x - mid))
+        html = html[:h] + ln + html[h:]
+    return html
+def best_banner(me):
+    bs = BEST_BN.get(me.CAT)
+    if not bs: return ''
+    cards = ''.join(f'<a href="{u}"><span class="bg" style="background-image:url({img})"></span><span class="k">＼どれを買うか迷ったら／</span><span class="t">{t}</span><span class="m">{m} →</span></a>' for u,t,m,img in bs)
+    return f'<div class="bestbn">{cards}</div>\n'
 def _num(a): return int(''.join(ch for ch in a.__name__ if ch.isdigit()))
 def _bg(t): t=t.split('｜')[0]; return {t[i:i+2] for i in range(len(t)-1)}
 def related(cur):
@@ -499,7 +568,7 @@ def related(cur):
                   key=lambda a: -len(mb & _bg(a.TITLE)))
     items = (items + rest)[:6]
     cards = ''.join(f'<a class="rel" href="{a.SLUG}"><span>{a.TITLE.split("｜")[0]}</span></a>' for a in items)
-    return f'<h2>あわせて読みたい</h2>\n<div class="rels">{cards}</div>\n'
+    return best_banner(me) + f'<h2>あわせて読みたい</h2>\n<div class="rels">{cards}</div>\n'
 def with_related(html, cur):
     return html.replace('<h2 class="refs-h">', related(cur) + '<h2 class="refs-h">', 1)
 
@@ -530,6 +599,42 @@ def article_ld(a, hero):
     return {"@context":"https://schema.org","@graph":[art,bc]}
 def crumb(a):
     return f'<nav class="note" aria-label="パンくずリスト" style="margin-top:20px"><a href="/">デンタルケア図鑑</a> ＞ <a href="{cat_url(a.CAT)}">{a.CAT}</a></nav>'
+
+CSS += '.page .intro{display:flex;gap:12px;align-items:center;border-bottom:1px dashed #D9CFB8;padding:0 0 16px;margin:0 0 20px}.page .intro img{flex:0 0 44px;width:44px;height:44px;border-radius:50%}.page .intro p{margin:0;font-size:15px!important;line-height:1.75;color:#34474E}.page .intro b{color:#13262E}\n'
+ID_POOL = {
+ 'default': ['日本歯周病学会の歯周病専門医です。','歯ぐきの病気を専門に診ている、歯周病専門医です。','ふだんは歯科医院で、歯周病の治療をしている専門医です。','患者さんに合わせて、歯ブラシや道具を選んで提案している歯周病専門医です。','歯科医院で院長をしている、歯周病専門医です。','歯周病専門医として、患者さんのセルフケアの相談にのっています。','歯周病を専門にしている歯科医師です。','これまでに数千人に歯みがきを指導してきた、歯周病専門医です。','歯周病専門医として、これまで数千人の患者さんに歯みがきを教えてきました。'],
+ 'がん治療と口のケア': ['自分自身も、頭や首のがん治療を受けた歯周病専門医です。','歯周病専門医で、私自身も頭頸部のがんの治療を経験しました。','頭や首のがん治療を、患者として経験した歯周病専門医です。','歯科医師として口のケアを教える側でしたが、がん治療では自分が患者になりました。','頭や首の放射線治療を、自分で受けた歯周病専門医です。','放射線と抗がん剤の治療を、自分で受けた歯周病専門医です。','歯周病専門医です。頭頸部のがんの治療を受け、口のトラブルを自分の体で知りました。'],
+ 'ペットの歯のケア': ['歯周病専門医です。愛犬の名前は、歯周病を英語でいう「ペリオ」と同じです。','チワワのペリオ（歯周病の英語「ペリオ」と同じ名前）と暮らす、歯周病専門医です。','人の歯ぐきを専門に診ている歯科医師で、愛犬ペリオの飼い主です。'],
+}
+def _pick_id(me):
+    pool = ID_POOL.get(me.CAT, ID_POOL['default'])
+    n = _num(me) if hasattr(me,'__name__') else sum(ord(c) for c in me.SLUG)
+    return pool[n % len(pool)]
+def _exp_line(html):
+    for m in _re.finditer(r'<p class="who">[^<]*</p><p>(.*?)</p>', html):
+        t = _re.sub('<[^>]+>','',m.group(1))
+        if any(k in t for k in ('私','わたし','自分','使ったこと','使って','使い')):
+            sents = [x+'。' for x in t.split('。') if x.strip()]
+            out = ''
+            for x in sents:
+                if len(out)+len(x) > 70: break
+                out += x
+            return out or sents[0]
+    return ''
+EXP_OVERRIDE = {
+ '/toothbrush/': '私が使っているのは、Ciメディカルの700シリーズです。かたさは「ふつう」で毛足が長く、長い毛と短い毛がまざったタイプ。似たかたさなら、なんでもいいと思っています。',
+ '/interdental-brush/': '私自身は、歯間ブラシは基本「4S」を使っています。それ以外のところは、フロスを使うようにしています。',
+ '/toothpaste-for-gums/': '市販品なら、けっこうスッキリするNONIOが好きです。専門的なものならスーパースマイル。歯の表面の膜（ペリクル）からはがして、有効成分がしみこみやすくなるからです。',
+ '/cheap-electric-toothbrush/': '安い電動歯ブラシは、使う意味がないと思いました。電動ならなんでもいいわけではありません。電池のもちも悪く、振動も弱いです。',
+ '/replacement-brush-heads/': '互換品は、振動させると変にビビりました。微妙に寸法が合っていないのだと思います。使っていて気分も上がりません。純正品を使う意味には、気持ちの面もあると思います。',
+}
+def with_intro(html, me):
+    i = html.find('<div class="box concl">')
+    if i < 0: return html
+    exp = EXP_OVERRIDE.get(me.SLUG) or _exp_line(html)
+    box = f'<div class="intro"><img src="/avatar.webp" width="44" height="44" alt=""><p><b>{_pick_id(me)}</b>' + (f'<br>{exp}' if exp else '') + '</p></div>'
+    return html[:i] + box + html[i:]
+
 def with_pick(html):
     """結論ボックスの直後に「迷ったらこれ」カード（最初の商品）を入れる"""
     m = _re.search(r'<article class="card shop">(.*?)</article>', html, _re.S)
@@ -547,7 +652,7 @@ def with_pick(html):
     btn = f'<a class="btn-rk" href="{nm.group(1)}" {R}>楽天で見る</a>' + (f'<a class="btn-amz" href="{az.group(1)}" {R}>Amazonで見る</a>' if az else '')
     box = (f'<div class="pick">{pic}<div class="pick-body"><p class="pick-h">迷ったらこれ</p>'
            f'<p class="pick-n"><a href="{nm.group(1)}" {R}>{nm.group(2)}</a></p>'
-           f'<p class="pick-s">専門医がまずすすめるひとつです。</p><div class="shop-btns">{btn}</div></div></div>')
+           f'<p class="pick-s">専門医がまずすすめるひとつです。</p><p class="btn-mc">＼在庫と今の価格をチェック／</p><div class="shop-btns">{btn}</div></div></div>')
     k = j + len('</ul></div>')
     return html[:k] + box + html[k:]
 
@@ -557,7 +662,7 @@ if not hasattr(A1,'PFX'): A1.PFX='interdental'
 if not hasattr(A1,'ISO'): A1.ISO='2026-12-03'
 for M in [A1]+MORE:
     hero = hero_of(M)
-    write(M.SLUG, head(M.TITLE, M.DESC, M.SLUG, article_ld(M,hero), hero, 'article') + f'<main class="narrow page">\n{crumb(M)}\n<h1>{M.TITLE}</h1>\n{with_related(with_pick(M.body()), M.SLUG)}\n</main>\n' + FOOT)
+    write(M.SLUG, head(M.TITLE, M.DESC, M.SLUG, article_ld(M,hero), hero, 'article') + f'<main class="narrow page">\n{crumb(M)}\n<h1>{M.TITLE}</h1>\n{with_related(with_best(with_pick(with_intro(M.body(), M)), M), M.SLUG)}\n</main>\n' + FOOT)
     for f in os.listdir(os.path.join(os.path.dirname(__file__),'img')):
         if f.startswith(M.PFX+'-'): shutil.copy(os.path.join(os.path.dirname(__file__),'img',f), os.path.join(OUT,M.SLUG.strip('/'),f))
 

@@ -2,6 +2,7 @@
 from parts import concl, voice, tip, shop, plink, pr, steps
 
 UPDATED_BEST = '2026年12月20日'
+MONTH = '2026年12月'
 
 def _rank(no, name, why, url, who):
     return (f'<article class="card"><h3>{no}　{name}</h3><p>{why}</p>'

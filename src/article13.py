@@ -7,6 +7,7 @@ TITLE = '歯ブラシの選び方｜かたさは「ふつう」、毛は長め�
 DESC = '歯ブラシの選び方を歯周病専門医が解説。かたさは「ふつう」、毛足は長めがおすすめです。やわらかすぎても、かたすぎても、くぼみに毛先が届きません。その理由を図で説明します。'
 DATE = '2026年12月9日'
 ISO = '2026-12-09'
+MOD = '2026-12-20'
 
 def body():
     f = lambda n, alt, cap=None, hero=False: fig(SLUG, PFX, n, alt, cap, hero)
@@ -50,6 +51,10 @@ def body():
 
 {today(['いま使っている歯ブラシの「かたさ」を確認する','次に買うときは「ふつう」で毛足が長めのものを選ぶ','歯と歯が接するところは、フロスで仕上げる'])}
 {consult('みがいても血が出る、歯ぐきが下がってきた、しみる歯がある。こんなときは、みがき方や歯ブラシが合っていないことがあります。歯科医院で、自分に合う1本を選んでもらいましょう。')}
+
+<h2>この記事で紹介した商品</h2>
+{shop([('Ci 700 歯ブラシ（ふつう）', '歯周病専門医がふだん使っている、歯科医院向けの歯ブラシです。かたさは「ふつう」。', 'https://item.rakuten.co.jp/kzstore/4571195651699-10/')])}
+<p>ほかの定番もくらべたいときは、<a href="/best/toothbrush/">手みがき歯ブラシのおすすめ</a>をどうぞ。</p>
 
 {refs(['American Dental Association. Toothbrushes. Oral Health Topics. https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes'])}
 '''

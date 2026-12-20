@@ -198,6 +198,8 @@ PIMG = {
  'https://item.rakuten.co.jp/dentalfirst/systema-44-10/': '@0_mall/dentalfirst/cabinet/13277123/13320239/13391940/systema-44-10.jpg',
  'https://item.rakuten.co.jp/dentalfirst/ruscello-b20-5/': '@0_mall/dentalfirst/cabinet/13277123/13320239/13320508/ruscello-b20-5.jpg',
  'https://item.rakuten.co.jp/oralcare-dod/13032011/': '@0_mall/oralcare-dod/cabinet/t/01/13032011_thum01.jpg',
+ 'https://item.rakuten.co.jp/rakuten24/74355/': '@0_mall/rakuten24/cabinet/355/74355.jpg',
+ 'https://item.rakuten.co.jp/kzstore/4571195651699-10/': '@0_mall/kzstore/cabinet/amayahoo/10812595/4571195651699-10.jpg',
  'https://item.rakuten.co.jp/icockaden/mxn63ja/': '@0_mall/icockaden/cabinet/202410/mxn63ja.jpg',
  'https://item.rakuten.co.jp/sundrug/4987206622778/': '@0_mall/sundrug/cabinet/202501_7/4987206622778.jpg',
  'https://item.rakuten.co.jp/iiha/20001099/': '@0_mall/iiha/cabinet/interdentalbrush/tepe/specialcare5-min.jpg',
@@ -264,7 +266,7 @@ def shop(items):
         pic = (f'<a class="shop-pic" href="{rk(u)}" target="_blank" rel="sponsored nofollow noopener">'
                f'<img src="{im}" width="300" height="300" alt="{n}の商品写真" loading="lazy"></a>') if im else ''
         cards += (f'<article class="card shop">{pic}<div class="shop-body"><h3><a href="{rk(u)}" target="_blank" rel="sponsored nofollow noopener">{n}</a></h3><p>{d}</p>'
-                  f'<div class="shop-btns"><a class="btn-rk" href="{rk(u)}" target="_blank" rel="sponsored nofollow noopener">楽天で見る</a>'
+                  f'<p class="btn-mc">＼在庫と今の価格をチェック／</p><div class="shop-btns"><a class="btn-rk" href="{rk(u)}" target="_blank" rel="sponsored nofollow noopener">楽天で見る</a>'
                   f'<a class="btn-amz" href="{amzu(n, u)}" target="_blank" rel="sponsored nofollow noopener">Amazonで見る</a></div></div></article>')
     return f'<div class="cards shops">{cards}</div>'
 
