@@ -10,9 +10,9 @@ import article32 as A32, article33 as A33, article34 as A34, article35 as A35, a
 import article37 as A37, article38 as A38, article39 as A39, article40 as A40
 import article41 as A41, article42 as A42, article43 as A43, article44 as A44, article45 as A45
 import article46 as A46, article47 as A47, article48 as A48, article49 as A49, article50 as A50
-import article51 as A51, article52 as A52, article53 as A53, article54 as A54, article55 as A55, article56 as A56, article57 as A57, article58 as A58, article59 as A59, article60 as A60, article61 as A61, article62 as A62, article63 as A63, article64 as A64, article65 as A65, article66 as A66, article67 as A67, article68 as A68, article69 as A69, article70 as A70, article71 as A71, article72 as A72, article73 as A73, article74 as A74, article75 as A75, article76 as A76, article77 as A77, article78 as A78, article79 as A79, article80 as A80, article81 as A81, article82 as A82, article83 as A83, article84 as A84, article85 as A85, article86 as A86, article87 as A87, article88 as A88, article89 as A89, article90 as A90, article91 as A91, article92 as A92, article93 as A93, article94 as A94, article95 as A95, article96 as A96, article97 as A97, article98 as A98, article99 as A99, article100 as A100, article102 as A102, article103 as A103, article104 as A104, article105 as A105, article106 as A106, article107 as A107, article108 as A108, article109 as A109, article110 as A110, article111 as A111
+import article51 as A51, article52 as A52, article53 as A53, article54 as A54, article55 as A55, article56 as A56, article57 as A57, article58 as A58, article59 as A59, article60 as A60, article61 as A61, article62 as A62, article63 as A63, article64 as A64, article65 as A65, article66 as A66, article67 as A67, article68 as A68, article69 as A69, article70 as A70, article71 as A71, article72 as A72, article73 as A73, article74 as A74, article75 as A75, article76 as A76, article77 as A77, article78 as A78, article79 as A79, article80 as A80, article81 as A81, article82 as A82, article83 as A83, article84 as A84, article85 as A85, article86 as A86, article87 as A87, article88 as A88, article89 as A89, article90 as A90, article91 as A91, article92 as A92, article93 as A93, article94 as A94, article95 as A95, article96 as A96, article97 as A97, article98 as A98, article99 as A99, article100 as A100, article101 as A101, article102 as A102, article103 as A103, article104 as A104, article105 as A105, article106 as A106, article107 as A107, article108 as A108, article109 as A109, article110 as A110, article111 as A111
 A1.CAT = '歯間ブラシ・フロス'
-MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A26, A27, A28, A29, A30, A31, A32, A33, A34, A35, A36, A37, A38, A39, A40, A41, A42, A43, A44, A45, A46, A47, A48, A49, A50, A51, A52, A53, A54, A55, A56, A57, A58, A59, A60, A61, A62, A63, A64, A65, A66, A67, A68, A69, A70, A71, A72, A73, A74, A75, A76, A77, A78, A79, A80, A81, A82, A83, A84, A85, A86, A87, A88, A89, A90, A91, A92, A93, A94, A95, A96, A97, A98, A99, A100, A102, A103, A104, A105, A106, A107, A108, A109, A110, A111]
+MORE = [A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, A25, A26, A27, A28, A29, A30, A31, A32, A33, A34, A35, A36, A37, A38, A39, A40, A41, A42, A43, A44, A45, A46, A47, A48, A49, A50, A51, A52, A53, A54, A55, A56, A57, A58, A59, A60, A61, A62, A63, A64, A65, A66, A67, A68, A69, A70, A71, A72, A73, A74, A75, A76, A77, A78, A79, A80, A81, A82, A83, A84, A85, A86, A87, A88, A89, A90, A91, A92, A93, A94, A95, A96, A97, A98, A99, A100, A101, A102, A103, A104, A105, A106, A107, A108, A109, A110, A111]
 # アイキャッチ画像がそろっていない記事はまだ公開しない
 MORE = [M for M in MORE if os.path.exists(os.path.join(os.path.dirname(__file__),'img',M.PFX+'-hero.webp')) and not getattr(M,'WAIT',False)]
 PUB = {A1.SLUG} | {M.SLUG for M in MORE}
@@ -268,6 +268,7 @@ articles = [
     ('犬と猫の歯のケア まとめ', A98.SLUG),
     ('歯周病専門医がすすめるセルフケア用品', A99.SLUG),
     ('歯周病を防ぐ毎日のセルフケア 完全ガイド', A100.SLUG),
+    ('歯の根元のむし歯を防ぐには', A101.SLUG),
     ('シスプラチン・カルボプラチンで手足がしびれる？', A102.SLUG),
     ('シスプラチンで耳鳴りがする・聞こえにくい', A103.SLUG),
     ('アービタックスで皮膚が乾燥する・ぶつぶつが出る', A104.SLUG),
@@ -457,7 +458,7 @@ ALL_ART = [A1] + MORE
 CLUSTERS = [[74,102],[68,105],[57,104],[61,86,88],[58,94,106,95,107],[64,108,40],[54,109],[55,110,56,73],[52,111,32,53],
  [59,60,63,75,66,62],[51,53,65,77],[67,78],[69,17,5],[103,102],[87,92,89],[90,91],[71,76,70],[79,80,81,82,83,84,93],[85,96],
  [16,95,34],[3,26,47,41,48],[1,2,38,6],[14,43,48,33],[9,50,45],[29,31,18,21,30,27,46,44,28],[10,36,37],[12,42,22],[4,7,8,23],
- [72,56],[11,19,35],[13,25,24,15],[20,21],[39,23],[44,27,18],[28,29],[90,91,86],[20,14]]
+ [72,56],[11,19,35],[13,25,24,15],[20,21],[39,23],[44,27,18],[28,29],[90,91,86],[20,14],[101,27,7,23]]
 def _num(a): return int(''.join(ch for ch in a.__name__ if ch.isdigit()))
 def _bg(t): t=t.split('｜')[0]; return {t[i:i+2] for i in range(len(t)-1)}
 def related(cur):
