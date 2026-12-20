@@ -132,14 +132,14 @@ def head(title, desc, path, extra_ld=None, og=None, ogtype='website'):
 <header class="site"><div class="wrap">
 <a class="logo" href="/"><b>{SITE}</b><small>by 歯周病専門医</small></a>
 <nav class="main" aria-label="メインメニュー">
-<a href="/#topics">テーマ</a><a href="/#articles">記事</a><a href="/#writer">書いている人</a><a href="/about/">運営者情報</a>
+<a href="/best/">おすすめ</a><a href="/#topics">テーマ</a><a href="/#articles">記事</a><a href="/#writer">書いている人</a><a href="/about/">運営者情報</a>
 </nav>
 </div></header>
 '''
 
 FOOT = f'''<footer class="site"><div class="wrap">
 <nav aria-label="フッターメニュー">
-<a href="/about/">運営者情報</a><a href="/ad-policy/">広告について</a><a href="/privacy/">プライバシーポリシー</a><a href="/disclaimer/">免責事項</a>
+<a href="/best/">おすすめ</a><a href="/about/">運営者情報</a><a href="/ad-policy/">広告について</a><a href="/privacy/">プライバシーポリシー</a><a href="/disclaimer/">免責事項</a>
 </nav>
 <p>当サイトの記事には、商品を紹介する広告（アフィリエイト）が含まれることがあります。</p>
 <p>© 2026 {SITE}（運営：株式会社Sand Bank）</p>
@@ -378,6 +378,12 @@ page('/writer/', '書いている人', 'デンタルケア図鑑を書いてい�
 ''', WRITER_LD)
 
 # ---------------- 運営者情報 ----------------
+# ---------------- おすすめ（固定ページ） ----------------
+import best_pages as BP
+for _p,_t,_d,_b in BP.PAGES:
+    page(_p,_t,_d,'<nav class="note" aria-label="パンくずリスト"><a href="/">デンタルケア図鑑</a> ＞ <a href="/best/">おすすめ</a></nav>\n'+_b)
+page('/best/','歯周病専門医が選ぶ おすすめのケア用品','歯周病専門医が選ぶ、電動歯ブラシ・歯間ブラシとフロス・歯みがき粉のおすすめをまとめたページです。', '<div class="box" style="margin-bottom:24px"><p>毎日のケアに使う道具を、歯周病専門医が目的別に選びました。どれも、自分で使っているもの、患者さんにすすめているものです。</p></div>\n<div class="rels">'+''.join(f'<a class="rel" href="{_p}"><span>{_t}</span></a>' for _p,_t,_d,_b in BP.PAGES)+'</div>\n<p>商品の選び方の考え方は、<a href="/writer/">書いている人</a>のページで紹介しています。</p>')
+
 page('/about/', '運営者情報', 'デンタルケア図鑑の運営者情報です。運営は株式会社Sand Bankです。', f'''
 <div class="box" style="margin-bottom:24px"><p>「デンタルケア図鑑」は、株式会社Sand Bankが運営しています。記事は、歯周病専門医が書いています。</p></div>
 <table class="info"><tbody>
@@ -558,7 +564,7 @@ with open(os.path.join(OUT,'robots.txt'),'w') as f:
     f.write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')
 LM = {M.SLUG:getattr(M,'MOD',M.ISO) for M in [A1]+MORE}
 latest = max(LM.values())
-paths = ['/'] + [M.SLUG for M in [A1]+MORE] + [cat_url(c) for c in CATS] + ['/writer/','/about/','/ad-policy/','/privacy/','/disclaimer/']
+paths = ['/'] + [M.SLUG for M in [A1]+MORE] + [cat_url(c) for c in CATS] + ['/best/']+[_p for _p,_t,_d,_b in BP.PAGES]+['/writer/','/about/','/ad-policy/','/privacy/','/disclaimer/']
 with open(os.path.join(OUT,'sitemap.xml'),'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             ''.join(f'<url><loc>{URL}{p}</loc><lastmod>{LM.get(p,latest)}</lastmod></url>\n' for p in paths) + '</urlset>\n')
