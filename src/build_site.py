@@ -384,11 +384,10 @@ for _p,_t,_d,_b in BP.PAGES:
     page(_p,_t,_d,'<nav class="note" aria-label="パンくずリスト"><a href="/">デンタルケア図鑑</a> ＞ <a href="/best/">おすすめ</a></nav>\n'+_b)
 page('/best/','歯周病専門医が選ぶ おすすめのケア用品','歯周病専門医が選ぶ、電動歯ブラシ・歯間ブラシとフロス・歯みがき粉のおすすめをまとめたページです。', '<div class="box" style="margin-bottom:24px"><p>毎日のケアに使う道具を、歯周病専門医が目的別に選びました。どれも、自分で使っているもの、患者さんにすすめているものです。</p></div>\n<div class="rels">'+''.join(f'<a class="rel" href="{_p}"><span>{_t}</span></a>' for _p,_t,_d,_b in BP.PAGES)+'</div>\n<p>商品の選び方の考え方は、<a href="/writer/">書いている人</a>のページで紹介しています。</p>')
 
-page('/contact/','お問い合わせ','デンタルケア図鑑へのお問い合わせ方法です。記事の内容の誤り、商品掲載のご相談などはメールでご連絡ください。', '''
-<div class="box" style="margin-bottom:24px"><p>デンタルケア図鑑へのお問い合わせは、メールで受け付けています。</p></div>
-<h2>連絡先</h2>
+page('/contact/','お問い合わせ','デンタルケア図鑑へのお問い合わせ方法です。記事の内容の誤り、商品掲載のご相談などは、お問い合わせフォームからご連絡ください。', '''
+<div class="box" style="margin-bottom:24px"><p>デンタルケア図鑑へのお問い合わせは、<b>お問い合わせフォーム</b>で受け付けています。</p><p style="text-align:center;margin:16px 0 4px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSc6eh-m5t8rSlKHuYohBIV-lpvsyEGumwOYktXSlkD3LMcd_Q/viewform" target="_blank" rel="noopener" style="display:inline-block;background:#0E5E78;color:#fff!important;font-weight:700;font-size:18px!important;padding:14px 28px;border-radius:999px;text-decoration:none">お問い合わせフォームを開く</a></p><p class="note" style="text-align:center;margin:6px 0 0">Googleフォームが別の画面で開きます</p></div>
+<h2>運営者</h2>
 <table class="info"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><tbody>
-<tr><th scope="row">メール</th><td><a href="mailto:info@sandbank.co.jp">info@sandbank.co.jp</a></td></tr>
 <tr><th scope="row">運営会社</th><td>株式会社Sand Bank</td></tr>
 </tbody></table>
 <h2>どんなお問い合わせを受け付けていますか？</h2>
@@ -411,7 +410,7 @@ page('/about/', '運営者情報', 'デンタルケア図鑑の運営者情報�
 <tr><th scope="row">所在地</th><td>〒206-0013<br>東京都多摩市<span style="white-space:nowrap">桜ヶ丘1-60-33</span></td></tr>
 <tr><th scope="row">事業内容</th><td>Webメディアの運営</td></tr>
 <tr><th scope="row">記事の執筆</th><td>歯周病専門医</td></tr>
-<tr><th scope="row">お問い合わせ</th><td><a href="mailto:info@sandbank.co.jp">info@sandbank.co.jp</a></td></tr>
+<tr><th scope="row">お問い合わせ</th><td><a href="/contact/">お問い合わせフォーム</a></td></tr>
 </tbody></table>
 <h2>お問い合わせについて</h2>
 <p>記事の内容へのご意見や、誤りのご指摘は、上のメールアドレスにお送りください。</p>
@@ -460,7 +459,7 @@ page('/privacy/', 'プライバシーポリシー', 'デンタルケア図鑑（
 <h2>7. このページの変更</h2>
 <p>内容は、必要に応じて変更することがあります。変更後の内容は、このページに載せた時点から有効になります。</p>
 <h2>8. お問い合わせ先</h2>
-<p>株式会社Sand Bank<br>メール：<a href="mailto:info@sandbank.co.jp">info@sandbank.co.jp</a></p>
+<p>株式会社Sand Bank<br>お問い合わせ：<a href="/contact/">お問い合わせフォーム</a></p>
 ''')
 
 # ---------------- 免責事項 ----------------
