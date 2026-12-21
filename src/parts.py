@@ -204,6 +204,7 @@ PIMG = {
  'https://item.rakuten.co.jp/dentalfirst/ruscellofloss-200-01/': '@0_mall/dentalfirst/cabinet/13277123/13318316/13318612/ruscellofloss-200-01.jpg',
  'https://item.rakuten.co.jp/auc-garlic/inurinn500m/': '@0_mall/auc-garlic/cabinet/inurin/r-inurin_500m.jpg',
  'https://item.rakuten.co.jp/taiyo-labo-shop/271856_1_0/': '@0_mall/taiyo-labo-shop/cabinet/otameshi/imgrc0100780167.jpg',
+ 'https://item.rakuten.co.jp/2023liac/amora-2639-1320/': '@0_mall/2023liac/cabinet/13060057/amora-01.jpg',
  'https://item.rakuten.co.jp/icockaden/mxn63ja/': '@0_mall/icockaden/cabinet/202410/mxn63ja.jpg',
  'https://item.rakuten.co.jp/sundrug/4987206622778/': '@0_mall/sundrug/cabinet/202501_7/4987206622778.jpg',
  'https://item.rakuten.co.jp/iiha/20001099/': '@0_mall/iiha/cabinet/interdentalbrush/tepe/specialcare5-min.jpg',
