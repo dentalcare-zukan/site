@@ -7,6 +7,7 @@ TITLE = '歯周病専門医がすすめるセルフケア用品｜まずそろ�
 DESC = '歯ブラシ、電動歯ブラシ、歯間ブラシ、フロス、ワンタフトブラシ、舌ブラシ。歯周病専門医が、毎日のセルフケアでまずそろえたい6つの道具と、選び方のポイントをまとめました。'
 DATE = '2026年12月18日'
 ISO = '2026-12-18'
+MOD = '2026-12-21'
 
 def C(h,p,u): return f'<article class="card"><h3><a href="{u}">{h}</a></h3><p>{p}</p></article>'
 
@@ -63,8 +64,21 @@ def body():
 </div>
 {tip('道具をそろえても、歯石は自分では取れません。3〜4か月に1回は歯科医院で、歯石の除去とチェックを受けましょう。','定期検診も')}
 
+<h2>専門医が毎日使っている道具は？</h2>
+{voice('歯ブラシ、舌ブラシ、フロスはマストです。歯みがき粉は、スーパースマイルがマスト。')}
+<p>これまでの話をまとめると、専門医の毎日の道具は次のとおりです。</p>
+<table class="info"><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<thead><tr><th>道具</th><th>使い方</th></tr></thead><tbody>
+<tr><th scope="row">歯ブラシ</th><td>Ciメディカルの700シリーズ（ふつう）。職場は手みがき、家は電動で交互に</td></tr>
+<tr><th scope="row">舌ブラシ</th><td>毎日使う</td></tr>
+<tr><th scope="row">フロス</th><td>毎日、夜と朝。昼も気になって使う</td></tr>
+<tr><th scope="row">歯間ブラシ</th><td>基本は4S</td></tr>
+<tr><th scope="row">歯みがき粉</th><td>スーパースマイル</td></tr>
+<tr><th scope="row">キシリトールガム</th><td>毎日かむ</td></tr>
+</tbody></table>
+<p>みがく回数は、朝・昼・晩の3回です。歯ブラシは1か月に1回、交換しています。</p>
 <h2>この記事で紹介した商品</h2>
-{shop([('ソニッケアー','音波式の電動歯ブラシ。当てるだけでむらなくみがけます。','https://item.rakuten.co.jp/philips-japan/hx4031-24/'),('TePe 歯間ブラシ','サイズが豊富で、自分のすき間に合わせて選べます。','https://item.rakuten.co.jp/iiha/24000182/'),('フロアフロス','ふくらむタイプのフロス。せまいすき間に。','https://item.rakuten.co.jp/d-fit/pppp25/'),('ワンタフトブラシ','奥歯の裏や、歯並びの悪いところに。','https://item.rakuten.co.jp/iiha/20000030/'),('舌ブラシ W-1','舌の汚れをやさしく落とします。','https://item.rakuten.co.jp/sg-line/shikien-sita-w1-premium-3/')])}
+{shop([('Ci 700 歯ブラシ（ふつう）', '歯周病専門医がふだん使っている歯ブラシです。', 'https://item.rakuten.co.jp/kzstore/4571195651699-10/'), ('ソニッケアー','音波式の電動歯ブラシ。当てるだけでむらなくみがけます。','https://item.rakuten.co.jp/philips-japan/hx4031-24/'),('TePe 歯間ブラシ','サイズが豊富で、自分のすき間に合わせて選べます。','https://item.rakuten.co.jp/iiha/24000182/'),('フロアフロス','ふくらむタイプのフロス。せまいすき間に。','https://item.rakuten.co.jp/d-fit/pppp25/'),('ワンタフトブラシ','奥歯の裏や、歯並びの悪いところに。','https://item.rakuten.co.jp/iiha/20000030/'),('舌ブラシ W-1','舌の汚れをやさしく落とします。','https://item.rakuten.co.jp/sg-line/shikien-sita-w1-premium-3/')])}
 
 {today(['今夜から、歯ブラシのあとに歯間ブラシかフロスを1回使う','歯ブラシの毛が開いていたら、新しいものに替える','次の歯科検診で、自分に合う歯間ブラシのサイズを聞く'])}
 {consult('歯ぐきから血が出る、歯がぐらぐらする、口臭が続く。こんなときは歯周病が進んでいるかもしれません。歯科医院に相談してください。')}

@@ -6,7 +6,7 @@ CAT = '歯ブラシ・電動歯ブラシ'
 TITLE = '歯周病を防ぐ毎日のセルフケア 完全ガイド｜朝・夜・3か月ごとにすること'
 DESC = '歯周病は、毎日のセルフケアと定期的な歯科検診で防げる病気です。朝・夜にすること、3か月ごとにすること、年に1回見直すことを、歯周病専門医が1ページにまとめました。'
 DATE = '2026年12月18日'
-MOD = '2026-12-19'
+MOD = '2026-12-21'
 ISO = '2026-12-18'
 
 def C(h,p,u): return f'<article class="card"><h3><a href="{u}">{h}</a></h3><p>{p}</p></article>'
@@ -68,8 +68,21 @@ def body():
 </tbody></table>
 <p>迷ったら、まずは歯間ブラシと歯ブラシの選び方から始めるのがおすすめです。</p>
 
+<h2>専門医が毎日使っている道具は？</h2>
+{voice('歯ブラシ、舌ブラシ、フロスはマストです。歯みがき粉は、スーパースマイルがマスト。')}
+<p>これまでの話をまとめると、専門医の毎日の道具は次のとおりです。</p>
+<table class="info"><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<thead><tr><th>道具</th><th>使い方</th></tr></thead><tbody>
+<tr><th scope="row">歯ブラシ</th><td>Ciメディカルの700シリーズ（ふつう）。職場は手みがき、家は電動で交互に</td></tr>
+<tr><th scope="row">舌ブラシ</th><td>毎日使う</td></tr>
+<tr><th scope="row">フロス</th><td>毎日、夜と朝。昼も気になって使う</td></tr>
+<tr><th scope="row">歯間ブラシ</th><td>基本は4S</td></tr>
+<tr><th scope="row">歯みがき粉</th><td>スーパースマイル</td></tr>
+<tr><th scope="row">キシリトールガム</th><td>毎日かむ</td></tr>
+</tbody></table>
+<p>みがく回数は、朝・昼・晩の3回です。歯ブラシは1か月に1回、交換しています。</p>
 <h2>この記事で紹介した商品</h2>
-{shop([('ソニッケアー','音波式の電動歯ブラシ。毎朝のケアを短い時間でむらなく。','https://item.rakuten.co.jp/philips-japan/hx4031-24/'),('TePe 歯間ブラシ','寝る前の、歯と歯のあいだのケアに。','https://item.rakuten.co.jp/iiha/24000182/'),('チェックアップ','フッ素入りの歯みがき粉。','https://item.rakuten.co.jp/iiha/22000361/')])}
+{shop([('Ci 700 歯ブラシ（ふつう）', '歯周病専門医がふだん使っている歯ブラシです。', 'https://item.rakuten.co.jp/kzstore/4571195651699-10/'), ('W-1 PREMIUM 舌ブラシ', '日本製の舌ブラシです。細い繊維が舌の汚れをやさしくからめ取ります。', 'https://item.rakuten.co.jp/sg-line/shikien-sita-w1-premium-3/'), ('ソニッケアー','音波式の電動歯ブラシ。毎朝のケアを短い時間でむらなく。','https://item.rakuten.co.jp/philips-japan/hx4031-24/'),('TePe 歯間ブラシ','寝る前の、歯と歯のあいだのケアに。','https://item.rakuten.co.jp/iiha/24000182/'),('チェックアップ','フッ素入りの歯みがき粉。','https://item.rakuten.co.jp/iiha/22000361/')])}
 
 {today(['今夜、歯ブラシの前に歯間ブラシかフロスを使う','歯ブラシの交換日をカレンダーに書く','3か月以上検診に行っていなければ、歯科医院を予約する'])}
 {consult('歯ぐきの出血や腫れ、口臭、歯のぐらつきが気になるときは、歯周病専門医のいる歯科医院に相談してください。')}
