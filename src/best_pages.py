@@ -110,7 +110,7 @@ PASTE = ('/best/toothpaste/', '歯周病専門医が選ぶ歯みがき粉のお�
 <p>選び方は<a href="/sensitive-teeth-toothpaste/">知覚過敏の歯磨き粉、最強はどれ？</a>でくわしく紹介しています。</p>
 
 <h2>紹介した商品</h2>
-{shop([('スーパースマイル','研磨剤にたよらず着色を落とす歯みがき粉。フッ素900〜999ppm（販売店の表示）。','https://item.rakuten.co.jp/d-fit/1680/'),('チェックアップ スタンダード','フッ素1,450ppmの歯科医院向け歯みがき粉。','https://item.rakuten.co.jp/iiha/22000361/'),('チェックアップ ルートケア アルファ','フッ素1,450ppm、研磨剤なし。','https://item.rakuten.co.jp/kelly-s/10002814/'),('シュミテクト 歯周病ケア','知覚過敏と歯ぐきのケアを一緒に。','https://item.rakuten.co.jp/rakuten24/593486/')])}
+{shop([('スーパースマイル','研磨剤にたよらず着色を落とす歯みがき粉。フッ素900〜999ppm（販売店の表示）。','https://item.rakuten.co.jp/d-fit/1680/'),('チェックアップ スタンダード','フッ素1,450ppmの歯科医院向け歯みがき粉。','https://item.rakuten.co.jp/iiha/22000361/'),('チェックアップ ルートケア アルファ','フッ素1,450ppm、研磨剤なし。','https://item.rakuten.co.jp/mctachu/4903301365815/'),('シュミテクト 歯周病ケア','知覚過敏と歯ぐきのケアを一緒に。','https://item.rakuten.co.jp/rakuten24/593486/')])}
 <p>道具もそろえるなら、<a href="/best/electric-toothbrush/">電動歯ブラシのおすすめ</a>と<a href="/best/interdental/">歯間ブラシ・フロスのおすすめ</a>もどうぞ。</p>
 ''')
 

@@ -7,6 +7,7 @@ TITLE = '首の手術やがん治療で入院するとき、あってよかっ�
 DESC = '頭や首のがんの手術や治療で入院するときの持ち物を、入院を経験した歯周病専門医がまとめました。首の手術ならではの注意点や、口のケア用品、病室で役立った物を紹介します。'
 DATE = '2026年12月16日'
 ISO = '2026-12-16'
+MOD = '2026-12-23'
 
 def body():
     f = lambda n, alt, cap=None, hero=False: fig(SLUG, PFX, n, alt, cap, hero)
@@ -48,7 +49,7 @@ def body():
 <p>病室のテレビは有料のことが多く、見られる番組も限られます。タブレットなら、動画、電子書籍、ゲームまで1台で楽しめます。</p>
 <div class="cards">
 <article class="card"><h3>iPad mini（約8インチ）</h3><p>片手で持てる大きさです。寝たままでも持ちやすく、ベッドのテーブルにも置きやすいです。</p></article>
-<article class="card"><h3>Androidなら Galaxy Tab A11</h3><p>同じくらいの大きさの、手ごろなAndroidタブレットです。Androidのスマホを使っている人に。</p></article>
+<article class="card"><h3>Androidなら Galaxy Tab A11+</h3><p>画面が11インチと大きめの、手ごろなAndroidタブレットです。Androidのスマホを使っている人に。</p></article>
 </div>
 <p>大きなタブレットは、寝たままだと重くて腕が疲れます。入院中は、<b>軽くて小さいこと</b>がいちばん大切です。</p>
 {voice('入院中は、テレビを見るよりもiPad miniがすごく役に立ちました。大きさといい、取り回しのよさといい、とにかく使いやすい。入院中の暇をつぶすのに、本当に便利でした。入院する人には、これを強くおすすめしたいです。')}
@@ -69,7 +70,7 @@ def body():
 {voice('手術の前、薬剤師さんから「手術の日まで、サプリは一切とらないで」と言われました。体のためと思って飲んでいる物でも、手術には影響することがあります。')}
 
 <h2>この記事で紹介した商品</h2>
-{shop([('Apple iPad mini（A17 Pro）Wi-Fi 128GB', '8.3インチの小さなiPadです。寝たままでも持ちやすく、入院中の動画や読書に。', 'https://item.rakuten.co.jp/icockaden/mxn63ja/'),('Samsung Galaxy Tab A11（8.7インチ）', 'iPad miniと同じくらいの大きさのAndroidタブレットです。手ごろな価格です。', 'https://item.rakuten.co.jp/premoa/4986773255587/'),('エジソンママ ペットボトルストロー', 'ペットボトルにつけるストローキャップです。寝たままや、首を動かしにくいときに。', 'https://item.rakuten.co.jp/faburikkuandokyuto/4544742903497/'),('エレコム USBつき延長コード 2m', 'USB-Cと USB-Aのポートつきです。ベッドの近くでスマホやタブレットを充電できます。', 'https://item.rakuten.co.jp/elecom/4549550360548/'),('綿100% 前開きパジャマ（メンズ）', 'ボタンで前が開く綿のパジャマです。首の手術のあとも着替えやすいです。', 'https://item.rakuten.co.jp/nishiki/66068/'),('大塚製薬 OS-1（オーエスワン）500ml×24本', '経口補水液です。手術の前に飲むよう指示されることがあります。', 'https://item.rakuten.co.jp/sundrug/4987035576402/')])}
+{shop([('Apple iPad mini（A17 Pro）Wi-Fi 128GB', '8.3インチの小さなiPadです。寝たままでも持ちやすく、入院中の動画や読書に。', 'https://item.rakuten.co.jp/sokutei/4549995526486/'),('Samsung Galaxy Tab A11+（11インチ）', '画面が大きめのAndroidタブレットです。動画や読書が見やすいです。', 'https://item.rakuten.co.jp/r-kojima/4986773256201/'),('エジソンママ ペットボトルストロー', 'ペットボトルにつけるストローキャップです。寝たままや、首を動かしにくいときに。', 'https://item.rakuten.co.jp/faburikkuandokyuto/4544742903497/'),('エレコム USBつき延長コード 2m', 'USB-Cと USB-Aのポートつきです。ベッドの近くでスマホやタブレットを充電できます。', 'https://item.rakuten.co.jp/elecom/4549550360548/'),('綿100% 前開きパジャマ（メンズ）', 'ボタンで前が開く綿のパジャマです。首の手術のあとも着替えやすいです。', 'https://item.rakuten.co.jp/nishiki/66068/'),('大塚製薬 OS-1（オーエスワン）500ml×24本', '経口補水液です。手術の前に飲むよう指示されることがあります。', 'https://item.rakuten.co.jp/sundrug/4987035576402/')])}
 
 {today(['病院からもらった持ち物リストを確認する','前開きの服とストローを用意する','口のケア用品を、小さなポーチにまとめる'])}
 {consult('サプリや持病の薬、飲み物について迷ったら、自己判断せず、入院する病院の医師や薬剤師に確認してください。')}

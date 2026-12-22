@@ -7,6 +7,7 @@ TITLE = 'シスプラチンで耳鳴りがする・聞こえにくい｜耳栓�
 DESC = 'シスプラチンは、耳鳴りや高い音の聞こえにくさが出やすい抗がん剤です。治療中に耳鳴りと聞こえ方の異常が出た歯周病専門医が、耳栓やノイズキャンセリングイヤホンで耳を守った工夫と、知っておきたいことをまとめました。'
 DATE = '2026年12月19日'
 ISO = '2026-12-19'
+MOD = '2026-12-23'
 
 def body():
     f = lambda n, alt, cap=None, hero=False: fig(SLUG, PFX, n, alt, cap, hero)
@@ -43,7 +44,7 @@ def body():
 
 <h2>どんな道具を選べばいいですか？</h2>
 <p><b>ノイズキャンセリング</b>は、マイクで拾ったまわりの音を、逆の音で打ち消すしくみです。音楽を流さなくても、静かな環境をつくれます。</p>
-<p>{plink('AirPods Pro 3','https://item.rakuten.co.jp/rakutenmobile-store/apple-rm2509012/')}は、iPhoneを使っている人なら設定がかんたんです。{plink('ソニー WF-1000XM5','https://item.rakuten.co.jp/sokutei/4548736143470/')}は、騒音を消す力に定評があります。</p>
+<p>{plink('AirPods Pro 3','https://item.rakuten.co.jp/rakutenmobile-store/apple-rm2509012/')}は、iPhoneを使っている人なら設定がかんたんです。{plink('ソニー WF-1000XM5','https://item.rakuten.co.jp/try3/4548736143470/')}は、騒音を消す力に定評があります。</p>
 <p>病室で眠るときは、{plink('睡眠用の耳栓','https://item.rakuten.co.jp/lorelife/h2504c-235/')}が手軽です。イヤホンより軽く、横向きに寝ても痛くなりにくいです。</p>
 {tip('イヤホンで音楽を聞くときは、音量を小さめにしてください。耳を守るために使うなら、音楽を流さずにノイズキャンセリングだけを使う方法もあります。','音量は小さめに')}
 
@@ -55,7 +56,7 @@ def body():
 <p>手足のしびれについては、<a href="/cisplatin-numbness-cooling/">シスプラチン・カルボプラチンで手足がしびれる？</a>で紹介しています。</p>
 
 <h2>この記事で紹介した商品</h2>
-{shop([('AirPods Pro 3','ノイズキャンセリングつきのワイヤレスイヤホン。iPhoneと使いやすい。','https://item.rakuten.co.jp/rakutenmobile-store/apple-rm2509012/'),('ソニー WF-1000XM5','騒音を消す力に定評のある、ノイズキャンセリングイヤホン。','https://item.rakuten.co.jp/sokutei/4548736143470/'),('睡眠用 耳栓','軽くて、病室で眠るときに使いやすい耳栓。','https://item.rakuten.co.jp/lorelife/h2504c-235/')])}
+{shop([('AirPods Pro 3','ノイズキャンセリングつきのワイヤレスイヤホン。iPhoneと使いやすい。','https://item.rakuten.co.jp/rakutenmobile-store/apple-rm2509012/'),('ソニー WF-1000XM5','騒音を消す力に定評のある、ノイズキャンセリングイヤホン。','https://item.rakuten.co.jp/try3/4548736143470/'),('睡眠用 耳栓','軽くて、病室で眠るときに使いやすい耳栓。','https://item.rakuten.co.jp/lorelife/h2504c-235/')])}
 
 {today(['シスプラチンを使うなら、治療前に聴力検査を受けておく','耳栓かノイズキャンセリングのイヤホンを用意する','耳鳴りが出たら、日付と様子をメモして主治医に伝える'])}
 {consult('耳鳴りが続く、聞こえにくい、耳がつまった感じがする、めまいがする。こんなときは、次の点滴の前に必ず主治医に伝えてください。')}

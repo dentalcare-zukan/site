@@ -7,6 +7,7 @@ TITLE = 'がん治療のあと、体力を戻す運動｜治療を終えた歯�
 DESC = 'がんの治療中や治療後は、体力が大きく落ちます。咽頭がんの治療を受けた歯周病専門医が、研究で勧められている運動の量と、心拍数を目安にした歩き方を、体験とともに紹介します。'
 DATE = '2026年12月16日'
 ISO = '2026-12-16'
+MOD = '2026-12-23'
 
 def body():
     f = lambda n, alt, cap=None, hero=False: fig(SLUG, PFX, n, alt, cap, hero)
@@ -63,7 +64,7 @@ def body():
 <p>首の手術を受けた人の肩の運動は、<a href="/neck-shoulder-after-neck-dissection/">首の手術のあとの首・肩のこわばり</a>で紹介しています。</p>
 
 <h2>この記事で紹介した商品</h2>
-{shop([('オムロン ウェアラブル血圧計 HeartGuide HCR-6900T-M', '腕時計の形で、血圧と脈拍を測れます。歩きながら体の状態を確かめられます。', 'https://item.rakuten.co.jp/life-rhythm/hcr-6900t-m/'),('ガーミン Forerunner 165', '心拍数を見ながら歩いたり走ったりできる、GPSつきの腕時計です。', 'https://item.rakuten.co.jp/garmin/010-02863-80/')])}
+{shop([('オムロン ウェアラブル血圧計 HeartGuide HCR-6900T-M', '腕時計の形で、血圧と脈拍を測れます。歩きながら体の状態を確かめられます。', 'https://item.rakuten.co.jp/life-rhythm/hcr-6900t-m/'),('ガーミン Forerunner 165', '心拍数を見ながら歩いたり走ったりできる、GPSつきの腕時計です。', 'https://item.rakuten.co.jp/alpen/3854631034/')])}
 
 {today(['主治医に、どのくらい運動してよいかを確認する','10分の散歩から始め、週ごとに少しずつ延ばす','「220－年齢」で最大心拍数を計算し、目安の心拍数を知る'])}
 {consult('運動中に胸の痛みや強い息苦しさ、めまいがある。熱が続く、出血がある。こんなときは運動を中止して、主治医に相談してください。')}
